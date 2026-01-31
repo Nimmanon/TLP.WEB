@@ -1,0 +1,238 @@
+﻿@{
+    ViewBag.Title = "Crimping Temp Stock";
+    ViewBag.IDView = "DATA-CENTER-PD-0004";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_0004 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+        tfoot input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 16px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(1),
+    #table1 tbody td:nth-of-type(2) {
+        text-align: left;
+    }
+
+    #table1 tbody td:nth-of-type(3),
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(5) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+    #table2 tbody td:nth-of-type(2) {
+        text-align: left;
+    }
+
+    #table2 tbody td:nth-of-type(5),
+    #table2 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(7) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+    .mbtm {
+        height: 38px
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" >
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col order-first"></div>
+                    <div class="col text-center">
+                        <div class="oneLine" ng-show="m.divShow1">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Production Order ID</span>
+                                </div>
+                                <input type="text" class="form-control" ng-keyup="m.clickGetDataApi4($event)" ng-model="m.inputProductionOrderID">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col order-last text-right">
+                        <button type="button" class="btn btn-primary" ng-click="m.clickNextPage()">Recieve Crimping Temp Stock</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show="m.divShow1">
+        <div class="card">
+            <div class="card-body">
+                <div class="row justify-content-center">
+                    <div class="col-12" style="max-width:130px" ng-repeat="i in m.dataShow1">
+                        <div class="card card-default m-1">
+                            <div class="card-header">
+                                <h3 class="text-center float-none card-title" ng-bind="i.zone"></h3>
+                            </div>
+                            <div class="card-body text-center p-1">
+                                <button type="button" class="btn btn-default btn-block p-1" ng-repeat="l in i.listLocation" name="{{l.location}}" ng-click="m.clickGetDataApi2(i.zone,l.location,l.countOrder)">
+                                    <div ng-bind="l.location"></div>
+                                    <div style="height:24px">
+                                        <samp style="font-family: inherit;" ng-hide="l.countOrder == 0">Order : </samp><samp class="text-danger font-weight-bold" style="font-family: inherit;" ng-hide="l.countOrder == 0" ng-bind="l.countOrder"></samp>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-hide="m.divShow1">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-right">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Production Order ID</th>
+                                    <th>Product Name</th>
+                                    <th>Planed Qty</th>
+                                    <th>Open Qty</th>
+                                    <th>Stock Ageing</th>
+                                    <th>Status Of Order Name</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                        <table id="table2" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Task ID</th>
+                                    <th>Operation ID</th>
+                                    <th>Resource ID</th>
+                                    <th>Planned Qty</th>
+                                    <th>Total Confirm</th>
+                                    <th>Open Qty</th>
+                                    <th>Last Recieve</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/CrimpingTempStock.js"></script>
+    <script type="text/javascript">
+    </script>
+}

@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        page[size="A4L"] {
+            background: white;
+            width: 297mm;
+            height: 204mm;
+            display: block;
+            margin: 0 auto;
+            margin-bottom: 0.5cm;
+            box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="loading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div style="display: none;" id="dataShow">
+        <page size="A4L" style="font-size: 10px; padding: 15.69px 17.26px 0px 17.26px" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="border-full">
+                    <div style="text-align:left;height:42px">
+                        <label style="margin-bottom:0px;float:left">Delivery Start Date&nbsp;:&nbsp;</label><label style="margin-bottom:0px;font-weight:normal;" ng-bind="i.date"></label>
+                        <label style="margin-bottom:0px;float:right" ng-bind="'หน้า ' + i.page + '/' + i.maxpage"></label>
+                    </div>
+                    <div>
+                        <table style="width:100%;">
+                            <thead>
+                                <tr>
+                                    <th style="text-align:center">Supplier Id</th>
+                                    <th style="text-align:center"></th>
+                                    <th style="text-align:center">Inbound ID</th>
+                                    <th style="text-align:center">ID</th>
+                                    <!--<th style="text-align:center">Product ID</th>-->
+                                    <th style="text-align:center">Product Name</th>
+                                    <th style="text-align:center">Identified Stock</th>
+                                    <th style="text-align:center">PO</th>
+                                    <th style="text-align:center">[E]AX PO No.</th>
+                                    <th style="text-align:center">WO</th>
+                                    <th style="text-align:center">Delivered</th>
+                                    <th style="text-align:center">Unit</th>
+                                    <th style="text-align:center">ราคาต่อหน่วย</th>
+                                    <th style="text-align:center">มูลค่า</th>
+                                    <th style="text-align:center">VAT ที่รับ</th>
+                                    <th style="text-align:center">Curency</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="l in i.data" ng-style="l.line && {'border-top':'1px solid black'} || {'border-top': '0px solid black'}">
+                                    <td style="text-align:center" ng-bind="l.supplierId"></td>
+                                    <td style="text-align:left" ng-bind="l.supplierName"></td>
+                                    <td style="text-align:center" ng-bind="l.inboundId"></td>
+                                    <td style="text-align:center" ng-bind="l.inboundLine"></td>
+                                    <!--<td style="text-align:center" ng-bind="l.productId"></td>-->
+                                    <td style="text-align:left;padding-left:4px" ng-bind="l.productName"></td>
+                                    <td style="text-align:center" ng-bind="l.identifiedStock"></td>
+                                    <td style="text-align:center" ng-bind="l.po"></td>
+                                    <td style="text-align:center" ng-bind="l.po_AX"></td>
+                                    <td style="text-align:center" ng-bind="l.wo"></td>
+                                    <td style="text-align:right" ng-bind="l.delivered"></td>
+                                    <td style="text-align:right" ng-bind="l.unit"></td>
+                                    <td style="text-align:right" ng-bind="l.unitPrice"></td>
+                                    <td style="text-align:right" ng-bind="l.deliveryPrice"></td>
+                                    <td style="text-align:right" ng-bind="l.deliveryTaxAmount"></td>
+                                    <td style="text-align:right" ng-bind="l.curency"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var data = Base64.decode(string);
+                var getId = JSON.parse(data);
+                var date = new Date();
+                var j = 0;
+                var m = 0;
+                var maxLine = 43;
+                this.data = [];
+
+                this.getData = function () {
+                    var a = "/" + getId.fDate.toString().replace('/', '%2F').replace('/', '%2F');
+                    var b = "/" + getId.tDate.toString().replace('/', '%2F').replace('/', '%2F');
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/QuerySap/GetInboundByDate/' + getId.group + a + b,
+                    }).then(function (response) {
+                        var sId = '';
+                        var bId = '';
+                        var getData = [];
+                        for (var i = 0; i < response.data.length; i++) {
+                            for (var l = 0; l < response.data[i].inboundList.length; l++) {
+                                var d = {
+                                    'supplierId': '',
+                                    'supplierName': '',
+                                    'inboundId': '',
+                                    'inboundLine': response.data[i].inboundList[l].inboundLine,
+                                    'productId': response.data[i].inboundList[l].productId,
+                                    'productName': response.data[i].inboundList[l].productName,
+                                    'identifiedStock': response.data[i].inboundList[l].identifiedStock,
+                                    'po': response.data[i].inboundList[l].po,
+                                    'po_AX': response.data[i].inboundList[l].po_AX,
+                                    'wo': response.data[i].inboundList[l].wo,
+                                    'delivered': response.data[i].inboundList[l].unit == 'Piece' ? self.returnNumber(response.data[i].inboundList[l].delivered, 4) : self.returnNumber(response.data[i].inboundList[l].delivered, 1),
+                                    'unit': response.data[i].inboundList[l].unit,
+                                    'unitPrice': self.returnNumber(response.data[i].inboundList[l].unitPrice, 1),
+                                    'deliveryPrice': self.returnNumber(response.data[i].inboundList[l].deliveryPrice, 1),
+                                    'deliveryTaxAmount': self.returnNumber(response.data[i].inboundList[l].deliveryTaxAmount, 1),
+                                    'curency': response.data[i].inboundList[l].curency,
+                                    'line': false,
+                                }
+
+                                if (sId != response.data[i].supplierId) {
+                                    sId = response.data[i].supplierId;
+                                    d.supplierId = response.data[i].supplierId;
+                                    d.supplierName = response.data[i].supplierName;
+                                    d.line = true;
+                                }
+
+                                if (bId != response.data[i].inboundList[l].inboundId) {
+                                    bId = response.data[i].inboundList[l].inboundId;
+                                    d.inboundId = response.data[i].inboundList[l].inboundId;
+                                }
+                                getData[j] = d;
+                                j++
+                                if (j == maxLine) {
+                                    self.data[m] = {
+                                        'page': 0,
+                                        'maxpage': 0,
+                                        'date': getId.date,
+                                        'data': []
+                                    }
+                                    self.data[m].data = getData;
+                                    getData = [];
+                                    m++;
+                                    j = 0;
+                                    sId = '';
+                                    bId = '';
+                                }
+                            }
+                        }
+                        self.data[m] = {
+                            'page': 0,
+                            'maxpage': 0,
+                            'date': getId.date,
+                            'data': []
+                        }
+                        self.data[m].data = getData
+
+                        for (var i = 0; i < self.data.length; i++) {
+                            self.data[i].page = i + 1;
+                            self.data[i].maxpage = self.data.length;
+                        }
+                        document.getElementById("loading").style.display = "none";
+                        document.getElementById("dataShow").style.display = "block";
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+            }]);
+    </script>
+</body>
+</html>

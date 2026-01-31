@@ -1,0 +1,267 @@
+﻿@{
+    ViewBag.Title = "Production Confirm By Order Id";
+    ViewBag.IDView = "DATA-CENTER-PD-0701";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_mo_7 = "menu-open";
+    ViewBag.pd_a_7 = "active";
+    ViewBag.pd_0701 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(6),
+    #table3 tbody td:nth-of-type(6) {
+        text-align: left;
+        padding-left: 4px;
+    }
+
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(11),
+    #table3 tbody td:nth-of-type(9),
+    #table3 tbody td:nth-of-type(10),
+    #table3 tbody td:nth-of-type(11) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Order ID</span>
+                                </div>
+                                <input type="text" class="form-control" id="idInputOrderID1">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <button type="button" class="btn mr-2 btn-primary" ng-click="m.clickDataApi1()">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <div class="card card-primary card-outline card-outline-tabs">
+                            <div class="card-header p-0 border-bottom-0">
+                                <ul class="nav nav-tabs" id="custom-tabs-four-tab" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="tab1" data-toggle="pill" href="#custom-tabsSupply" role="tab" aria-controls="custom-tabsSupply" aria-selected="true">Supply</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab2" data-toggle="pill" href="#custom-tabsMake" role="tab" aria-controls="custom-tabsMake" aria-selected="false">Make</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab3" data-toggle="pill" href="#custom-tabsCheck" role="tab" aria-controls="custom-tabsCheck" aria-selected="false">Check</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-body p-1">
+                                <div class="tab-content" id="custom-tabs-four-tabContent">
+                                    <div class="tab-pane fade show active" id="custom-tabsSupply" role="tabpanel" aria-labelledby="tab1">
+                                        <table id="table1" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>PO ID</th>
+                                                    <th>Operation Type</th>
+                                                    <th>Task ID</th>
+                                                    <th>Status Text</th>
+                                                    <th>Product ID</th>
+                                                    <th>Product Namw</th>
+                                                    <th>Resource ID</th>
+                                                    <th>Resource Name</th>
+                                                    <th>Planned Qty</th>
+                                                    <th>Total Confirmed Qty</th>
+                                                    <th>Open Qty</th>
+                                                </tr>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane fade" id="custom-tabsMake" role="tabpanel" aria-labelledby="tab2">
+                                        <table id="table2" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>PO ID</th>
+                                                    <th>Operation Type</th>
+                                                    <th>Task ID</th>
+                                                    <th>Status Text</th>
+                                                    <th>Product ID</th>
+                                                    <th>Product Namw</th>
+                                                    <th>Resource ID</th>
+                                                    <th>Resource Name</th>
+                                                    <th>Planned Qty</th>
+                                                    <th>Total Confirmed Qty</th>
+                                                    <th>Open Qty</th>
+                                                </tr>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                    <div class="tab-pane fade" id="custom-tabsCheck" role="tabpanel" aria-labelledby="tab3">
+                                        <table id="table3" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>PO ID</th>
+                                                    <th>Operation Type</th>
+                                                    <th>Task ID</th>
+                                                    <th>Status Text</th>
+                                                    <th>Product ID</th>
+                                                    <th>Product Namw</th>
+                                                    <th>Resource ID</th>
+                                                    <th>Resource Name</th>
+                                                    <th>Planned Qty</th>
+                                                    <th>Total Confirmed Qty</th>
+                                                    <th>Open Qty</th>
+                                                </tr>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/ProductionConfirmByOrderId.js"></script>
+    <script type="text/javascript">
+    </script>
+}

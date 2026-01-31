@@ -1,0 +1,200 @@
+﻿@{
+    ViewBag.Title = "Purchase Order Remain";
+    ViewBag.IDView = "DATA-CENTER-OO-0001";
+    ViewBag.oo_mo = "menu-open";
+    ViewBag.oo_a = "active";
+    ViewBag.oo_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+    #table1 tbody td:nth-of-type(6) {
+        padding-left:8px;
+		text-align: left;
+	}
+
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(12) {
+        padding-right:8px;
+		text-align: right;
+	}
+
+    samp {
+        font-family: "Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                       <table id="table1" class="table table-bordered table-hover">
+                           <thead>
+                               <tr>
+                                   <th>#</th>
+                                   <th class="p18">Group</th>
+                                   <th class="p18">PO ID</th>
+                                   <th class="p18">PO Line</th>
+                                   <th class="p18">PO</th>
+                                   <th class="p18">Product</th>
+                                   <th class="p18">WO</th>
+                                   <th class="p18">Order Qty</th>
+                                   <th class="p18">Delivered Qty</th>
+                                   <th class="p18">Remain</th>
+                                   <th class="p18">รอส่งยอดในระบบ</th>
+                                   <th class="p18">เหลือให้รับ</th>
+                                   <th>วันที่สร้าง PO</th>
+                                   <th>วันที่ Due</th>
+                               </tr>
+                           </thead>
+                           <tfoot>
+                               <tr>
+                                   <td></td>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <th></th>
+                                   <td></td>
+                                   <td></td>
+                               </tr>
+                           </tfoot>
+                       </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTable2">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">รายละเอียดการรับ</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>#</th>
+                                        <th class="p18">Doc Id</th>
+                                        <th class="p18">Doc Line Status</th>
+                                        <th class="p18">Doc Line Type</th>
+                                        <th class="p18">Process Control Id</th>
+                                        <th class="p18">Process Control Status</th>
+                                        <th class="p18">Process Control Type</th>
+                                        <th class="p18">Delivered Qty</th>
+                                        <th class="p18">Weighed Qty</th>
+                                        <th class="p18">Confirm Qty</th>
+                                        <th class="p18">Receive Date</th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Onhand_Forms_/PurchaseOrderRemain.js"></script>
+    <script type="text/javascript">
+    </script>
+}

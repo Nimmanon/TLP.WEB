@@ -1,0 +1,305 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div>
+        <page size="A4" style="font-size: 12px; padding:10mm 15mm 10mm 15mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="border-full">
+                    <div style="height:110px;border-bottom:2px solid black">
+                        <div style="width:70%;text-align:left;float:left;">
+                            <img src="../Images/AC.jpg" style="width:15%;height:49.98px" />
+                            <h4 style="margin-top:0px;">บริษัท ไทยลัสเตอร์ โปรดักส์ จำกัด</h4>
+                            <p style="font-size:10px;">นิคมอุตสาหกรรมอมตะซิตี้ ชลบุรี 700/151 ม.1 ต.บ้านเก่า อ.พานทอง จ.ชลบุรี 20160</p>
+                        </div>
+                        <div style="width:30%;text-align:right;float:left;">
+                            <h4 style="margin-top:0px;">ใบวางบิล</h4>
+                            <h4 style="margin-top:0px;">Billing Note (ใบวางบิล)</h4>
+                            <h5 style="margin-top:25px;" ng-bind="'หน้า ' + i.page"></h5>
+                        </div>
+                    </div>
+                    <div style="height:80px;margin-top:10px">
+                        <div style="width:55%;text-align:left;float:left;">
+                            <div><b>เลขที่/Customer No.</b></div>
+                            <div style="word-wrap: break-word; height: 48px; white-space: pre-wrap; font-size: 11px;" ng-bind="i.accountId + ' ' + i.accountName + '\n' + i.address"></div>
+                            <div><b>ผู้ติดต่อ/Contact</b></div>
+                        </div>
+                        <div style="width:45%;float:left;">
+                            <div style="width:70%;text-align:right;float:left;padding-right:5px">
+                                <div><b>เลขที่ใบวางบิล/Bill No.</b></div>
+                                <div><b>วันที่วางบิล/Bill Date</b></div>
+                                <div><b>เงื่อนไขของการชำระ/Payment Terms</b></div>
+                                <div><b>วันครบกำหนด/Due Date</b></div>
+                                <div><b>อ้างอิง/Reference No.</b></div>
+                            </div>
+                            <div style="width:30%;text-align:left;float:left;padding-left:5px">
+                                <div ng-bind="i.docId"></div>
+                                <div ng-bind="i.billDate"></div>
+                                <div ng-bind="i.paymentTerms + ' D'"></div>
+                                <div ng-bind="i.dueDate"></div>
+                                <div ng-bind="i.reffNo == '' ? '&nbsp;' : i.reffNo"></div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:2px;height:578px">
+                        <table style="width:100%;text-align:center">
+                            <thead style="border-bottom:1px solid black;border-top:1px solid black;">
+                                <tr>
+                                    <th style="text-align:center">ลำดับ</th>
+                                    <th style="text-align:center">เลขที่ใบกำกับ</th>
+                                    <th style="text-align:center">วันที่</th>
+                                    <th style="text-align:right">จำนวนเงิน</th>
+                                    <th style="text-align:right">ภาษี</th>
+                                    <th style="text-align:right;padding-right:10px">จำนวนเงินรวมทั้งสิ้น</th>
+                                </tr>
+                                <tr>
+                                    <th style="text-align:center">No.</th>
+                                    <th style="text-align:center">Tax Invoive No.</th>
+                                    <th style="text-align:center">Invoice Date</th>
+                                    <th style="text-align:right">Amount</th>
+                                    <th style="text-align:right">VAT</th>
+                                    <th style="text-align:right;padding-right:10px">TOTAL Amount</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="l in i.aC_BillingNote_DocLines">
+                                    <td ng-bind="l.no"></td>
+                                    <td ng-bind="l.invoiceId"></td>
+                                    <td ng-bind="l.invoiceDate"></td>
+                                    <td style="text-align:right" ng-bind="l.netPrice"></td>
+                                    <td style="text-align:right" ng-bind="l.vatPrice"></td>
+                                    <td style="text-align:right;padding-right:10px" ng-bind="l.grossPrice"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border-top:1px solid black;height:90px;padding-top:10px" ng-show="i.showData">
+                        <div style="width:10%;text-align:right;float:left;padding-right:5px"><b>คำอธิบาย</b></div>
+                        <div style="width:40%;text-align:left;float:left;word-wrap:break-word;padding-left:5px" ng-bind="i.remark == '' ? '&nbsp;' : i.remark"></div>
+                        <div style="width:25%;text-align:right;float:left;">
+                            <b>รวมเป็นเงิน/Total</b><br />
+                            <b>ภาษี/VAT</b><br />
+                            <b>รวมเป็นเงินสุทธิ/Net Total</b>
+                        </div>
+                        <div style="width: 25%; text-align: right; float: left;; padding-right: 10px">
+                            <b ng-bind="i.totalNetPrice"></b><br />
+                            <b ng-bind="i.totalVatPrice"></b><br />
+                            <b ng-bind="i.totalGrossPrice"></b>
+                        </div>
+                        <div style="width:10%;text-align:right;float:left;padding-right:5px"><b>จำนวนเงิน</b></div>
+                        <div style="width:90%;text-align:left;float:left;padding-left:5px" ng-bind="'(' + i.thaiBahtText + ')'"></div>
+                    </div>
+                    <div style="border-top:1px solid black;height:200px;padding-top:10px" ng-show="i.showData">
+                        <div style="width:33.33%;float:left;">
+                            <b>ผู้วางบิล</b><br />
+                            <b>Deliverd By</b>
+                        </div>
+                        <div style="width:33.33%;float:left;">
+                            <b>ผู้รับวางบิล</b><br />
+                            <b>Received By</b>
+                        </div>
+                        <div style="width:33.34%;float:left;">
+                            <b>กำหนดรับเงินที่</b><br />
+                            <b>Due Date</b>
+                        </div>
+                        <div style="width:33.33%;float:left;padding-left:5%;padding-right:5%;padding-top:50px;">
+                            <div style="width:100%;border-bottom:1px dotted black;float:left;"></div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.34%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                        </div>
+                        <div style="width:33.33%;float:left;padding-left:5%;padding-right:5%;padding-top:50px;">
+                            <div style="width:100%;border-bottom:1px dotted black;float:left;"></div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.34%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                        </div>
+                        <div style="width:33.34%;float:left;padding-left:5%;padding-right:5%;padding-top:50px;">
+                            <div style="width:100%;border-bottom:1px dotted black;float:left;"></div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.33%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                            <div style="width:1.5%;padding-top:6px;float:left;">/</div>
+                            <div style="width:32.34%;border-bottom:1px dotted black;padding-top:20px;float:left;"></div>
+                        </div>
+                        <div style="width:33.33%;float:left;">
+                            วัน/เดือน/ปี
+                        </div>
+                        <div style="width:33.33%;float:left;">
+                            วัน/เดือน/ปี
+                        </div>
+                        <div style="width:33.34%;float:left;">
+                            วัน/เดือน/ปี
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                var maxLine = 30;
+                this.data = [];
+
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/BillingNote/Get_BillingNoteById/' + id
+                    }).then(function successCallback(response) {
+                        var i = 0;
+                        var l = 0;
+                        var pass = true;
+                        var m = response.data[0].aC_BillingNote_DocLines.length;
+                        do {
+                            var j = 0;
+                            self.data[i] = {
+                                'page': i + 1,
+                                'accountId': response.data[0].accountId,
+                                'accountName': response.data[0].accountName,
+                                'address': response.data[0].address,
+                                'docId': response.data[0].docId,
+                                'billDate': self.returnDate(response.data[0].billDate, 0),
+                                'paymentTerms': self.returnNumber(response.data[0].paymentTerms, 0),
+                                'dueDate': self.returnDate(response.data[0].dueDate, 0),
+                                'reffNo': response.data[0].reffNo,
+                                'aC_BillingNote_DocLines': [],
+                                'remark': response.data[0].remark,
+                                'totalNetPrice': self.returnNumber(response.data[0].totalNetPrice, 1),
+                                'totalVatPrice': self.returnNumber(response.data[0].totalVatPrice, 1),
+                                'totalGrossPrice': self.returnNumber(response.data[0].totalGrossPrice, 1),
+                                'thaiBahtText': response.data[0].thaiBahtText,
+                                'showData': false,
+
+                            }
+                            do {
+
+                                self.data[i].aC_BillingNote_DocLines[j] = {
+                                    'no': l + 1,
+                                    'invoiceId': response.data[0].aC_BillingNote_DocLines[l].invoiceId,
+                                    'invoiceDate': self.returnDate(response.data[0].aC_BillingNote_DocLines[l].invoiceDate, 0),
+                                    'netPrice': self.returnNumber(response.data[0].aC_BillingNote_DocLines[l].netPrice, 1),
+                                    'vatPrice': self.returnNumber(response.data[0].aC_BillingNote_DocLines[l].vatPrice, 1),
+                                    'grossPrice': response.data[0].aC_BillingNote_DocLines[l].grossPrice >= 0 ? self.returnNumber(response.data[0].aC_BillingNote_DocLines[l].grossPrice, 1) : '-' + self.returnNumber(response.data[0].aC_BillingNote_DocLines[l].grossPrice, 1),
+                                }
+                                j++;
+                                l++;
+                                if (l == m) {
+                                    break;
+                                }
+                            } while (j < maxLine);
+                            if (l >= m) {
+                                self.data[i].showData = true
+                                pass = false
+                            }
+                            i++;
+                        } while (pass)
+                        document.getElementById("divLoading").style.display = "none";
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

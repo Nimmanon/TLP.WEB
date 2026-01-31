@@ -1,0 +1,540 @@
+﻿@{
+    ViewBag.Title = "Import Data Toilet";
+    ViewBag.IDView = "DATA-CENTER-HR-0001";
+    ViewBag.hr_mo = "menu-open";
+    ViewBag.hr_a = "active";
+    ViewBag.hr_a_1 = "active";
+}
+<style>
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    } 
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }  
+
+    table tbody td:nth-of-type(3) {
+        text-align:left;
+        padding-left:8px;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate {
+        padding-top: 0.75em;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <button class="btn btn-primary mr-2" ng-click="m.clickModalSaveData()">บันทึกข้อมูลทั้งหมด</button>
+                        <button class="btn btn-primary" ng-click="m.clickCal()">Cal</button>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="color:red">หมายเหตุ</div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="color:red">*ถ้าไม่กด Cal ข้อมูลที่เพิ่มไว้จะไม่มีการ Updata แต่ข้อมูลจะถูกเก็บไว้</div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <div class="card card-primary card-tabs">
+                            <div class="card-header p-0 pt-1">
+                                <ul class="nav nav-tabs" id="custom-tabs-one-tab" role="tablist">
+                                    <li class="nav-item">
+                                        <a class="nav-link active" id="tab1" data-toggle="pill" href="#tabbody1" role="tab" aria-controls="tabbody1" aria-selected="true">โรงอาหาร</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab2" data-toggle="pill" href="#tabbody2" role="tab" aria-controls="tabbody2" aria-selected="false">ห้อง Crimping</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab3" data-toggle="pill" href="#tabbody3" role="tab" aria-controls="tabbody3" aria-selected="false">หลัง Stock จัดซื้อ</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab4" data-toggle="pill" href="#tabbody4" role="tab" aria-controls="tabbody4" aria-selected="false">ไลน์ประกอบ</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab5" data-toggle="pill" href="#tabbody5" role="tab" aria-controls="tabbody5" aria-selected="false">ออฟฟิศ</a>
+                                    </li>
+                                    <li class="nav-item">
+                                        <a class="nav-link" id="tab6" data-toggle="pill" href="#tabbody6" role="tab" aria-controls="tabbody6" aria-selected="false">ลานอเนกประสงค์</a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="card-body">
+                                <div class="tab-content" id="custom-tabs-one-tabContent">
+                                    <div class="tab-pane fade show active" id="tabbody1" role="tabpanel" aria-labelledby="tab1">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab11" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab11" id="textTab11"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable1()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_1.txt (ชาย)
+                                                </div>
+                                                <table id="table1" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab12" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab12" id="textTab12"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable2()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_2.txt (หญิง)
+                                                </div>
+                                                <table id="table2" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabbody2" role="tabpanel" aria-labelledby="tab2">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab21" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab21" id="textTab21"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable3()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_3.txt (ชาย)
+                                                </div>
+                                                <table id="table3" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab22" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab22" id="textTab22"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable4()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_4.txt (หญิง)
+                                                </div>
+                                                <table id="table4" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabbody3" role="tabpanel" aria-labelledby="tab3">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab31" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab31" id="textTab31"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable5()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_5.txt (หญิง)
+                                                </div>
+                                                <table id="table5" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab32" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab32" id="textTab32"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable6()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_6.txt (ชาย)
+                                                </div>
+                                                <table id="table6" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabbody4" role="tabpanel" aria-labelledby="tab4">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab41" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab41" id="textTab41"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable7()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_7.txt (หญิง)
+                                                </div>
+                                                <table id="table7" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab42" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab42" id="textTab42"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable8()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_8.txt (ชาย)
+                                                </div>
+                                                <table id="table8" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabbody5" role="tabpanel" aria-labelledby="tab5">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab51" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab51" id="textTab51"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable9()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_9.txt (ชาย)
+                                                </div>
+                                                <table id="table9" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab52" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab52" id="textTab52"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable10()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_10.txt (หญิง)
+                                                </div>
+                                                <table id="table10" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="tab-pane fade" id="tabbody6" role="tabpanel" aria-labelledby="tab6">
+                                        <div class="row">
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-right">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab61" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab61" id="textTab61"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable11()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_11.txt (ชาย)
+                                                </div>
+                                                <table id="table11" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                            <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 border-dark border-left">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Import</span>
+                                                    </div>
+                                                    <div class="custom-file mr-2" style="max-width:350px;">
+                                                        <input type="file" class="custom-file-input" id="customFileTab62" accept=".txt">
+                                                        <label class="custom-file-label" for="customFileTab62" id="textTab62"></label>
+                                                    </div>
+                                                    <button class="btn btn-danger" ng-click="m.clickCloseTable12()">Cancel</button>
+                                                </div>
+                                                <div class="mt-2" style="color:red">
+                                                    ไฟล์ชื่อ GLogData_12.txt (หญิง)
+                                                </div>
+                                                <table id="table12" class="table table-bordered table-hover">
+                                                    <thead>
+                                                        <tr>
+                                                            <th class="p18">Index</th>
+                                                            <th class="p18">ID</th>
+                                                            <th class="p18">Name</th>
+                                                            <th class="p18">เข้า/ออก</th>
+                                                            <th class="p18">เวลา</th>
+                                                            <th></th>
+                                                            <th></th>
+                                                        </tr>
+                                                    </thead>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการบันทึกข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.clickSaveData()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSaveOK">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-success">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ข้อมูลถูกบันทึกเสร็จแล้ว</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/HumanResource_Forms_/InpotDataToilet.js"></script>
+    <script type="text/javascript"></script>
+}

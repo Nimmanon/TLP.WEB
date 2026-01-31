@@ -1,0 +1,209 @@
+﻿@{
+    ViewBag.Title = "Production Shop Floor Error";
+    ViewBag.IDView = "DATA-CENTER-DP-0005";
+    ViewBag.dp_mo = "menu-open";
+    ViewBag.dp_a = "active";
+    ViewBag.dp_0005 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	.btnLeft {
+        padding: 0.375rem 0.50rem 0.375rem 0.50rem;
+    }
+
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px 8px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+	#table1 tbody td:nth-of-type(8),
+	#table1 tbody td:nth-of-type(12){
+        text-align:left;
+	}
+
+	#table1 tbody td:nth-of-type(13),
+	#table1 tbody td:nth-of-type(14),
+	#table1 tbody td:nth-of-type(15),
+	#table1 tbody td:nth-of-type(16),
+	#table1 tbody td:nth-of-type(17) {
+        text-align:right;
+    }
+
+	.w-150{
+		max-width:150px
+	}
+
+	.w-200{
+		max-width:200px
+	}
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+	<div class="row">
+		<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		    <div class="card">
+		        <div class="card-header">
+		            <div class="row">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+							<div class="input-group">
+								<div class="input-group-prepend">
+					    		    <span class="input-group-text">วันที่</span>
+					    	    </div>
+					    	    <input type="text" class="form-control w-200 mr-2" id="inputFDate" onkeydown="return false">
+		                        <div class="input-group-prepend">
+					    		    <span class="input-group-text">ถึง วันที่</span>
+					    	    </div>
+					    	    <input type="text" class="form-control w-200 mr-2" id="inputTDate" onkeydown="return false">
+
+								<select id="selectGraph" class="form-control w-150 mr-2">
+									<option value="FG">FG</option>
+									<option value="SM">SM</option>
+								</select>
+		                        <button type="button" class="btn btn-primary" ng-click="m.clickGetDataAll()">แสดงข้อมูลกราฟ</button>
+							</div>
+		                </div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+							<div id="container"></div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 table-responsive">
+							<table id="table1" class="table table-bordered table-hover" style="width: max-content;">
+								<thead>
+									<tr>
+										<th>Production Order ID</th>
+										<th>Production Task ID</th>
+										<th>Product Type</th>
+										<th>Main Output Product</th>
+										<th>Operation ID</th>
+										<th>Employee ID</th>
+										<th>Error Date</th>
+										<th>User Working Transaction Logs</th>
+										<th>Production Order Supply Trans ID</th>
+										<th>LineItem Group ID</th>
+										<th>Product ID</th>
+								        <th>Product Name</th>
+										<th>Planned Qty</th>
+										<th>Allocated Qty</th>
+										<th>Confirmed Qty</th>
+										<th>Posted Qty</th>
+										<th>Issue Qty</th>
+										<th>Identified Stock ID</th>
+										<th>Logistics Area ID</th>
+										<th>Replace Product ID</th>
+								        <th>Replace Operation ID</th>
+										<th>Replace Activity ID</th>
+										<th>Production Order Supply Trans Logs</th>
+								        <th>Completed</th>
+									</tr>	
+								</thead>
+								<tfoot>
+									<tr>
+										<th></th>
+										<th></th>
+										<td></td>
+										<th></th>
+										<th></th>
+										<th></th>
+										<td></td>
+										<td></td>
+										<th></th>
+										<th></th>
+										<th></th>
+								        <th></th>
+										<td></td>
+										<td></td>
+										<td></td>
+										<td></td>
+										<td></td>
+										<th></th>
+										<th></th>
+										<td></td>
+								        <td></td>
+										<td></td>
+										<td></td>
+								        <td></td>
+									</tr>
+								</tfoot>
+							</table>		
+						</div>				
+					</div>					
+				</div>						
+			</div>							
+		</div>
+	</div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/ProductionShopFloorError.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

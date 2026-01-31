@@ -1,0 +1,172 @@
+﻿@{
+    ViewBag.Title = "Inspection Image";
+    ViewBag.IDView = "DATA-CENTER-QA-0001";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+	input[type=radio] {
+	    border: 0px;
+	    width: 20px;
+	    height: 20px;
+	}
+
+	.div1Sidebar {
+		height:calc(100vh - 197px);
+		width: 350px;
+		position: absolute;
+		z-index: 1;
+		top: 0;
+		left: 0;
+		overflow-x: hidden;
+		transition: 0.5s;
+	}
+
+	#div2 {
+		transition: margin-left .5s;
+		margin-Left:350px
+	}
+
+	.closebtn {
+		position: absolute;
+	}
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2" style="height:calc(100vh - 197px);">
+						<div class="input-group closebtn">
+								<a class="nav-link p-0 p-1" role="button" ng-click="m.clickSidebar()"><i class="fas fa-bars"></i></a>
+							</div>
+						<div class="div1Sidebar mt-5" id="div1">
+							<div class="input-group">
+								<input type="radio" name="radio1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio1" ng-click="m.clickRadio()">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:100.3px">Product ID</span>
+								</div>
+								<input for="inputDateRadio1" name="input1" type="text" class="form-control" ng-keydown="m.keydownEnter($event)" onclick="this.select();" disabled>
+							</div>
+							<div class="input-group mt-2">
+								<input type="radio" name="radio1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio2" ng-click="m.clickRadio()">
+								<div class="input-group-prepend">
+									<span class="input-group-text">Task Check</span>
+								</div>
+								<input for="inputDateRadio2" name="input1" type="text" class="form-control" ng-keydown="m.keydownEnter($event)" onclick="this.select();" disabled>
+							</div>
+							<div class="input-group mt-2">
+								<input type="radio" name="radio1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio3" ng-click="m.clickRadio()">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:100.3px">Order ID</span>
+								</div>
+								<input for="inputDateRadio3" name="input1" type="text" class="form-control" ng-keydown="m.keydownEnter($event)" onclick="this.select();" disabled>
+							</div>
+							<div class="input-group mt-2">
+								<input type="radio" name="radio1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio4" ng-click="m.clickRadio()">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:100.3px">Tag OS</span>
+								</div>
+								<input for="inputDateRadio4" name="input1" type="text" class="form-control" ng-keydown="m.keydownEnter($event)" onclick="this.select();" disabled>
+							</div>
+							<div>
+							    <ul ng-repeat="i in m.data" style="margin-bottom: 0rem;">
+							        <li>
+							            <a ng-bind="i.typeName"></a>
+							            <ul>
+							                <li ng-repeat="l in i.image" ng-bind="l.name"  ng-click="m.clickImage(l.id)" style="cursor:pointer;color:blue;"></li>
+							            </ul>
+							        </li>
+							    </ul>
+							</div>
+						</div>
+						<div id="div2">
+							<img ng-src="{{m.imageBase64}}" class="w-100" style="max-height:calc(100vh - 197px)" />
+						</div>
+					</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarningNoData">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">คำเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.message"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/InspectionImage.js"></script>
+    <script type="text/javascript"></script>
+}

@@ -1,0 +1,219 @@
+﻿@{
+    ViewBag.Title = "Iamge Template";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Iamge Template";
+    ViewBag.IDView = "DATA-CENTER-QA-0103";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    tfoot {
+        display: table-row-group;
+    }
+
+        tfoot input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    #table1 tbody td:nth-of-type(1) {
+        text-align: left;
+        padding-left: 8px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">
+                                    Template
+                                </span>
+                            </div>
+                            <select ng-options="i.text for i in m.optionData.data track by i.value" ng-model="m.optionData.getData" ng-change="m.getDataTable1()"></select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <table id="table1" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Image Reff</th>
+                                    <th>สถานะ</th>
+                                    <th>#</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNewEditData">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Image</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text">Key Reference</span>
+                                </div>
+                                <input type="text" class="form-control mr-2" ng-model="m.data.imageReff" ng-disabled="m.display">
+                                <form class="mr-2">
+                                    <div class="custom-file">
+                                        <input type="file" accept="image/png, image/jpeg" class="custom-file-input" id="customFile" ng-disabled="m.display">
+                                        <label class="custom-file-label" for="exampleInputFile" id="textname"></label>
+                                    </div>
+                                </form>
+                                <div class="custom-control custom-checkbox">
+                                    <input class="custom-control-input" type="checkbox" id="active" checked>
+                                    <label for="active" class="custom-control-label">Active</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                            <img src="{{m.data.imageBase64}}" style="max-width:1106px" />
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickModalSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalModalSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการบันทึกข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarningMessage">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">คำเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>{{m.modalMessageWarning}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/IamgeTemplate.js"></script>
+    <script type="text/javascript"></script>
+}

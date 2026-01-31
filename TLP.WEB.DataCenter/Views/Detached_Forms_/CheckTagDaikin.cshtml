@@ -1,0 +1,245 @@
+﻿@{
+	Layout = null;
+}
+<html style="height: auto;">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>Data Center</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+		<link rel="stylesheet" href="/plugins/daterangepicker/daterangepicker.css">
+		<link rel="stylesheet" href="/css/adminLTE/ionicons.min.css">
+		<link href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="/plugins/select2/css/select2.min.css">
+		<link rel="stylesheet" href="/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+		<link rel="stylesheet" href="/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+		<link rel="stylesheet" href="/dist/css/adminlte.min.css">
+		<link rel="stylesheet" href="/css/dataTable/jquery.dataTables.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-daygrid/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-timegrid/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-bootstrap/main.min.css">
+		<link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+	<style>
+		tfoot {
+			display: table-row-group;
+		}
+
+		tfoot input {
+		    width: 100%;
+		    background:#bdeaff
+		}
+
+	    table.dataTable thead td,table.dataTable thead th,
+	    table.dataTable tbody td,table.dataTable tbody th,
+	    table.dataTable tfoot td,table.dataTable tfoot th {
+	        padding: 2px;
+	        text-align: center;
+	        vertical-align: middle;
+	        font-size: 14px;
+	    }
+	
+	    table.dataTable thead th.p18 {
+	        padding-right: 18px;
+	    }
+
+	</style>
+	</head>
+	<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true" style="height: auto;">
+		<div class="wrapper">
+			<div class="content-wrapper" style="min-height: 920.578px;">
+				<div class="content-header ng-scope" ng-app="myApp" ng-controller="MainController as m">
+				    <div class="overlay-wrapper" style="display:none" id="divLoading">
+				        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+				    </div>
+					<div id="divID1">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+							<div class="card card-primary">
+								<div class="card-body">
+									<div id="calendar"></div>
+								</div>
+							</div>
+						</div>
+					</div>
+					<div style="display:none" id="divID2">
+						<div class="card card-primary">
+							<div class="card-body">
+								<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+									<button type="button" class="btn btn-primary float-left">กลับเลือกวันที่</button>
+									<h2 class="m-0">วันที่</h2>
+								</div>
+								<div class="row mt-2">
+									<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+										<div class="input-group">
+											<div class="input-group-prepend">
+												<span class="input-group-text"><i class="fas fa-qrcode"></i></span>
+											</div>
+											<input type="text" class="form-control" >
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Tag ID</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">WH</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Part</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Qty</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+									</div>
+									<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 text-center">
+										<img src="/Images/SandClock.jpg" />
+									</div>
+									<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+										<div class="input-group">
+											<div class="input-group-prepend">
+												<span class="input-group-text"><i class="fas fa-qrcode"></i></span>
+											</div>
+											<input type="text" class="form-control" >
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Tag ID</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">WH</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Part</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Qty</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">INV-No</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Due Date</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+										<div class="input-group mt-2">
+											<div class="input-group-prepend">
+												<span class="input-group-text">Issue Date</span>
+											</div>
+											<input type="text" class="form-control" disabled>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal fade" id="modalWarning">
+						<div class="modal-dialog modal-xl">
+							<div class="modal-content bg-warning">
+								<div class="modal-header">
+									<h4 class="modal-title">แจ้งเตือน</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body bg-white text-dark">
+									<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+									<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+									<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+									<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+									<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+									<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+								</div>
+								<div class="modal-footer justify-content-between bg-white text-dark">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal fade" id="modalError">
+						<div class="modal-dialog modal-xl">
+							<div class="modal-content bg-danger">
+								<div class="modal-header">
+									<h4 class="modal-title">Error</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body bg-white text-dark">
+									<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+									<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+									<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+									<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+									<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+									<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+								</div>
+								<div class="modal-footer justify-content-between bg-white text-dark">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+				</div>
+			</div>
+		</div>
+
+		<script src="/plugins/angular-1.8.0/angular.min.js"></script>
+		<script src="/viewsScripts/App.js"></script>
+		<script src="/plugins/jquery/jquery.min.js"></script>
+		<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+		<script src="/plugins/moment/moment.min.js"></script>
+		<script src="/plugins/daterangepicker/daterangepicker.js"></script>
+		<script src="/plugins/select2/js/select2.full.min.js"></script>
+		<script src="/dist/js/adminlte.min.js"></script>
+		<script src="/dist/js/demo.js"></script>
+		<script src="/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+		<script src="/js/dataTable/jquery.dataTables.min.js"></script>
+		<script src="/plugins/toastr/toastr.min.js"></script>
+		<script src="/js/angular/ui-bootstrap.js"></script>
+		<script src="/js/angular/ui-bootstrap-tpls.js"></script>
+		<script src="/js/angular/underscore.js"></script>
+		<script src="/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+		<script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+		<script src="/plugins/jszip/jszip.min.js"></script>
+		<script src="/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+		<script src="/plugins/moment/moment.min.js"></script>
+		<script src="/plugins/fullcalendar/main.min.js"></script>
+		<script src="/plugins/fullcalendar-daygrid/main.min.js"></script>
+		<script src="/plugins/fullcalendar-timegrid/main.min.js"></script>
+		<script src="/plugins/fullcalendar-interaction/main.min.js"></script>
+		<script src="/plugins/fullcalendar-bootstrap/main.min.js"></script>
+	    <script src="/viewsScripts/Detached_Forms_/CheckTagDaikin.js"></script>
+	    <script type="text/javascript">
+	    </script>
+	</body>
+</html>

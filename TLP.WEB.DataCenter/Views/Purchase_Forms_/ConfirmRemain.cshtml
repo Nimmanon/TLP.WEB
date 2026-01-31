@@ -1,0 +1,178 @@
+﻿@{
+    ViewBag.Title = "Confirm Remain";
+    ViewBag.IDView = "DATA-CENTER-PC-0402";
+    ViewBag.pc_mo = "menu-open";
+    ViewBag.pc_a = "active";
+    ViewBag.pc_mo_4 = "menu-open";
+    ViewBag.pc_a_4 = "active";
+    ViewBag.pc_0402 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 14px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .table-condensed thead tr:nth-child(2),
+    .table-condensed tbody {
+        display: none
+    }
+
+    .table-condensed thead th:nth-child(2) {
+        width: 150px;
+    }
+
+    #table1 tbody td:nth-of-type(3),
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(16) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(14) {
+        text-align: right;
+        padding-right: 4px
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="p18">Shot Name</th>
+                                    <th class="p18">Supplier ID</th>
+                                    <th class="p18">Supplier Name</th>
+                                    <th class="p18">Creation Date</th>
+                                    <th class="p18">Due Date</th>
+                                    <th class="p18">Order ID</th>
+                                    <th class="p18">Order Item</th>
+                                    <th class="p18">Product Name</th>
+                                    <th class="p18">Category Name</th>
+                                    <th class="p18">Ordered</th>
+                                    <th class="p18">Delivred</th>
+                                    <th class="p18">Remain</th>
+                                    <th class="p18">Confirm Date</th>
+                                    <th class="p18">Remain Qty</th>
+                                    <th class="p18">Confirm Time</th>
+                                    <th class="p18">Remark</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Purchase_Forms_/ConfirmRemain.js"></script>
+    <script type="text/javascript"></script>
+}

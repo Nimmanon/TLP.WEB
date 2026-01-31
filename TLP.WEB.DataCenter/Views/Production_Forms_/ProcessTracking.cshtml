@@ -1,0 +1,1117 @@
+﻿@{
+    ViewBag.Title = "Process Tracking";
+    ViewBag.IDView = "DATA-CENTER-PD-0001";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<link rel="stylesheet" href="~/css/dataTable/fixedHeader.dataTables.min.css" />
+<link rel="stylesheet" href="~/css/dataTable/fixedColumns.dataTables.min.css" />
+
+<style>
+    input[type=radio] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    input[type=checkbox] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table thead td, table thead th,
+    table tbody td, table tbody th,
+    table tfoot td, table tfoot th {
+        padding: 2px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: left;
+        padding-left: 4px
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card.card-outline-tabs .card-header .paginate_button a:hover {
+        border-top: 0px solid #dee2e6;
+    }
+
+    #table1 tr.even:hover td, #table1 tr.even:hover td.sorting_1,
+    #table1 tr.odd:hover td, #table1 tr.odd:hover td.sorting_1 {
+        background-color: #dee2e6;
+    }
+
+    /*    .table-condensed thead tr:nth-child(2),
+    .table-condensed tbody {
+        display: none
+    }
+
+    .table-condensed thead th:nth-child(2) {
+        width: 150px;
+    }*/
+
+    tr.odd td {
+        background-color: transparent;
+    }
+
+    #table3 tbody td:nth-of-type(7),
+    #table3 tbody td:nth-of-type(8),
+    #table4 tbody td:nth-of-type(5),
+    #table4 tbody td:nth-of-type(6) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(11),
+    #table3 tbody td:nth-of-type(9),
+    #table3 tbody td:nth-of-type(10),
+    #table3 tbody td:nth-of-type(11),
+    #table4 tbody td:nth-of-type(7),
+    #table4 tbody td:nth-of-type(8),
+    #table4 tbody td:nth-of-type(9),
+    #table4 tbody td:nth-of-type(10),
+    #table4 tbody td:nth-of-type(11),
+    #table4 tbody td:nth-of-type(12),
+    #table4 tbody td:nth-of-type(13),
+    #table4 tbody td:nth-of-type(14),
+    #table5 tbody td:nth-of-type(7),
+    #table5 tbody td:nth-of-type(8),
+    #table5 tbody td:nth-of-type(9),
+    #table5 tbody td:nth-of-type(10),
+    #table5 tbody td:nth-of-type(11),
+    #table6 tbody td:nth-of-type(7),
+    #table6 tbody td:nth-of-type(8),
+    #table6 tbody td:nth-of-type(9) {
+        text-align: right;
+        padding-right: 4px
+    }
+
+    #table4 tbody td:nth-of-type(1),
+    #table4 tbody td:nth-of-type(2),
+    #table4 tbody td:nth-of-type(3),
+    #table4 tbody td:nth-of-type(4),
+    #table4 tbody td:nth-of-type(5) {
+        text-align: left;
+        vertical-align: top;
+        padding-left: 4px
+    }
+
+    @@media (min-width: 1200px) {
+        .modal-xl {
+            max-width: 1150px;
+        }
+    }
+
+    @@media (min-width: 1400px) {
+        .modal-xl {
+            max-width: 1350px;
+        }
+    }
+
+    @@media (min-width: 1600px) {
+        .modal-xl {
+            max-width: 1550px;
+        }
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="r1" id="radio1">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Order ID</span>
+                                    </div>
+                                    <input class="form-control" name="radio1" id="orderID" onclick="this.select()" disabled>
+
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Product Name</span>
+                                    </div>
+                                    <input class="form-control" name="radio1" id="productName" onclick="this.select()" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Specification ID</span>
+                                    </div>
+                                    <input class="form-control" name="radio1" id="specificationID" onclick="this.select()" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Customer</span>
+                                    </div>
+                                    <select class="form-control select2" name="radio1" id="customerID" disabled></select>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" name="radio1" ng-click="m.clickSearch1()" disabled><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="r1" id="radio2">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ย้อนหลัง</span>
+                                    </div>
+                                    <select class="form-control" name="radio2" id="backDate" disabled>
+                                        <option value="15|false">15 All</option>
+                                        <option value="15|true">15 Notfinished</option>
+                                        <option value="30|false">30 All</option>
+                                        <option value="30|true">30 Notfinished</option>
+                                        <option value="60|false">60 All</option>
+                                        <option value="60|true">60 Notfinished</option>
+                                        @*<option value="90|false">90 All</option>
+                                        <option value="90|true">90 Notfinished</option>
+                                        <option value="120|false">120 All</option>
+                                        <option value="120|true">120 Notfinished</option>
+                                        <option value="">All</option>*@
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" name="radio2" ng-click="m.clickSearch2()" disabled><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                            <div class="oneLine" style="padding-left: 20px;">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="r1" id="radio3">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ย้อนหลัง</span>
+                                    </div>
+                                    <select class="form-control" name="radio3" disabled>
+                                        <option value="1">Requested End</option>
+                                        <option value="2">Latest End</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ข้อมูลถึงวันที่</span>
+                                    </div>
+                                    <input type="text" class="form-control" name="radio3" id="inputFDate" onkeydown="return false" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" name="radio3" ng-click="m.clickSearch3()" disabled><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        @*01*@
+                                        <th>#</th>
+                                        @*02*@
+                                        <th>#</th>
+                                        @*03*@
+                                        <th>#</th>
+                                        @*04*@
+                                        <th class="p18">Order ID</th>
+                                        @*05*@
+                                        <th class="p18">Product Name</th>
+                                        @*06*@
+                                        <th class="p18">Cust</th>
+                                        @*07*@
+                                        <th class="p18">Specification ID</th>
+                                        @*08*@
+                                        <th class="p18">AX WO</th>
+                                        @*09*@
+                                        <th class="p18">AX Remark</th>
+                                        @*10*@
+                                        <th class="p18">Seq Name</th>
+                                        @*11*@
+                                        <th class="p18">Status Time</th>
+                                        @*12*@
+                                        <th class="p18">Status</th>
+                                        @*13*@
+                                        <th class="p18">Requested End</th>
+                                        @*14*@
+                                        <th class="p18">Latest End</th>
+                                        @*15*@
+                                        <th class="p18">Plan Qty</th>
+                                        @*16*@
+                                        <th class="p18">Order ID (SM)</th>
+                                        @*17*@
+                                        <th class="p18">Mat (SM)</th>
+                                        @*18*@
+                                        <th class="p18">Full Fill (SM)</th>
+                                        @*19*@
+                                        <th class="p18">Mat (FG)</th>
+                                        @*20*@
+                                        <th class="p18">อยู่ในไลน์</th>
+                                        @*21*@
+                                        <th class="p18">Full Fill Qty</th>
+                                        @*22*@
+                                        <th class="p18">Open Qty</th>
+                                        @*23*@
+                                        <th class="p18">OS</th>
+                                        @*24*@
+                                        <th class="p18">จำนวนจ่าย</th>
+                                        @*25*@
+                                        <th class="p18">ค้างกลุ่ม</th>
+                                        @*26*@
+                                        <th class="p18">รอชั่งงาน</th>
+                                        @*27*@
+                                        <th class="p18">จอง+Stok PD</th>
+                                        @*28*@
+                                        <th class="p18">รับเข้าไลน์</th>
+                                        @*29*@
+                                        <th class="p18">Line</th>
+                                        @*30*@
+                                        <th class="p18">5000</th>
+                                        @*31*@
+                                        <th class="p18">5500</th>
+                                        @*32*@
+                                        <th class="p18">7000</th>
+                                        @*33*@
+                                        <th class="p18">7100</th>
+                                        @*34*@
+                                        <th class="p18">7200</th>
+                                        @*35*@
+                                        <th class="p18">8000</th>
+                                        @*36*@
+                                        <th class="p18">9000</th>
+                                        @*37*@
+                                        <th class="p18">8900</th>
+                                        @*38*@
+                                        <th></th>
+                                        @*39*@
+                                        <th>ค้างกลุ่มคงเหลือ</th>
+                                        @*40*@
+                                        <th>Order ID (SM)</th>
+                                        @*41*@
+                                        <th>Caldate Time</th>
+                                        @*42*@
+                                        <th>Estimate End Date</th>
+                                    </tr>
+                                    <tr>
+                                        <th class="bg-white" style="left: 0px; position: sticky;"></th>
+                                        <th class="bg-white" style="left: 31.0156px; position: sticky; "></th>
+                                        <th class="bg-white" style="left: 97.0468px; position: sticky; "></th>
+                                        <th style="left: 318.172px; position: sticky;"></th>
+                                        <th style="left: 395.219px; position: sticky;"></th>
+                                        <th style="left: 617.36px; position: sticky; "></th>
+                                        <th style="left: 694.407px; position: sticky;"></th>
+                                        <th style="left: 816.469px; position: sticky;"></th>
+                                        <th style="left: 918.531px; position: sticky;"></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalReData">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="overlay justify-content-center align-items-center" style="display: none" id="divModalLoading">
+                    <i class="fas fa-2x fa-sync fa-spin"></i>
+                </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Reset Data</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Order ID</span>
+                                    </div>
+                                    <input class="form-control" id="orderIDReData">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                    <button type="button" class="btn btn-success" ng-click="m.clickSaveReData()"><i class="fa-regular fa-floppy-disk"></i> Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalProductionCustomerViewTag">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+
+                <div class="modal-header">
+                    <h4 class="modal-title">Cust Tag</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th class="p18">Customer</th>
+                                        <th class="p18">Product Order ID</th>
+                                        <th class="p18">Sale Order ID</th>
+                                        <th class="p18">Sap Product Description</th>
+                                        <th class="p18">Customer Seq</th>
+                                        <th class="p18">Line</th>
+                                        <th class="p18">Shop</th>
+                                        <th class="p18">Lot Qty</th>
+                                        <th class="p18">Request Qty</th>
+                                        <th class="p18">Unit Pack</th>
+                                        <th class="p18">Due Date</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                       @*  <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show='m.tagTctc.cust == "TCTC"'>
+                            <div class="custom-control custom-radio">
+                                <input class="custom-control-input" type="radio" id="customRadio1" name="customRadio" checked>
+                                <label for="customRadio1" class="custom-control-label">กระดาษ 10*2</label>
+                            </div>
+                            <div class="custom-control custom-radio">
+                                <input class="custom-control-input" type="radio" id="customRadio2" name="customRadio">
+                                <label for="customRadio2" class="custom-control-label">กระดาษ 10*4</label>
+                            </div>
+                        </div> *@
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show='m.tagTctc.cust == "CTC"'>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Plan Qty</span>
+                                    </div>
+                                    <input type="text" class="form-control" ng-model="m.tagTctc.qty" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" ng-keyup="m.calculateTag(event)" />
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text" style="border-radius: 0.25rem;">/</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Full Fill Qty</span>
+                                    </div>
+                                    <input type="text" class="form-control" ng-model="m.tagTctc.fill" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" ng-keyup="m.calculateTag(event)" />
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show='m.tagTctc.cust == "CTC"'>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">แบ่ง</span>
+                                    </div>
+                                    <input type="text" class="form-control" onkeydown="return false" disabled ng-model="m.tagTctc.total" />
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickTagTCTC()">Print Tag</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDetail">
+        <div class="modal-dialog modal-xl mt-0">
+            <div class="modal-content bg-primary">
+                <div class="overlay justify-content-center align-items-center" style="display: none" id="divModalDetail">
+                    <i class="fas fa-2x fa-sync fa-spin"></i>
+                </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">รายละเอียด</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="card card-primary card-outline card-outline-tabs">
+                                <div class="card-header p-0 border-bottom-0">
+                                    <ul class="nav nav-tabs" id="custom-tabs-four-tab" role="tablist">
+                                        <li class="nav-item">
+                                            <a class="nav-link active" id="data-tab1" data-toggle="pill" href="#data1" role="tab" aria-controls="data1" aria-selected="true">
+                                                รายละเอียด Production Order
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="data-tab2" data-toggle="pill" href="#data2" role="tab" aria-controls="data2" aria-selected="false">
+                                                การ Supply และ Make Material
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="data-tab3" data-toggle="pill" href="#data3" role="tab" aria-controls="data3" aria-selected="false">
+                                                รายงานการจบ Process
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="data-tab4" data-toggle="pill" href="#data4" role="tab" aria-controls="data4" aria-selected="false">
+                                                การเปิด PO งานบ้าน
+                                            </a>
+                                        </li>
+                                        <li class="nav-item">
+                                            <a class="nav-link" id="data-tab5" data-toggle="pill" href="#data5" role="tab" aria-controls="data5" aria-selected="false">
+                                                Working Log
+                                            </a>
+                                        </li>
+                                    </ul>
+                                </div>
+                                <div class="card-body p-1" style="background-color:#f4f6f9">
+                                    <div class="tab-content" id="custom-tabs-four-tabContent">
+                                        <div class="tab-pane fade show active" id="data1" role="tabpanel" aria-labelledby="data-tab1">
+                                            <div class="card card-primary" ng-class="i.mainOrder == true ? 'card-primary' : 'card-warning'" ng-repeat="i in m.dataGetApi5">
+                                                <div class="card-header">
+                                                    <h3 class="card-title" ng-bind="i.mainOrder == true ? 'Production Order FG' : 'Production Order Semi'"></h3>
+                                                </div>
+                                                <div class="card-body">
+                                                    <div class="row">
+                                                        <div class="col-8 col-sm-8 col-md-8 col-lg-8 col-xl-8 rounded p-1">
+                                                            <table class="table-bordered border-dark bg-white mb-0 w-100">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <th>Order ID</th>
+                                                                        <td ng-bind="i.productionOrderID"></td>
+                                                                        <th>Ax SO</th>
+                                                                        <td ng-bind="i.ax_SO"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Ax WO</th>
+                                                                        <td ng-bind="i.ax_WO"></td>
+                                                                        <th>Product ID</th>
+                                                                        <td ng-bind="i.productID"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Product Name</th>
+                                                                        <td ng-bind="i.productText"></td>
+                                                                        <th>Model ID</th>
+                                                                        <td ng-bind="i.releasedExecutionModelID"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Model Version ID</th>
+                                                                        <td ng-bind="i.releasedExecutionModelVersionID"></td>
+                                                                        <th>Status</th>
+                                                                        <td ng-bind="i.productionOrderStatus"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Lot ID</th>
+                                                                        <td ng-bind="i.productionLotID"></td>
+                                                                        <th>Request ID</th>
+                                                                        <td ng-bind="i.productionRequestID"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Planed Qty</th>
+                                                                        <td ng-bind="i.planedQty"></td>
+                                                                        <th>Full Qty</th>
+                                                                        <td ng-bind="i.fullfillQty"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Open Qty</th>
+                                                                        <td ng-bind="i.openQty"></td>
+                                                                        <th>Specification ID</th>
+                                                                        <td ng-bind="i.productSpecificationID"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Dump Date</th>
+                                                                        <td ng-bind="i.dumpDateTime"></td>
+                                                                        <th>Earliest End</th>
+                                                                        <td ng-bind="i.earliestEnd"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Product Category ID</th>
+                                                                        <td ng-bind="i.producDetail.productCategoryID"></td>
+                                                                        <th>Product Detail</th>
+                                                                        <td ng-bind="i.producDetail.productDetail"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Product Packing</th>
+                                                                        <td ng-bind="i.producDetail.productPacking"></td>
+                                                                        <th>Product Weight</th>
+                                                                        <td ng-bind="i.producDetail.productWeight"></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                        <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 rounded p-1">
+                                                            <table class="table-bordered border-dark bg-white mb-0 w-100">
+                                                                <tbody>
+                                                                    <tr>
+                                                                        <th>Create On</th>
+                                                                        <td ng-bind="i.dateDetail.strCreateOn"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Requested Start</th>
+                                                                        <td ng-bind="i.dateDetail.strRequestedStart"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Requested End</th>
+                                                                        <td ng-bind="i.dateDetail.strRequestedEnd"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Earliest Start</th>
+                                                                        <td ng-bind="i.dateDetail.strEarliestStart"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Earliest End</th>
+                                                                        <td ng-bind="i.dateDetail.strEarliestEnd"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Latest Start</th>
+                                                                        <td ng-bind="i.dateDetail.strLatestStart"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Latest End</th>
+                                                                        <td ng-bind="i.dateDetail.strLatestEnd"></td>
+                                                                    </tr>
+                                                                    <tr>
+                                                                        <th>Changed On</th>
+                                                                        <td ng-bind="i.dateDetail.strChangedOn"></td>
+                                                                    </tr>
+                                                                </tbody>
+                                                            </table>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="data2" role="tabpanel" aria-labelledby="data-tab2">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                                    <div class="oneLine">
+                                                                        <div class="input-group">
+                                                                            <div class="input-group-prepend">
+                                                                                <span class="input-group-text">ข้อมูล</span>
+                                                                            </div>
+                                                                            <select class="form-control" id="getData">
+                                                                                <option value="Detail">รายการ</option>
+                                                                                <option value="Sum">สรุป</option>
+                                                                            </select>
+                                                                        </div>
+                                                                    </div>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show="m.showDataTable3_4">
+                                                                    <table id="table3" class="table table-bordered table-hover">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Task ID</th>
+                                                                                <th>Order ID</th>
+                                                                                <th>Main Order</th>
+                                                                                <th>Type</th>
+                                                                                <th>Status</th>
+                                                                                <th>Product ID</th>
+                                                                                <th>Product Name</th>
+                                                                                <th>Stock ID</th>
+                                                                                <th>Planed Qty</th>
+                                                                                <th>Total Qty</th>
+                                                                                <th>Open Qty</th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                    </table>
+                                                                </div>
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-hide="m.showDataTable3_4">
+                                                                    <table id="table4" class="table table-bordered">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th rowspan="2">Order ID</th>
+                                                                                <th rowspan="2">Main Order</th>
+                                                                                <th rowspan="2">Category</th>
+                                                                                <th rowspan="2">Product ID</th>
+                                                                                <th rowspan="2">Product Name</th>
+                                                                                <th rowspan="2">#</th>
+                                                                                <th colspan="3">Supply</th>
+                                                                                <th colspan="3">Make</th>
+                                                                                <th colspan="2">Stock</th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th>Planed</th>
+                                                                                <th>Conf</th>
+                                                                                <th>Open</th>
+                                                                                <th>Planed</th>
+                                                                                <th>Conf</th>
+                                                                                <th>Open</th>
+                                                                                <th>WH01</th>
+                                                                                <th>WH02</th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="data3" role="tabpanel" aria-labelledby="data-tab3">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                                    <table id="table5" class="table table-bordered table-hover">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>Order ID</th>
+                                                                                <th>Operation ID</th>
+                                                                                <th>Main Order</th>
+                                                                                <th>Resource ID</th>
+                                                                                <th>Reporting ID</th>
+                                                                                <th>Resource Finished</th>
+                                                                                <th>Processing Time</th>
+                                                                                <th>Planned Qty</th>
+                                                                                <th>Total Yield</th>
+                                                                                <th>Total Scrap</th>
+                                                                                <th>Open Qty</th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                                <th></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="data4" role="tabpanel" aria-labelledby="data-tab4">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                    <div class="card">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                                    <table class="table-bordered border-dark mb-0 w-100">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th style="text-align:center;vertical-align:middle">Order ID</th>
+                                                                                <th style="text-align:center;vertical-align:middle">SO</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Reff Key</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Product Name</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Doc</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Status</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Planed Qty</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Open Qty</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Send To Line</th>
+                                                                                <th style="text-align:center;vertical-align:middle">Create On</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.productionOrderID"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.ax_SO"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.reffKey"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.productText"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.doc"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.status"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-bind="m.dataGetApi8.planedQty"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-bind="m.dataGetApi8.openQty"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-bind="m.dataGetApi8.sendToLine"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-bind="m.dataGetApi8.strCreateOn"></td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="card" ng-repeat="i in m.dataGetApi8.osOpenPO">
+                                                        <div class="card-body">
+                                                            <div class="row">
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                                    <table class="table-bordered border-dark mb-0 w-100">
+                                                                        <thead class="bg-primary">
+                                                                            <tr>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Status</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">กลุ่ม & line</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Doc Key</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">วันที่สร้างเอกสาร</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Page</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" colspan="2">Stock Status</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Order</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Adjust</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">รอชั่ง นน.</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">จอง + Stock PD</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Send To Line</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary" rowspan="2">Open</th>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary">#</th>
+                                                                                <th style="text-align:center;vertical-align:middle" class="bg-primary">#</th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                        <tbody>
+                                                                            <tr ng-repeat="l in i.dataLine">
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''">
+                                                                                    <span class="" ng-class="l.docLineType == 0 || l.docLineType == 4 ? 'badge badge-warning' : l.docLineType == 1 ? 'badge badge-success' : l.docLineType == 2 || l.docLineType == 3 ? 'badge badge-danger' : ''" style="font-size:14px;" ng-bind="l.status"></span>
+                                                                                </td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.line"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.reffKey"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.strCreateOn"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.page"></td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''">
+                                                                                    <span ng-class="l.stockStatus == 'รับเข้า' ? 'badge badge-primary' : l.stockStatus == 'จอง' ? 'badge badge-info' :''" style="font-size:14px;" ng-bind="l.stockStatus"></span>
+                                                                                </td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''">
+                                                                                    <span ng-class="l.issueStatus == 'พร้อมจ่ายออก' ? 'badge badge-danger' : l.issueStatus == 'จ่ายออกเข้า LINE' ? 'badge badge-info' :''" style="font-size:14px;" ng-bind="l.issueStatus"></span>
+                                                                                </td>
+                                                                                <td style="text-align:center;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''">
+                                                                                    <span ng-style="l.docLineType == 0 || l.docLineType == 2 || l.docLineType == 4  ? {'background-color':'#FFFF00','color':'#FF0000'} : ''" ng-bind="l.adjustQtyNotConfirm"></span>
+                                                                                </td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.adjustQty"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.beforeWeight"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.stockPD"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''" ng-bind="l.sendToLine"></td>
+                                                                                <td style="text-align:right;vertical-align:middle" ng-style="$index == 0 || $index == (i.dataLine.length - 1) ? {'background-color':'#ffe1c8'} : ''">
+                                                                                    <span ng-style="l.docLineType == 0 || l.docLineType == 2 || l.docLineType == 4  ? {'background-color':'#FFFF00','color':'#FF0000'} : l.docLineType == 1 || l.docLineType == 3  ? {'background-color':'#FF0000','color':'#FFFFFF'} : ''" ng-bind="l.noti_NotReleased"></span>
+                                                                                </td>
+                                                                            </tr>
+                                                                        </tbody>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="tab-pane fade" id="data5" role="tabpanel" aria-labelledby="data-tab5">
+                                            <div class="row">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                                    <div class="card">
+                                                        <div class="card-body" style="min-height:200px">
+                                                            <div class="row">
+                                                                <div class="overlay-wrapper" ng-show="m.showDataPopUp[0]">
+                                                                    <div class="overlay dark" ng-show="m.showDataPopUp[1]">
+                                                                        <div class="card card-warning mb-0">
+                                                                            <div class="card-header">
+                                                                                <h3 class="card-title">แจ้งเตือน</h3>
+                                                                            </div>
+                                                                            <div class="card-body">
+                                                                                เนื่องจากมีข้อมูลเป็นจำนวนมาก จึงทำให้การโหลดใช้เวลามากขึ้น
+                                                                                คุณต้องการโหลดข้อมูลหรือไม่
+                                                                            </div>
+                                                                            <div class="card-footer text-right">
+                                                                                <button type="button" class="btn btn-primary" ng-click="m.clickLoadData()"><i class="fa-solid fa-file-arrow-down"></i> Load</button>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div>
+                                                                    <div class="overlay dark ng-hide" ng-hide="m.showDataPopUp[1]"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+                                                                </div>
+                                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-hide="m.showDataPopUp[0]">
+                                                                    <table id="table6" class="table table-bordered table-hover">
+                                                                        <thead>
+                                                                            <tr>
+                                                                                <th>#</th>
+                                                                                <th>Task ID</th>
+                                                                                <th>Order ID</th>
+                                                                                <th>Main Output Product</th>
+                                                                                <th>Operation ID</th>
+                                                                                <th>Confirm Main Resource ID</th>
+                                                                                <th>Planned Quantity</th>
+                                                                                <th>Total Confirm Qty</th>
+                                                                                <th>Remain</th>
+                                                                                <th></th>
+                                                                            </tr>
+                                                                        </thead>
+                                                                    </table>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMess">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>กรุณาระบุข้อมูล</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@* ?v=@Configuration["StaticVersion"] *@
+@* ?v=@DateTime.Now.Ticks *@
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/ProcessTracking.js?v=@Configuration["StaticVersion"]"></script>
+
+    <script src="~/js/dataTable/dataTables.fixedHeader.min.js"></script>
+    <script src="~/js/dataTable/dataTables.fixedColumns.min.js"></script>
+    <script src="~/js/dataTable/dataTables.rowsGroup.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

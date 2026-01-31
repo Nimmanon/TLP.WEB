@@ -1,0 +1,154 @@
+﻿@{
+    ViewBag.Title = "Generate New Material Id";
+    ViewBag.IDView = "DATA-CENTER-PC-0001";
+    ViewBag.pc_mo = "menu-open";
+    ViewBag.pc_a = "active";
+    ViewBag.pc_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">กลุ่มวัตถุดิบ</span>
+                            </div>
+                            <select id="selectMaterial" class="form-control select2"></select>
+                        </div>
+                    </div>
+                    <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">ผู้ผลิต</span>
+                            </div>
+                            <select id="selectManufacturer" class="form-control select2"></select>
+                        </div>
+                    </div>
+                    <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                        <button type="button" class="btn btn-danger" ng-click="m.buttonClickGetDataTable1()"><i class="fas fa-folder-plus"></i> Generate</button>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="input-group mt-1" style="display:block;">
+                            <div style="color:red">หมายเหตุ</div>
+                            <div style="color:red">*โปรดตรวจสอบ Part Name ในระบบ Sap ว่ามีอยู่แล้วหรือไม่ ระบบไม่ได้ตรวจสอบการซ้ำของ Part Name</div>
+                            <div style="color:red">*เลข Running จะนำเลขมากกว่า +1 ตัวอย่าง สายไฟ Belden รันล่าสุด B = 97, N = 100 ระบบจะให้ค่า Running = 101</div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="p18">ประเภทวัตถุดิบ</th>
+                                    <th class="p18">New Generat ID</th>
+                                    <th>Copy</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessageWarning">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>กรุณาเลือกวัตถุดิบ หรือ ผู้ผลิต</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Purchase_Forms_/GenerateNewMaterialId.js"></script>
+    <script type="text/javascript"></script>
+}

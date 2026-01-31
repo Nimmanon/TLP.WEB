@@ -1,0 +1,568 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .border-full {
+            text-align:center
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div id="divShow" style="display:none">
+        <page size="A4" style="font-size:12px;padding: 4mm 2mm 0mm 4mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div style="position: absolute;width:100%">
+                    <div style="position: absolute;">
+                        <img src="../Images/100-70.jpg">
+                        <div>เลขประจำตัวผู้เสียภาษี</div>
+                        <div>TAX REGISTRATION</div>
+                        <div>0115534002491</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 115px;top:3px">
+                        <h4 style="margin: 0 0 0 0">บริษัท ไทยลัสเตอร์ โปรดักส์ จำกัด</h4>
+                        <h5 style="margin: 0 0 0 0">THAI LUSTER PRODUCTS CO.,LTD.</h5>
+                        <div>นิคมอุตสาหกรรมอมตะซิตี้ชลบุรี 700/151 ม.1 ต.บ้านเก่า อ.พานทอง จ.ชลบุรี 20160</div>
+                        <div>Tel : (038) 213097-9 Fax : (038) 213133</div>
+                        <div>Amata City Chonburi Industrial Estate 700/151 Moo 1, T.Bankao, A.Panthong Chonburi 20160</div>
+                        <div>สำนักงานใหญ่</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 705px;top:3px">
+                        <div style="padding: 5px; border: 1px solid black; border-radius: 25%/50%;">ORIGINAL</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 610px;top: 45px;">
+                        <div style="padding: 5px;border: 1px solid black;border-radius:10px;height: 80px;width: 160px;">
+                            <div style="position: absolute">เลขที่<br />NO.</div>
+                            <div style="position: absolute;left: 35px;top: 13px;" ng-bind="i.invoiceID"></div>
+                            <hr style="margin: 0 0 0 0;border-top: 1px solid black;position: absolute;width: 100%;left: 0px;top: 40px;">
+                            <div style="position: absolute; top: 45px;">วันที่<br />DATE</div>
+                            <div style="position: absolute;left: 35px;top: 50px;" ng-bind="i.invoiceDate"></div>
+                        </div>
+                    </div>
+                    <div style="position: absolute;width:210mm;top: 100px;left:-3mm">
+                        <h3 style="margin: 0 0 0 0">ใบส่งสินค้าชั่วคราว</h3>
+                    </div>
+                    <div style="position:absolute;top: 125px;">
+                        <div style="position:absolute;top:7px;width:55px;">รหัสลูกค้า : </div>
+                        <div style="position:absolute;top:7px;left:70px;width:100px;text-align: left;" ng-bind="i.accountID"></div>
+                        <h2 style="margin:0 0 0 0;position:absolute;left:530px;width:130px;" ng-bind="i.billType"></h2>
+                        <div style="width:70px;position:absolute;top:7px;left:670px;" ng-bind="'หน้า ' + i.page + ' / ' + i.maxpage"></div>
+                        <div style="position:absolute;top:33px;text-align:left;">ชื่อลูกค้า<br>CUSTOMER</div>
+                        <div style="position:absolute;top:39px;left:70px;width:188mm;text-align:left;" ng-bind="i.accountName"></div>
+                        <div style="position:absolute;top:73px;text-align:left;">ที่อยู่<br />ADDRESS</div>
+                        <div style="position:absolute;top:79px;left:70px;width:188mm;text-align:left;" ng-bind="i.accountAddress"></div>
+                        <div style="position:absolute;top:109px;left:70px;width:20mm;text-align:left;" ng-bind="i.branchName"></div>
+                        <div style="position:absolute;top:109px;left:270px;width:32mm;text-align:left;">เลขที่ประจำตัวผู้เสียภาษี<br />TAX REGISTRATION</div>
+                        <div style="position:absolute;top:109px;left:400px;width:98mm;text-align:left;" ng-bind="i.taxNumber"></div>
+                    </div>
+                    <div style="position:absolute;top: 280px;">
+                        <div style="border:1px solid black;border-radius:10px;height: 100px;width: 204mm;">
+                            <div style="position:absolute;width:51mm;border:1px solid;border-top:0px;border-left:0px;">ใบสั่งซื้อเลขที่<br>ORDER NO.</div>
+                            <div style="position:absolute;width:51mm;left:51mm;border:1px solid;border-top:0px;border-left:0px;">ใบสั่งขายเลขที่<br>SALE ORDER NO.</div>
+                            <div style="position:absolute;width:51mm;left:102mm;border:1px solid;border-top:0px;border-left:0px;">เงื่อนไขการชำระเงิน<br>TERM OF PAYMENT</div>
+                            <div style="position:absolute;width:51mm;left:153mm;border:1px solid;border-top:0px;border-left:0px;border-right:0px;">วันครบกำหนดชำระ<br>DUE DATE</div>
+                            <div style="position:absolute;width:51mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:51mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:102mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:153mm;top:33px;height:67px"></div>
+                        </div>
+                    </div>
+                    <div style="position:absolute;top: 385px;">
+                        <div style="border:1px solid black;border-radius:10px;height: 14.5cm;width: 204mm;">
+                            <div style="position:absolute;width:12mm;border:1px solid;border-top:0px;border-left:0px;">ลำดับที่<br />ITEM</div>
+                            <div style="position:absolute;width:39mm;left:12mm;border:1px solid;border-top:0px;border-left:0px;">รหัสสินค้าบริษัท<br>PART OF TLP</div>
+                            <div style="position:absolute;width:73mm;left:51mm;border:1px solid;border-top:0px;border-left:0px;">รหัสสินค้าลูกค้า/รายการสินค้า<br>PART NO.CUSTOMER/NAME OF PRODUCT</div>
+                            <div style="position:absolute;width:22mm;left:124mm;border:1px solid;border-top:0px;border-left:0px;">จำนวน<br>QUANTITY</div>
+                            <div style="position:absolute;width:24mm;left:146mm;border:1px solid;border-top:0px;border-left:0px;">หน่วยละ<br>UNIT PRICE</div>
+                            <div style="position:absolute;width:34mm;left:170mm;border:1px solid;border-top:0px;border-left:0px;border-right:0px;">จำนวนเงิน (บาท)<br>AMOUNT (BAHT)</div>
+
+
+                            <div style="position:absolute;width:30mm;left:124mm;top:430px">รวมราคาทั้งหมด<br />TOTAL</div>
+                            <div style="position:absolute;width:30mm;left:124mm;top:470px">จำนวนภาษีมูลค่าเพิ่ม<br />VALUE ADDED TAX</div>
+                            <div style="position:absolute;width:32mm;left:124mm;top:510px">จำนวนเงินรวมทั้งสิ้น<br />TOTAL INCLUDED TAX</div>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 995px;">
+                        <div style="position:absolute;width:50mm;">....................................<br />ผู้รับสินค้า<br />(....................................)</div>
+                        <div style="position:absolute;width:56mm;left:50mm">....................................<br />ผู้อนุมัติ</div>
+                        <div style="position:absolute;width:40mm;left:114mm">....................................<br />ผู้ออกเอกสาร</div>
+                        <div style="position:absolute;width:51mm;left:149mm">....................................<br />ผู้ส่งสินค้า</div>
+                    </div>
+                </div>
+                <div style="padding-top:6.7cm;"></div>
+                <!--<div style="padding-top:2cm;">
+                <div style="float:left;width:82%;">&nbsp;</div>
+                <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceID"></div>
+            </div>-->
+                <!--<div style="padding-top: 0.8cm;">
+                <div style="float:left;width:82%">&nbsp;</div>
+                <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceDate"></div>
+            </div>-->
+                <!--<div style="padding-top: 1.1cm;">
+                <div style="float:left;width:9%;height:32.31px;">&nbsp;</div>
+                <div style="float:left;width:61%;text-align:left;height:32.31px;">
+                    <div style="height:32.31px;vertical-align:bottom;display:table-cell;" ng-bind="i.accountID"></div>
+                </div>
+                <div style="float:left;width:22%;text-align:center">
+                    <h2 style="margin:0px" ng-bind="i.billType">NON BOI</h2>
+                </div>
+                <div style="float:left;width:8%;text-align:left;height:32.31px;">
+                    <div style="height:32.31px;vertical-align:bottom;display:table-cell;font-size:12px" ng-bind="'หน้า ' + i.page + ' / ' + i.maxpage"></div>
+                </div>
+            </div>-->
+                <!--<div style="padding-top:1cm;">
+            <div style="float:left;width:9%">&nbsp;</div>
+            <div style="float:left;width:56%;text-align:left;word-wrap:break-word;" ng-bind="i.accountName"></div>
+            <div style="float:left;width:35%;text-align:left;">&nbsp;</div>
+                </div>-->
+                <!--<div style="padding-top:0.8cm;">
+            <div style="float:left;width:9%;height:38px;">&nbsp;</div>
+             <div style="float:left;width:56%;text-align:left;word-wrap:break-word;height:38px;" ng-bind="i.accountAddress"></div>
+             <div style="float:left;width:35%;text-align:left;height:38px;">&nbsp;</div>
+                  </div>-->
+                <!--<div style="padding-top:1cm;">
+            <div style="float:left;width:9%">&nbsp;</div>
+            <div style="float:left;width:43%;text-align:left;" ng-bind="i.branchName"></div>
+            <div style="float:left;width:48%;text-align:left;" ng-bind="i.taxNumber"></div>
+                </div>-->
+                <div style="padding-top:1.9cm;">
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center">-</div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center">-</div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.paymentTerms"></div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.dueDate"></div>
+                    </div>
+                </div>
+                <div style="padding-top:2.5cm;">
+                    <div style="float: left;width: 12mm; height: 0.55cm; word-wrap: break-word;"></div>
+                    <div style="float: left; width: 35mm; height: 0.55cm; word-wrap: break-word;font-size: 12px" ng-bind="i.showText"></div>
+                    <div style="float: left; width: 145mm; height: 0.55cm; word-wrap: break-word;"></div>
+                    <table style="width:100%;font-size:12px;height:9.76cm;" class="table-bordered">
+                        <tbody>
+                            <tr ng-repeat="l in i.invoiceItem">
+                                <td style="width:12mm;padding:0px 5px;" ng-bind="l.index == '' ? '&nbsp;' : l.index"></td>
+                                <td style="width:36mm;padding:0px 5px;text-align:left" ng-bind="l.productName == '' ? '&nbsp;' : l.productName"></td>
+                                <td style="width:70mm;padding:0px 5px;text-align:left" ng-style="$index == 18 ? {'text-align':'right'} : {'text-align':'left'} " ng-bind="l.productDesc == '' ? '&nbsp;' : l.productDesc"></td>
+                                <td style="width:21mm;padding:0px 5px;text-align:right" ng-bind="l.qty == '' ? '&nbsp;' : l.qty"></td>
+                                <td style="width:23mm;padding:0px 5px;text-align:right" ng-bind="l.unitPrice == '' ? '&nbsp;' : l.unitPrice"></td>
+                                <td style="width:33mm;padding:0px 5px;text-align:right" ng-bind="l.netPrice == '' ? '&nbsp;' : l.netPrice"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="height:3.2cm">
+                    <div style="float:left;height:1cm;width:118mm">
+                        <div style="height:1cm;width:118mm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.sumTotalPrice_ThaiBahtText"></div>
+                    </div>
+                    <div style="float:left;height:1cm;width:44mm">&nbsp;</div>
+                    <div style="float:left;height:1cm;width:30mm;text-align:right">
+                        <div style="height:1cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumNetPrice"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:139mm">&nbsp;</div>
+                    <div style="float:left;height:1.2cm;width:20mm">
+                        <div style="height:1.2cm;width:20mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.vat"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:33mm;text-align:right">
+                        <div style="height:1.2cm;width:33mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTaxPrice"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:162mm">&nbsp;</div>
+                    <div style="float:left;height:1.2cm;width:30mm;text-align:right">
+                        <div style="height:1.2cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTotalPrice"></div>
+                    </div>
+                </div>
+                <div style="padding-top:2.55cm;">
+                    <div style="float:left;width:70mm;text-align:left">&nbsp;</div>
+                    <div style="float:left;width:56mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                    <div style="float:left;width:40mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                    <div style="float:left;width:26mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                </div>
+            </div>
+        </page>
+        <page size="A4" style="font-size:12px;padding: 4mm 2mm 0mm 4mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div style="position: absolute;width:100%">
+                    <div style="position: absolute;">
+                        <img src="../Images/100-70.jpg">
+                        <div>เลขประจำตัวผู้เสียภาษี</div>
+                        <div>TAX REGISTRATION</div>
+                        <div>0115534002491</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 115px;top:3px">
+                        <h4 style="margin: 0 0 0 0">บริษัท ไทยลัสเตอร์ โปรดักส์ จำกัด</h4>
+                        <h5 style="margin: 0 0 0 0">THAI LUSTER PRODUCTS CO.,LTD.</h5>
+                        <div>นิคมอุตสาหกรรมอมตะซิตี้ชลบุรี 700/151 ม.1 ต.บ้านเก่า อ.พานทอง จ.ชลบุรี 20160</div>
+                        <div>Tel : (038) 213097-9 Fax : (038) 213133</div>
+                        <div>Amata City Chonburi Industrial Estate 700/151 Moo 1, T.Bankao, A.Panthong Chonburi 20160</div>
+                        <div>สำนักงานใหญ่</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 705px;top:3px">
+                        <div style="padding: 5px; border: 1px solid black; border-radius: 25%/50%;">COPY</div>
+                    </div>
+                    <div style="position: absolute;text-align:left;left: 610px;top: 45px;">
+                        <div style="padding: 5px;border: 1px solid black;border-radius:10px;height: 80px;width: 160px;">
+                            <div style="position: absolute">เลขที่<br />NO.</div>
+                            <div style="position: absolute;left: 35px;top: 13px;" ng-bind="i.invoiceID"></div>
+                            <hr style="margin: 0 0 0 0;border-top: 1px solid black;position: absolute;width: 100%;left: 0px;top: 40px;">
+                            <div style="position: absolute; top: 45px;">วันที่<br />DATE</div>
+                            <div style="position: absolute;left: 35px;top: 50px;" ng-bind="i.invoiceDate"></div>
+                        </div>
+                    </div>
+                    <div style="position: absolute;width:210mm;top: 100px;left:-3mm">
+                        <h3 style="margin: 0 0 0 0">ใบส่งสินค้าชั่วคราว</h3>
+                    </div>
+                    <div style="position:absolute;top: 125px;">
+                        <div style="position:absolute;top:7px;width:55px;">รหัสลูกค้า : </div>
+                        <div style="position:absolute;top:7px;left:70px;width:100px;text-align: left;" ng-bind="i.accountID"></div>
+                        <h2 style="margin:0 0 0 0;position:absolute;left:530px;width:130px;" ng-bind="i.billType"></h2>
+                        <div style="width:70px;position:absolute;top:7px;left:670px;" ng-bind="'หน้า ' + i.page + ' / ' + i.maxpage"></div>
+                        <div style="position:absolute;top:33px;text-align:left;">ชื่อลูกค้า<br>CUSTOMER</div>
+                        <div style="position:absolute;top:39px;left:70px;width:188mm;text-align:left;" ng-bind="i.accountName"></div>
+                        <div style="position:absolute;top:73px;text-align:left;">ที่อยู่<br />ADDRESS</div>
+                        <div style="position:absolute;top:79px;left:70px;width:188mm;text-align:left;" ng-bind="i.accountAddress"></div>
+                        <div style="position:absolute;top:109px;left:70px;width:20mm;text-align:left;" ng-bind="i.branchName"></div>
+                        <div style="position:absolute;top:109px;left:270px;width:32mm;text-align:left;">เลขที่ประจำตัวผู้เสียภาษี<br />TAX REGISTRATION</div>
+                        <div style="position:absolute;top:109px;left:400px;width:98mm;text-align:left;" ng-bind="i.taxNumber"></div>
+                    </div>
+                    <div style="position:absolute;top: 280px;">
+                        <div style="border:1px solid black;border-radius:10px;height: 100px;width: 204mm;">
+                            <div style="position:absolute;width:51mm;border:1px solid;border-top:0px;border-left:0px;">ใบสั่งซื้อเลขที่<br>ORDER NO.</div>
+                            <div style="position:absolute;width:51mm;left:51mm;border:1px solid;border-top:0px;border-left:0px;">ใบสั่งขายเลขที่<br>SALE ORDER NO.</div>
+                            <div style="position:absolute;width:51mm;left:102mm;border:1px solid;border-top:0px;border-left:0px;">เงื่อนไขการชำระเงิน<br>TERM OF PAYMENT</div>
+                            <div style="position:absolute;width:51mm;left:153mm;border:1px solid;border-top:0px;border-left:0px;border-right:0px;">วันครบกำหนดชำระ<br>DUE DATE</div>
+                            <div style="position:absolute;width:51mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:51mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:102mm;top:33px;border-right:1px solid;height:67px"></div>
+                            <div style="position:absolute;width:51mm;left:153mm;top:33px;height:67px"></div>
+                        </div>
+                    </div>
+                    <div style="position:absolute;top: 385px;">
+                        <div style="border:1px solid black;border-radius:10px;height: 14.5cm;width: 204mm;">
+                            <div style="position:absolute;width:12mm;border:1px solid;border-top:0px;border-left:0px;">ลำดับที่<br />TIEM</div>
+                            <div style="position:absolute;width:39mm;left:12mm;border:1px solid;border-top:0px;border-left:0px;">รหัสสินค้าบริษัท<br>PART OF TLP</div>
+                            <div style="position:absolute;width:73mm;left:51mm;border:1px solid;border-top:0px;border-left:0px;">รหัสสินค้าลูกค้า/รายการสินค้า<br>PART NO.CUSTOMER/NAME OF PRODUCT</div>
+                            <div style="position:absolute;width:22mm;left:124mm;border:1px solid;border-top:0px;border-left:0px;">จำนวน<br>QUANTITY</div>
+                            <div style="position:absolute;width:24mm;left:146mm;border:1px solid;border-top:0px;border-left:0px;">หน่วยละ<br>UNIT PRICE</div>
+                            <div style="position:absolute;width:34mm;left:170mm;border:1px solid;border-top:0px;border-left:0px;border-right:0px;">จำนวนเงิน (บาท)<br>AMOUNT (BAHT)</div>
+
+
+                            <div style="position:absolute;width:30mm;left:124mm;top:430px">รวมราคาทั้งหมด<br />TOTAL</div>
+                            <div style="position:absolute;width:30mm;left:124mm;top:470px">จำนวนภาษีมูลค่าเพิ่ม<br />VALUE ADDED TAX</div>
+                            <div style="position:absolute;width:32mm;left:124mm;top:510px">จำนวนเงินรวมทั้งสิ้น<br />TOTAL INCLUDED TAX</div>
+                        </div>
+                    </div>
+                    <div style="position: absolute; top: 995px;">
+                        <div style="position:absolute;width:50mm;">....................................<br />ผู้รับสินค้า<br />(....................................)</div>
+                        <div style="position:absolute;width:56mm;left:50mm">....................................<br />ผู้อนุมัติ</div>
+                        <div style="position:absolute;width:40mm;left:114mm">....................................<br />ผู้ออกเอกสาร</div>
+                        <div style="position:absolute;width:51mm;left:149mm">....................................<br />ผู้ส่งสินค้า</div>
+                    </div>
+                </div>
+                <div style="padding-top:6.7cm;"></div>
+                <!--<div style="padding-top:2cm;">
+                <div style="float:left;width:82%;">&nbsp;</div>
+                <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceID"></div>
+            </div>-->
+                <!--<div style="padding-top: 0.8cm;">
+                <div style="float:left;width:82%">&nbsp;</div>
+                <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceDate"></div>
+            </div>-->
+                <!--<div style="padding-top: 1.1cm;">
+                <div style="float:left;width:9%;height:32.31px;">&nbsp;</div>
+                <div style="float:left;width:61%;text-align:left;height:32.31px;">
+                    <div style="height:32.31px;vertical-align:bottom;display:table-cell;" ng-bind="i.accountID"></div>
+                </div>
+                <div style="float:left;width:22%;text-align:center">
+                    <h2 style="margin:0px" ng-bind="i.billType">NON BOI</h2>
+                </div>
+                <div style="float:left;width:8%;text-align:left;height:32.31px;">
+                    <div style="height:32.31px;vertical-align:bottom;display:table-cell;font-size:12px" ng-bind="'หน้า ' + i.page + ' / ' + i.maxpage"></div>
+                </div>
+            </div>-->
+                <!--<div style="padding-top:1cm;">
+            <div style="float:left;width:9%">&nbsp;</div>
+            <div style="float:left;width:56%;text-align:left;word-wrap:break-word;" ng-bind="i.accountName"></div>
+            <div style="float:left;width:35%;text-align:left;">&nbsp;</div>
+                </div>-->
+                <!--<div style="padding-top:0.8cm;">
+            <div style="float:left;width:9%;height:38px;">&nbsp;</div>
+             <div style="float:left;width:56%;text-align:left;word-wrap:break-word;height:38px;" ng-bind="i.accountAddress"></div>
+             <div style="float:left;width:35%;text-align:left;height:38px;">&nbsp;</div>
+                  </div>-->
+                <!--<div style="padding-top:1cm;">
+            <div style="float:left;width:9%">&nbsp;</div>
+            <div style="float:left;width:43%;text-align:left;" ng-bind="i.branchName"></div>
+            <div style="float:left;width:48%;text-align:left;" ng-bind="i.taxNumber"></div>
+                </div>-->
+                <div style="padding-top:1.9cm;">
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center">-</div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center">-</div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.paymentTerms"></div>
+                    </div>
+                    <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                        <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.dueDate"></div>
+                    </div>
+                </div>
+                <div style="padding-top:2.5cm;">
+                    <div style="float: left;width: 12mm; height: 0.55cm; word-wrap: break-word;"></div>
+                    <div style="float: left; width: 35mm; height: 0.55cm; word-wrap: break-word;font-size: 12px" ng-bind="i.showText"></div>
+                    <div style="float: left; width: 145mm; height: 0.55cm; word-wrap: break-word;"></div>
+                    <table style="width:100%;font-size:12px;height:9.76cm;" class="table-bordered">
+                        <tbody>
+                            <tr ng-repeat="l in i.invoiceItem">
+                                <td style="width:12mm;padding:0px 5px;" ng-bind="l.index == '' ? '&nbsp;' : l.index"></td>
+                                <td style="width:36mm;padding:0px 5px;text-align:left" ng-bind="l.productName == '' ? '&nbsp;' : l.productName"></td>
+                                <td style="width:70mm;padding:0px 5px;text-align:left" ng-style="$index == 18 ? {'text-align':'right'} : {'text-align':'left'} " ng-bind="l.productDesc == '' ? '&nbsp;' : l.productDesc"></td>
+                                <td style="width:21mm;padding:0px 5px;text-align:right" ng-bind="l.qty == '' ? '&nbsp;' : l.qty"></td>
+                                <td style="width:23mm;padding:0px 5px;text-align:right" ng-bind="l.unitPrice == '' ? '&nbsp;' : l.unitPrice"></td>
+                                <td style="width:33mm;padding:0px 5px;text-align:right" ng-bind="l.netPrice == '' ? '&nbsp;' : l.netPrice"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div style="height:3.2cm">
+                    <div style="float:left;height:1cm;width:118mm">
+                        <div style="height:1cm;width:118mm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.sumTotalPrice_ThaiBahtText"></div>
+                    </div>
+                    <div style="float:left;height:1cm;width:44mm">&nbsp;</div>
+                    <div style="float:left;height:1cm;width:30mm;text-align:right">
+                        <div style="height:1cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumNetPrice"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:139mm">&nbsp;</div>
+                    <div style="float:left;height:1.2cm;width:20mm">
+                        <div style="height:1.2cm;width:20mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.vat"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:33mm;text-align:right">
+                        <div style="height:1.2cm;width:33mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTaxPrice"></div>
+                    </div>
+                    <div style="float:left;height:1.2cm;width:162mm">&nbsp;</div>
+                    <div style="float:left;height:1.2cm;width:30mm;text-align:right">
+                        <div style="height:1.2cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTotalPrice"></div>
+                    </div>
+                </div>
+                <div style="padding-top:2.55cm;">
+                    <div style="float:left;width:70mm;text-align:left">&nbsp;</div>
+                    <div style="float:left;width:56mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                    <div style="float:left;width:40mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                    <div style="float:left;width:26mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                window.addEventListener('contextmenu', e => e.preventDefault())
+
+                this.ctrlShiftKey = function (e, keyCode) {
+                    return e.ctrlKey && e.shiftKey && e.keyCode === keyCode.charCodeAt(0);
+                }
+
+                window.addEventListener('keydown', e => {
+                    if (e.keyCode === 123 ||
+                        self.ctrlShiftKey(e, 'I') ||
+                        self.ctrlShiftKey(e, 'J') ||
+                        self.ctrlShiftKey(e, 'C') ||
+                        (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0))
+                    )
+                        e.preventDefault()
+                })
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                this.data = [];
+                var maxLine = 17;//18
+
+                this.getData = function () {
+                    $http({
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/CustomerInvoice_SAP/Get_CustomerInvoice_SumItem_Report',
+                        data: id,
+                    }).then(function successCallback(response) {
+                        var i = 0;
+                        var pass = true;
+                        var n = response.data[0].invoiceItem.length;//จำนวน Data
+                        var m = 0;
+                        do {
+                            self.data[i] = {
+                                'page': i + 1,
+                                'maxpage': 0,
+                                'invoiceID': response.data[0].invoiceID,
+                                'invoiceDate': self.returnDate(response.data[0].invoiceDate, 0),
+                                'billType': response.data[0].billType,
+                                'accountID': response.data[0].accountID,
+                                'accountName': response.data[0].accountName,
+                                'accountAddress': response.data[0].accountAddress,
+                                'branchName': response.data[0].branchName,
+                                'taxNumber': response.data[0].taxNumber,
+                                'paymentTerms': response.data[0].paymentTerms,
+                                'dueDate': self.returnDate(response.data[0].dueDate, 0),
+                                'showText': response.data[0].showText,
+                                'vat': response.data[0].vat,
+                                'invoiceItem': [],
+                                'sumTotalPrice_ThaiBahtText': '',
+                                'sumNetPrice': '-',
+                                'sumTaxPrice': '-',
+                                'sumTotalPrice': '-',
+                            }
+                            var j = 0;
+                            do {
+                                if (m >= n) {
+                                    self.data[i].invoiceItem[j] = {
+                                        'index': '',
+                                        'productName': '',
+                                        'productDesc': '',
+                                        'qty': '',
+                                        'unitPrice': '',
+                                        'netPrice': '',
+                                    }
+                                } else {
+                                    self.data[i].invoiceItem[j] = {
+                                        'index': m + 1,
+                                        'productName': response.data[0].invoiceItem[m].productName.substring(0, (response.data[0].invoiceItem[m].productName.length - 2)),
+                                        'productDesc': response.data[0].invoiceItem[m].productDesc,
+                                        'qty': self.returnNumber(response.data[0].invoiceItem[m].qty, 0),
+                                        'unitPrice': self.returnNumber(response.data[0].invoiceItem[m].unitPrice, 1),
+                                        'netPrice': self.returnNumber(response.data[0].invoiceItem[m].netPrice, 1),
+                                    }
+                                }
+
+                                j++;
+                                m++;
+                            } while (j <= maxLine)
+                            self.data[i].invoiceItem[j] = {
+                                'index': '',
+                                'productName': '',
+                                'productDesc': '',
+                                'qty': '',
+                                'unitPrice': '',
+                                'netPrice': '',
+                            }
+                            if (m >= n) {
+                                pass = false;
+                            }
+                            i++;
+                        } while (pass)
+
+                        for (var i = 0; i < self.data.length; i++) {
+                            self.data[i].maxpage = self.data.length;
+                        }
+                        self.data[self.data.length - 1].invoiceItem[18] = {
+                            'index': '',
+                            'productName': '',
+                            'productDesc': 'รวมจำนวนชุด',
+                            'qty': self.returnNumber(response.data[0].sumQty, 0),
+                        }
+                        self.data[self.data.length - 1].sumTotalPrice_ThaiBahtText = response.data[0].sumTotalPrice_ThaiBahtText;
+                        self.data[self.data.length - 1].sumNetPrice = self.returnNumber(response.data[0].sumNetPrice, 1);
+                        self.data[self.data.length - 1].sumTaxPrice = self.returnNumber(response.data[0].sumTaxPrice, 1);
+                        self.data[self.data.length - 1].sumTotalPrice = self.returnNumber(response.data[0].sumTotalPrice, 1);
+                        document.getElementById("divLoading").style.display = "none";
+                        document.getElementById("divShow").style.display = "block";
+                        /*setTimeout(function () { window.print(); }, 1000);*/
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

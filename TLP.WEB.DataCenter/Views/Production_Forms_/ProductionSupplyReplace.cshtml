@@ -1,0 +1,206 @@
+﻿@{
+    ViewBag.Title = "Production Supply Replace";
+    ViewBag.IDView = "DATA-CENTER-PD-0006";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_0006 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+    #table1 tbody td:nth-of-type(3),
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(13){
+        text-align: left;
+        padding-left: 4px;
+    }
+
+    #table1 tbody td:nth-of-type(5),
+    #table1 tbody td:nth-of-type(6),
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10){
+        text-align: right;
+        padding-right: 4px;
+    }
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">วันที่</span>
+                                </div>
+                                <input type="text" class="form-control" id="inputFDate" onkeydown="return false">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">ถึง วันที่</span>
+                                </div>
+                                <input type="text" class="form-control" id="inputTDate" onkeydown="return false">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <button type="button" class="btn btn-primary" ng-click="m.clickGetDataApi1()"><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-body">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Task ID</th>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Planned Qty</th>
+                                    <th>Allocated Qty</th>
+                                    <th>Confirmed Qty</th>
+                                    <th>Posted Qty</th>
+                                    <th>Issue Qty</th>
+                                    <th>Unit</th>
+                                    <th>Stock ID</th>
+                                    <th>Replace Product ID</th>
+                                    <th>Replace Product Name</th>
+                                    <th>Completed</th>
+                                    <th>Logs</th>
+                                    <th>Creation Date</th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <th></th>
+                                    <td></td>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/ProductionSupplyReplace.js"></script>
+    <script type="text/javascript">
+    </script>
+}

@@ -1,0 +1,262 @@
+﻿@{
+    ViewBag.Title = "Purchase Order Ageing";
+    ViewBag.IDView = "DATA-CENTER-DB-0002";
+    ViewBag.db_mo = "menu-open";
+    ViewBag.db_a = "active";
+    ViewBag.db_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 thead th:nth-of-type(4),
+    #table1 thead th:nth-of-type(5),
+    #table1 thead th:nth-of-type(6),
+    #table1 thead th:nth-of-type(7),
+    #table1 thead th:nth-of-type(8),
+    #table1 thead th:nth-of-type(9),
+    #table1 thead th:nth-of-type(10),
+    #table1 tbody td:nth-of-type(1),
+    #table1 tbody td:nth-of-type(2) {
+        cursor: pointer;
+    }
+
+    #table1 tbody td:nth-of-type(3),
+    #table2 tbody td:nth-of-type(2),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(12) {
+        text-align: left;
+        padding-left: 4px;
+    }
+
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(5),
+    #table1 tbody td:nth-of-type(6),
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(14),
+    #table2 tbody td:nth-of-type(15),
+    #table2 tbody td:nth-of-type(16),
+    #table2 tbody td:nth-of-type(17),
+    #table2 tbody td:nth-of-type(18) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+    /*
+    
+
+
+
+    #table2 tbody td:nth-of-type(2),
+    #table2 tbody td:nth-of-type(9) {
+        text-align: left;
+    }
+
+    #table2 tbody td:nth-of-type(11),
+    #table2 tbody td:nth-of-type(12),
+    #table2 tbody td:nth-of-type(13) {
+        text-align: right;
+    }*/
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">วันที่เริ่มสร้าง PO</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="inputFDate" onkeydown="return false">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <select class="form-control" id="group">
+                                        <option value="OS">OS</option>
+                                        <option value="RM">RM</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickShowData()">แสดงข้อมูลกราฟ</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 ng-hide" ng-show="m.showDiv1">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Shot Name</th>
+                                        <th>Account ID</th>
+                                        <th>Account Name</th>
+                                        <th>15 D</th>
+                                        <th>30 D</th>
+                                        <th>45 D</th>
+                                        <th>60 D</th>
+                                        <th>75 D</th>
+                                        <th>90 D</th>
+                                        <th>Over 90 D</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+                            <div id="container1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 ng-hide" ng-show="m.showDiv2">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Supplier ID</th>
+                                        <th>Supplier</th>
+                                        <th>Purchase Order Creation Date</th>
+                                        <th>Last Delivery Date</th>
+                                        <th>Ageing</th>
+                                        <th>Purchase Order ID</th>
+                                        <th>Purchase Order Item ID</th>
+                                        <th>Product ID</th>
+                                        <th>Product</th>
+                                        <th>Production Order ID</th>
+                                        <th>Ordered Quantity</th>
+                                        <th>Delivery Quantity</th>
+                                        <th>Diff Remain</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <th></th>
+                                        <td></td>
+                                        <th></th>
+                                        <th></th>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                        <td></td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/PurchaseOrderAgeing.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

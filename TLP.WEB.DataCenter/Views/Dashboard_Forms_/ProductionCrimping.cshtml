@@ -1,0 +1,256 @@
+﻿@{
+    Layout = null;
+}
+<html style="height: auto;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="/css/adminLTE/ionicons.min.css">
+    <link href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <link rel="stylesheet" href="/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="/css/dataTable/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-daygrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-timegrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-bootstrap/main.min.css">
+    <link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <style>
+        .oneLine {
+            position: relative;
+            display: inline-block;
+            padding: 0.25rem 0rem;
+        }
+
+        thead input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+        table thead td, table thead th,
+        table tbody td, table tbody th,
+        table tfoot td, table tfoot th {
+            padding: 2px;
+            vertical-align: middle;
+            font-size: 14px;
+            text-align: left;
+            padding-left: 4px
+        }
+
+        table.dataTable thead td, table.dataTable thead th,
+        table.dataTable tbody td, table.dataTable tbody th,
+        table.dataTable tfoot td, table.dataTable tfoot th {
+            padding: 2px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+            table.dataTable thead th.p18 {
+                padding-right: 18px;
+            }
+
+        .dataTables_wrapper .dataTables_info {
+            padding-top: 0.25em;
+            padding-left: 0.25em;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0.25em 0.50em;
+        }
+
+        #table1 tbody td:nth-of-type(1) {
+            text-align: left;
+            padding-left: 4px;
+        }
+
+        #table1 tbody td:nth-of-type(5),
+        #table1 tbody td:nth-of-type(6),
+        #table1 tbody td:nth-of-type(7) {
+            text-align: right;
+            padding-right: 4px;
+        }
+    </style>
+</head>
+<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true" style="height: auto;">
+    <div class="wrapper">
+        <div class="content-wrapper" style="min-height: 920.578px;">
+            <div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+                <div class="overlay-wrapper" id="divLoading">
+                    <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+@*                                     <div class="oneLine text-center" style="width:20%;padding:0.25rem 0.25rem;font-size:20px;font-weight: bold;"><div class="bg-success" ng-bind="'Connect PLC : ' + m.dataDivShow1[0]"></div></div>
+                                    <div class="oneLine text-center" style="width:20%;padding:0.25rem 0.25rem;font-size:20px;font-weight: bold;"><div class="bg-secondary" ng-bind="'Not Connect PLC : ' + m.dataDivShow1[1]"></div></div>
+                                    <div class="oneLine text-center" style="width:20%;padding:0.25rem 0.25rem;font-size:20px;font-weight: bold;"><div class="bg-warning" ng-bind="'Loss 1 Hour : ' + m.dataDivShow1[2]"></div></div>
+                                    <div class="oneLine text-center" style="width:20%;padding:0.25rem 0.25rem;font-size:20px;font-weight: bold;"><div class="bg-danger" ng-bind="'Out Of Service : ' + m.dataDivShow1[3]"></div></div> *@
+                                    <div class="oneLine" style="width:100%;padding:0.25rem 0.25rem;"><div class="input-group" style="justify-content: flex-end;" ng-bind="'Time UpDate : ' + m.dataDivShow1[4]"></div></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div id="container1"></div>
+                                    </div>
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <table id="table1" class="table table-bordered table-hove">
+                                            <thead>
+                                                <tr>
+                                                    <th>Due Plan</th>
+                                                    <th>Year/Month</th>
+                                                    <th>Required Date</th>
+                                                    <th>Spec</th>
+                                                    <th>Planed Qty</th>
+                                                    <th>Full Fill Qty</th>
+                                                    <th>Open Qty</th>
+                                                </tr>
+                                                <tr>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                    <th></th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+                        <div class="card">
+                            <div class="card-body">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div id="container2"></div>
+                                    </div>
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div id="container3"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+
+                    @*
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div id="container1"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hove">
+                                <thead>
+                                    <tr>
+                                        <th>Due Plan</th>
+                                        <th>Year/Month</th>
+                                        <th>Required Date</th>
+                                        <th>Spec</th>
+                                        <th>Planed Qty</th>
+                                        <th>Full Fill Qty</th>
+                                        <th>Open Qty</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div id="container2"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show="m.showDiv1">
+                            <div id="container4"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-hide="m.showDiv1">
+                            <div id="container3"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>*@
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    @inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+    @* ?v=@Configuration["StaticVersion"] *@
+    @* ?v=@DateTime.Now.Ticks *@
+
+    <script src="/plugins/angular-1.8.0/angular.min.js"></script>
+    <script src="/viewsScripts/App.js"></script>
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+    <script src="/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="/plugins/select2/js/select2.full.min.js"></script>
+    <script src="/dist/js/adminlte.min.js"></script>
+    <script src="/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="/js/dataTable/jquery.dataTables.min.js"></script>
+    <script src="/plugins/toastr/toastr.min.js"></script>
+    <script src="/js/angular/ui-bootstrap.js"></script>
+    <script src="/js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="/js/angular/underscore.js"></script>
+    <script src="/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="/plugins/jszip/jszip.min.js"></script>
+    <script src="/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/modules/drilldown.js"></script>
+
+    <script src="/viewsScripts/Dashboard_Forms_/ProductionCrimping.js?v=@Configuration["StaticVersion"]"></script>
+    <script type="text/javascript">
+    </script>
+</body>
+</html>

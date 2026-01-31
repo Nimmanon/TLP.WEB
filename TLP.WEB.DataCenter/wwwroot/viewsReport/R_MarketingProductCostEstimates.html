@@ -1,0 +1,291 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <!--width: 297mm;-->
+    <!--height: 210mm;-->
+</head>
+<body ng-controller="ReportController as r" style="text-align:center; vertical-align:middle;">
+    <div ng-repeat="i in r.dataAll">
+        <page size="A4L" style="padding: 0mm 0mm 0mm 0mm; height: 209mm; ">
+            <div class="page" style="width: 287mm; margin-left: 5mm; margin-right: 5mm; padding-top: 4mm;">
+                <div>
+                    <table style="width:100%; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 4mm 0mm;" border="1" ng-show="i.t1.length != 0">
+                        <thead style="border: 0.5mm solid #000000;">
+                            <tr>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Cust ID</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Product Cust</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Product Detail</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Product Id</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Product Name</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Material Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Over Head Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Service Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody style="border: 0.5mm solid #000000;">
+                            <tr ng-repeat="l in i.t1">
+                                <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.custID"></td>
+                                <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.productCust"></td>
+                                <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.productId"></td>
+                                <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.productName"></td>
+                                <td style="text-align:left; vertical-align: middle; padding: 1mm" ng-bind="l.productDetail"></td>
+                                <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.materialCost"></td>
+                                <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.overHeadCost"></td>
+                                <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.serviceCost"></td>
+                                <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.totalCost"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div>
+                    <table style="width:100%; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;" border="1">
+                        <thead style="border: 0.5mm solid #000000;">
+                            <tr>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Cost Type Name</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Original GL ID</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Material ID</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Material Name</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Value Qty</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Material Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">OverHead Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Service Cost</th>
+                                <th style="text-align:center;vertical-align:middle;padding:1mm">Total Cost</th>
+                            </tr>
+                        </thead>
+                        <tbody style="border: 0.5mm solid #000000;">
+                            <tr ng-repeat="l in i.t2">
+                                <td ng-show="l.col1" style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.costTypeName"></td>
+                                <td ng-show="l.col1" style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.originalGLID"></td>
+                                <td ng-show="l.col1" style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="l.materialID"></td>
+                                <td ng-show="l.col1" style="text-align:left;vertical-align:middle;padding:1mm" ng-bind="l.materialName"></td>
+                                <td ng-show="l.col1" style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.valueQty"></td>
+                                <td ng-show="l.col1" style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.materialCost"></td>
+                                <td ng-show="l.col1" style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.overHeadCost"></td>
+                                <td ng-show="l.col1" style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.serviceCost"></td>
+                                <td ng-show="l.col1" style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="l.totalCost"></td>
+                                <td ng-show="l.col2" style="text-align:center;vertical-align:middle;border-left:0.5mm solid #000000;border-right:0.5mm solid #000000;" colspan="9">
+                                    <div style="margin:3mm 5mm">
+                                        <table style="width:100%; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;" border="1">
+                                            <thead style="border: 0.5mm solid #000000;">
+                                                <tr>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Cost Type Name</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Original GL ID</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Material ID</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Material Name</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Value Qty</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Material Cost</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">OverHead Cost</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Service Cost</th>
+                                                    <th style="text-align:center;vertical-align:middle;padding:1mm">Total Cost</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody style="border: 0.5mm solid #000000;">
+                                                <tr ng-repeat="j in l.costEstimateSubDetail">
+                                                    <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="j.costTypeName"></td>
+                                                    <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="j.originalGLID"></td>
+                                                    <td style="text-align:center;vertical-align:middle;padding:1mm" ng-bind="j.materialID"></td>
+                                                    <td style="text-align:left;vertical-align:middle;padding:1mm" ng-bind="j.materialName"></td>
+                                                    <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="j.valueQty"></td>
+                                                    <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="j.materialCost"></td>
+                                                    <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="j.overHeadCost"></td>
+                                                    <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="j.serviceCost"></td>
+                                                    <td style="text-align:right;vertical-align:middle;padding:1mm" ng-bind="j.totalCost"></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </page>
+    </div>
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var a = Base64.decode(string);
+                this.templateId = a.split(",");
+                this.dataAll = [];
+                var l = 0;
+                var ll = 0;
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProductCost/GetProductCostDetail/' + self.templateId[l]
+                    }).then(function (response) {
+
+                        var dAll = {
+                            "t1": [],
+                            "t2": [],
+                        }
+                        var t1 = {
+                            "custID": "",
+                            "productCust": "",
+                            "productId": "",
+                            "productName": "",
+                            "productDetail": "",
+                            "materialCost": "",
+                            "overHeadCost": "",
+                            "serviceCost": "",
+                            "totalCost": "",
+                        }
+                        t1.custID = response.data[0].custID;
+                        t1.productCust = response.data[0].productCust;
+                        t1.productId = response.data[0].productId;
+                        t1.productName = response.data[0].productName;
+                        t1.productDetail = response.data[0].productDetail;
+                        t1.materialCost = response.data[0].materialCost != 0 ? response.data[0].materialCost + " " + response.data[0].materialCostCurrency : "";
+                        t1.overHeadCost = response.data[0].overHeadCost != 0 ? response.data[0].overHeadCost + " " + response.data[0].overHeadCostCurrency : "";
+                        t1.serviceCost = response.data[0].serviceCost != 0 ? response.data[0].serviceCost + " " + response.data[0].serviceCostCurrency : "";
+                        t1.totalCost = response.data[0].totalCost != 0 ? response.data[0].totalCost + " " + response.data[0].totalCostCurrency : "";
+
+                        dAll.t1[0] = t1;
+                        var s = 0;
+                        var e = response.data[0].costEstimateDetail.length;
+                        var end = 29;
+                        var start = 0;
+                        do {
+                            var t2 = {
+                                "costTypeName": response.data[0].costEstimateDetail[s].costTypeName,
+                                "originalGLID": response.data[0].costEstimateDetail[s].originalGLID,
+                                "materialID": response.data[0].costEstimateDetail[s].materialID,
+                                "materialName": response.data[0].costEstimateDetail[s].materialName,
+                                "valueQty": response.data[0].costEstimateDetail[s].valueQty != 0 ? response.data[0].costEstimateDetail[s].valueQty : "",
+                                "materialCost": response.data[0].costEstimateDetail[s].materialCost != 0 ? response.data[0].costEstimateDetail[s].materialCost + " " + response.data[0].costEstimateDetail[s].materialCostCurrency : "",
+                                "overHeadCost": response.data[0].costEstimateDetail[s].overHeadCost != 0 ? response.data[0].costEstimateDetail[s].overHeadCost + " " + response.data[0].costEstimateDetail[s].overHeadCostCurrency : "",
+                                "serviceCost": response.data[0].costEstimateDetail[s].serviceCost != 0 ? response.data[0].costEstimateDetail[s].serviceCost + " " + response.data[0].costEstimateDetail[s].serviceCostCurrency : "",
+                                "totalCost": response.data[0].costEstimateDetail[s].totalCost != 0 ? response.data[0].costEstimateDetail[s].totalCost + " " + response.data[0].costEstimateDetail[s].totalCostCurrency : "",
+                                "col1": true,
+                                "col2": false,
+                                "costEstimateSubDetail": [],
+                            }
+
+                            if (start > end) {
+                                start = 0
+                                end = 32;
+                                self.dataAll[ll] = dAll;
+                                ll++
+                                dAll = {
+                                    "t1": [],
+                                    "t2": [],
+                                }
+                            }
+                            dAll.t2[start] = t2;
+                            start++;
+                            if (response.data[0].costEstimateDetail[s].costEstimateSubDetail.length != 0) {
+                                t2 = {
+                                    "costTypeName": "",
+                                    "originalGLID": "",
+                                    "materialID": "",
+                                    "materialName": "",
+                                    "valueQty": "",
+                                    "materialCost": "",
+                                    "overHeadCost": "",
+                                    "serviceCost": "",
+                                    "totalCost": "",
+                                    "col1": false,
+                                    "col2": true,
+                                    "costEstimateSubDetail": [],
+                                }
+                                var q = 0;
+                                var ql = 0;
+                                end = end - 2;
+                                do {
+                                    var t3 = {
+                                        "costTypeName": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].costTypeName,
+                                        "originalGLID": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].originalGLID,
+                                        "materialID": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].materialID,
+                                        "materialName": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].materialName,
+                                        "valueQty": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].valueQty != 0 ? response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].valueQty : "",
+                                        "materialCost": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].materialCost != 0 ? response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].materialCost + " " + response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].materialCostCurrency : "",
+                                        "overHeadCost": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].overHeadCost != 0 ? response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].overHeadCost + " " + response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].overHeadCostCurrency : "",
+                                        "serviceCost": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].serviceCost != 0 ? response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].serviceCost + " " + response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].serviceCostCurrency : "",
+                                        "totalCost": response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].totalCost != 0 ? response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].totalCost + " " + response.data[0].costEstimateDetail[s].costEstimateSubDetail[q].totalCostCurrency : "",
+                                    }
+                                    t2.costEstimateSubDetail[ql] = t3
+                                    q++;
+                                    ql++
+                                    end--;
+                                    if (start > end) {
+                                        dAll.t2[start] = t2;
+                                        t2 = {
+                                            "costTypeName": "",
+                                            "originalGLID": "",
+                                            "materialID": "",
+                                            "materialName": "",
+                                            "valueQty": "",
+                                            "materialCost": "",
+                                            "overHeadCost": "",
+                                            "serviceCost": "",
+                                            "totalCost": "",
+                                            "col1": false,
+                                            "col2": true,
+                                            "costEstimateSubDetail": [],
+                                        }
+                                        start = 0
+                                        end = 32;
+                                        end = end - 2;
+                                        ql = 0;
+                                        self.dataAll[ll] = dAll;
+                                        ll++
+                                        dAll = {
+                                            "t1": [],
+                                            "t2": [],
+                                        }
+                                    }
+                                } while (q < response.data[0].costEstimateDetail[s].costEstimateSubDetail.length)
+                                dAll.t2[start] = t2;
+                                start++;
+                            }
+
+                            s++;
+                        } while (s < e)
+
+                        self.dataAll[ll] = dAll;
+                        if (l != (self.templateId.length - 1)) {
+                            ++l;
+                            ++ll;
+                            self.getData()
+                        }
+                        //setTimeout(function () { window.print(); }, 1000);
+                    }, function (response) {
+                        //-----
+                    });
+                }
+
+                self.getData();
+            }]);
+    </script>
+</body>
+</html>

@@ -1,0 +1,532 @@
+﻿@{
+    ViewBag.Title = "Create Survey To Log Stock Id";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Create Survey To Log Stock Id";
+    ViewBag.IDView = "DATA-CENTER-QA-0108";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    table.dataTable tbody td, table.dataTable tfoot th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.dataTable thead th {
+        padding: 2px 18px 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #table1 thead th:nth-of-type(10) {
+        padding: 2px 2px 2px 2px;
+    }
+
+    #table1 tbody td:nth-of-type(3) {
+        text-align: left;
+        padding-left: 8px;
+    }
+
+    #table1 tbody td:nth-of-type(5) {
+        text-align: left;
+        padding-left: 8px;
+    }
+
+    #table1 tbody td:nth-of-type(7) {
+        text-align: right;
+        padding-right: 8px;
+    }
+
+    #table1 tbody td:nth-of-type(8) {
+        text-align: right;
+        padding-right: 8px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Stock Id</span>
+                            </div>
+                            <input type="text" class="form-control float-right" id="inputText" ng-model="m.inputText" style="max-width:150px" ng-click="m.clickRemove()">
+                            <button type="button" class="btn btn-primary ml-1" ng-click="m.getTextData()"><i class="fas fa-search"></i> Search</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <table id="table1" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th>Inspection ID</th>
+                                    <th>Supplier Id</th>
+                                    <th>Supplier Name</th>
+                                    <th>Product Id</th>
+                                    <th>Product Name</th>
+                                    <th>Identified Stock Id</th>
+                                    <th>Lot Size</th>
+                                    <th>Inspec Qty</th>
+                                    <th>Inspec Date</th>
+                                    <th>#</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTemplateView">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Template</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <div class="row">
+                        <div class="col-xl-4" style="margin-top:5px">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 120px;">
+                                        Item Type
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.getResponseDataNew.itemType" disabled>
+                            </div>
+                        </div>
+                        <div class="col-xl-4" style="margin-top:5px">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 120px;">
+                                        Item Id
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.getResponseDataNew.itemId" disabled>
+                            </div>
+                        </div>
+                        <div class="col-xl-4" style="margin-top:5px">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 120px;">
+                                        Item Name
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.getResponseDataNew.itemName" disabled>
+                            </div>
+                        </div>
+                        <div class="col-xl-4" style="margin-top:5px">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width: 120px;">
+                                        RoHS Version
+                                    </span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.getResponseDataNew.roHS_Version" disabled>
+                            </div>
+                        </div>
+                        <div class="col-xl-12" style="margin-top:5px">
+                            <img ng-src="{{m.imageBase64}}" style="width:100%;max-height:274px" />
+                        </div>
+                        <div class="col-xl-12 mt-1">
+                            <table class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th style="width:5%;">Id</th>
+                                        <th style="width:20%;">วัดระยะ</th>
+                                        <th style="width:5%;">Min</th>
+                                        <th style="width:5%;">Max</th>
+                                        <th style="width:15%;">เครื่องมือวัด</th>
+                                        <th style="width:10%;">1</th>
+                                        <th style="width:10%;">2</th>
+                                        <th style="width:10%;">3</th>
+                                        <th style="width:10%;">4</th>
+                                        <th style="width:10%;">5</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in m.Dimention">
+                                        <td>{{item.groupLineNumber}}</td>
+                                        <td ng-bind="item.topicDetail"></td>
+                                        <td ng-bind="item.min"></td>
+                                        <td ng-bind="item.max"></td>
+                                        <td ng-bind="item.qA_InspecMeasuring_ToolId.text"></td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}dn1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1" ng-change="m.divChangeItemValueDimention(item.value_1,item.min,item.max,'0',$index)" ng-style="item.bgc['0']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}dt1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_1">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}dn2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2" ng-change="m.divChangeItemValueDimention(item.value_2,item.min,item.max,'1',$index)" ng-style="item.bgc['1']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}dt2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_2">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}dn3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3" ng-change="m.divChangeItemValueDimention(item.value_3,item.min,item.max,'2',$index)" ng-style="item.bgc['2']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}dt3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_3">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}dn4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4" ng-change="m.divChangeItemValueDimention(item.value_4,item.min,item.max,'3',$index)" ng-style="item.bgc['3']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}dt4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_4">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}dn5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5" ng-change="m.divChangeItemValueDimention(item.value_5,item.min,item.max,'4',$index)" ng-style="item.bgc['4']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}dt5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_5">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-bordered table-hover mt-1">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%;">Id</th>
+                                        <th style="width:30%;">สภาพภายนอก</th>
+                                        <th style="width:15%;">เครื่องมือวัด</th>
+                                        <th style="width:10%;">1</th>
+                                        <th style="width:10%;">2</th>
+                                        <th style="width:10%;">3</th>
+                                        <th style="width:10%;">4</th>
+                                        <th style="width:10%;">5</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in m.Appearance">
+                                        <td>{{item.groupLineNumber}}</td>
+                                        <td ng-bind="item.topicDetail"></td>
+                                        <td ng-bind="item.qA_InspecMeasuring_ToolId.text"></td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}an1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1" ng-change="m.divChangeItemValueAppearance(item.value_1,item.min,item.max,'0',$index)" ng-style="item.bgc['0']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}at1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_1">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}an2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2" ng-change="m.divChangeItemValueAppearance(item.value_2,item.min,item.max,'1',$index)" ng-style="item.bgc['1']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}at2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_2">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}an3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3" ng-change="m.divChangeItemValueAppearance(item.value_3,item.min,item.max,'2',$index)" ng-style="item.bgc['2']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}at3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_3">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}an4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4" ng-change="m.divChangeItemValueAppearance(item.value_4,item.min,item.max,'3',$index)" ng-style="item.bgc['3']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}at4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_4">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}an5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5" ng-change="m.divChangeItemValueAppearance(item.value_5,item.min,item.max,'4',$index)" ng-style="item.bgc['4']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}at5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_5">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <table class="table table-bordered table-hover mt-1">
+                                <thead>
+                                    <tr>
+                                        <th style="width: 5%;">Id</th>
+                                        <th style="width:30%;">ตัดสินใจ</th>
+                                        <th style="width:15%;">เครื่องมือวัด</th>
+                                        <th style="width:10%;">1</th>
+                                        <th style="width:10%;">2</th>
+                                        <th style="width:10%;">3</th>
+                                        <th style="width:10%;">4</th>
+                                        <th style="width:10%;">5</th>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="item in m.Judgement">
+                                        <td>{{item.groupLineNumber}}</td>
+                                        <td ng-bind="item.topicDetail"></td>
+                                        <td ng-bind="item.qA_InspecMeasuring_ToolId.text"></td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jn1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1" ng-change="m.divChangeItemValueJudgement(item.value_1,item.min,item.max,'0',$index)" ng-style="item.bgc['0']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jt1" ng-keyup="m.keyEvent($event)" ng-model="item.value_1">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_1">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jn2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2" ng-change="m.divChangeItemValueJudgement(item.value_2,item.min,item.max,'1',$index)" ng-style="item.bgc['1']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}jt2" ng-keyup="m.keyEvent($event)" ng-model="item.value_2">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_2">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jn3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3" ng-change="m.divChangeItemValueJudgement(item.value_3,item.min,item.max,'2',$index)" ng-style="item.bgc['2']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}jt3" ng-keyup="m.keyEvent($event)" ng-model="item.value_3">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_3">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jn4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4" ng-change="m.divChangeItemValueJudgement(item.value_4,item.min,item.max,'3',$index)" ng-style="item.bgc['3']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}jt4" ng-keyup="m.keyEvent($event)" ng-model="item.value_4">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_4">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>
+                                            <div class="animate-switch-container"
+                                                 ng-switch on="item.qA_InspecMeasuring_ToolId.Type">
+                                                <div class="animate-switch" ng-switch-when="0">
+                                                    <input type="number" class="form-control" id="{{item.groupLineNumber}}jn5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5" ng-change="m.divChangeItemValueJudgement(item.value_5,item.min,item.max,'4',$index)" ng-style="item.bgc['4']">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-when="1">
+                                                    <input type="text" class="form-control" id="{{item.groupLineNumber}}jt5" ng-keyup="m.keyEvent($event)" ng-model="item.value_5">
+                                                </div>
+                                                <div class="animate-switch" ng-switch-default>
+                                                    <select class="form-control" ng-model="item.value_5">
+                                                        <option ng-repeat="x in item.qA_InspecMeasuring_ToolId.ResultLists" value="{{x.value}}">{{x.value}}</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="m.clickGetDataSave()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSave">
+        <div class="modal-dialog">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>{{m.messageDataWarning}}</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/CreateSurveyToLogStockId.js"></script>
+    <script type="text/javascript"></script>
+}

@@ -1,0 +1,189 @@
+﻿@{
+    Layout = null;
+}
+<html style="height: auto;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="https://code.ionicframework.com/ionicons/2.0.1/css/ionicons.min.css">
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700">
+
+    <link href="~/plugins/jquery-timeto/timeTo.css" rel="stylesheet" />
+
+    <style>
+        .bg-green-head {
+            background-color: #C6E0B4;
+            color: #000000;
+        }
+
+        .bg-red-head {
+            background-color: #FF9999;
+            color: #000000;
+        }
+
+        .bg-grey-head {
+            background-color: #D9D9D9;
+            color: #000000;
+        }
+
+        .bg-green-body {
+            background-color: #E2EFDA;
+            color: #000000;
+        }
+
+        .bg-red-body {
+            background-color: #FFE5E5;
+            color: #000000;
+        }
+
+        .bg-grey-body {
+            background-color: #F2F2F2;
+            color: #000000;
+        }
+
+        .highcharts-container {
+            margin: 0 auto;
+        }
+    </style>
+</head>
+<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true" style="height: auto;">
+    <div class="wrapper">
+        <div style="background-color: #f4f6f9;height:100vh">
+            <div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+                <div class="overlay-wrapper" id="divLoading">
+                    <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+                </div>
+                <div class="row">
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-repeat="i in m.dataShow">
+                        <div class="card" style="min-width:1046px">
+                            <div class="card-body p-0">
+                                <table class="w-100 table-bordered text-center align-middle">
+                                    <tbody>
+                                        <tr style="height:50px">
+                                            <td rowspan="3" style="width:4%;min-width:67px" ng-class="m.classColorBody(i)">
+                                                <div style="transform:rotate(-45deg);font-size:2rem;" ng-bind="i.operation == 'Free' ? '' : i.operation"></div>
+                                            </td>
+                                            <td style="width:5%;min-width: 75px">
+                                                <div ng-bind="i.employeeID"></div>
+                                            </td>
+                                            <td rowspan="3" style="width: 10%; min-width: 100px;">
+                                                <img style="width:100%;min-width:97px;height:135px" ng-src="{{i.image}}" />
+                                            </td>
+                                            <td style="width:5%;min-width:75px">
+                                                <div ng-bind="i.unitRef"></div>
+                                            </td>
+                                            <td style="width: 11%; min-width: 169px;">
+                                                <div ng-bind="i.name"></div>
+                                            </td>
+                                            <td colspan="3">
+                                                <div id="cd{{i.employeeID}}" ng-open="m.countdown(i)"></div>
+                                            </td>
+                                            <td rowspan="3" style="width: 21%; min-width:140px;text-align:center">
+                                                <div id="container1_{{i.employeeID}}" ng-open="m.container1(i)"></div>
+                                            </td>
+                                            <td rowspan="3" style="width: 21%; min-width: 140px">
+                                                <div id="container2_{{i.employeeID}}" ng-open="m.container2(i)"></div>
+                                            </td>
+                                        </tr>
+                                        <tr style="height:45px">
+                                            <td ng-class="m.classColorHead(i)">สถานะ</td>
+                                            <td ng-class="m.classColorHead(i)">Order ID</td>
+                                            <td ng-class="m.classColorBody(i)" rowspan="2">
+                                                <b ng-bind="i.taskCurrent.mainOutputProductName"></b>
+                                            </td>
+                                            <td ng-class="m.classColorHead(i)" style="width:5%;min-width:81px">Remain Qty</td>
+                                            <td ng-class="m.classColorHead(i)" style="width:9%;min-width:100px">Start Time</td>
+                                            <td ng-class="m.classColorHead(i)" style="width:9%;min-width:100px">End Time</td>
+                                        </tr>
+                                        <tr style="height:45px">
+                                            <td ng-class="m.classColorBody(i)">
+                                                <b ng-bind="m.bindTextEmployeeID(i)"></b>
+                                            </td>
+                                            <td ng-class="m.classColorBody(i)">
+                                                <b ng-bind="i.taskCurrent.productionOrderID"></b>
+                                            </td>
+                                            <td ng-class="m.classColorBody(i)">
+                                                <b ng-bind="m.returnNumberData(i.taskCurrent.remainQty)"></b>
+                                            </td>
+                                            <td ng-class="m.classColorBody(i)">
+                                                <b ng-bind="m.bindTextTime(i,i.taskCurrent.startDateTime)"></b>
+                                            </td>
+                                            <td ng-class="m.classColorBody(i)">
+                                                <b ng-bind="m.bindTextTime(i,i.taskCurrent.estimateEndTime)"></b>
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalLine">
+                    <div class="modal-dialog modal-lg">
+                        <div class="modal-content bg-primary">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Line</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <div class="row" style="justify-content: center;">
+                                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                                        <button type="button" class="btn btn-block btn-success btn-lg" ng-click="m.clickGetDataApi1('AS-CK')">AS-CK</button>
+                                    </div>
+                                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                                        <button type="button" class="btn btn-block btn-success btn-lg" ng-click="m.clickGetDataApi1('AS-PK')">AS-PK</button>
+                                    </div>
+                                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                                        <button type="button" class="btn btn-block btn-success btn-lg" ng-click="m.clickGetDataApi1('AS-SP')">AS-SP</button>
+                                    </div>
+                                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                                        <button type="button" class="btn btn-block btn-success btn-lg" ng-click="m.clickGetDataApi1('QA-AS')">QA-AS</button>
+                                    </div>
+                                    <div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+                                        <button type="button" class="btn btn-block btn-success btn-lg" ng-click="m.clickGetDataApi1('QC')">QC</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="~/plugins/angular-1.8.0/angular.min.js"></script>
+
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/dist/js/adminlte.min.js"></script>
+
+    <script src="~/plugins/jquery-timeto/jquery.time-to.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+
+    <script src="/js/angular/underscore.js"></script>
+
+    <script src="~/viewsScripts/App.js"></script>
+    <script src="~/viewsScripts/Dashboard_Forms_/ProductionWorkingTransByLine.js"></script>
+    <script src="~/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script type="text/javascript"></script>
+</body>
+</html>
+
+

@@ -1,0 +1,262 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style>
+        .Content td, th {
+            border: 1px solid black;
+        }
+
+        .Content {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .Header-Content-Left {
+            font-size: 14px;
+            font-weight: bold;
+            vertical-align: middle;
+            text-align: left;
+            padding-left: 5px;
+        }
+
+        .Header-Content-Center {
+            font-size: 14px;
+            font-weight: bold;
+            vertical-align: middle;
+            text-align: center;
+            padding-left: 5px;
+        }
+
+        .Detail-Content-Left {
+            font-size: 11px;
+            vertical-align: middle;
+            text-align: left;
+            padding: 0px 0px 0px 5px;
+            height: 21px;
+            max-height: 21px;
+        }
+
+        .Detail-Content-Center {
+            font-size: 11px;
+            vertical-align: middle;
+            text-align: center;
+            padding: 0px 0px 0px 5px;
+            height: 21px;
+            max-height: 21px;
+        }
+
+        label {
+            padding: 3px 0px 0px 0px;
+        }
+    </style>
+</head>
+
+<body ng-controller="ReportController as r" style=" padding: 5mm 0cm 0cm 0cm; background: rgb(204,204,204); ">
+
+    <page size="A4" id="a1" style="display: none">
+
+        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+            <table>
+                <tr>
+                    <td> <img src="../Images/TLP3.jpg" width="70" height="50" style="margin-top:4.2mm; margin-bottom:3mm;" /></td>
+                    <td style="font-size:28px; font-weight:bold; padding-left:120px;" colspan="11">Thai Luster Product Co.,Ltd.</td>
+                </tr>
+            </table>
+            <table class="Content" style="width: 203mm;  ">
+                <tr>
+                    <td style="font-size:24px; font-weight:bold; text-align:center; vertical-align:middle;" colspan="13">Incoming Inspection Data Sheet <label style="font-size:14px;">( Doc No. {{r.items.qA_InspecSapIdReff}} )</label></td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Left">Supplier</td>
+                    <td class="Detail-Content-Left" colspan="5"><label ng-bind="r.items.supplierName"></label></td>
+                    <td class="Header-Content-Left" colspan="2">Lot. No.</td>
+                    <td class="Detail-Content-Left" colspan="3"><label ng-bind="r.items.identifiStockId"></label></td>
+                    <td class="Header-Content-Center" colspan="2" rowspan="2">RoHS <label ng-bind="r.items.roHS_Version"></label></td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Left">Part No.</td>
+                    <td class="Detail-Content-Left" colspan="5"><label ng-bind="r.items.itemId"></label></td>
+                    <td class="Header-Content-Left" colspan="2">Quantity</td>
+                    <td class="Detail-Content-Left" colspan="3"><label ng-bind="r.items.quantity"></label></td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Left" style="font-size:13px;">Part Name</td>
+                    <td class="Detail-Content-Left" colspan="5"><label ng-bind="r.items.itemName"></label></td>
+                    <td class="Header-Content-Left" colspan="2">AQL.</td>
+                    <td class="Detail-Content-Left" colspan="3"><label ng-bind="r.items.aqlQuantity"></label></td>
+                    <td class="Header-Content-Center">YES</td>
+                    <td class="Header-Content-Center">NO</td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Left">Part Type</td>
+                    <td class="Detail-Content-Left" colspan="5"><label ng-bind="r.items.itemType"></label></td>
+                    <td class="Header-Content-Left" colspan="2">Inspec. Date</td>
+                    <td class="Detail-Content-Left" colspan="3"><label ng-bind="r.items.inspecDate.substring(0, 10)"></label></td>
+                    <td class="Header-Content-Center">&#10004; </td>
+                    <td class="Header-Content-Center"></td>
+                </tr>
+                <tr>
+                    <td style="text-align:center; vertical-align:middle;" colspan="13">
+                        <img style="width:100%; height:220px;" ng-src="{{r.items.qA_InspecTemplate_HeaderImage.imageBase64}}" />
+                    </td>
+                </tr>
+                <tr>
+                    <td style="font-size:18px; font-weight:bold; text-align:center; vertical-align:middle;" colspan="13">จุดตรวจสอบ ( Inspection Point )</td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Center" style="width:20mm;">No.</td>
+                    <td class="Header-Content-Center" style="width:45mm;">วัดระยะ ( Dimension )</td>
+                    <td class="Header-Content-Center" style="width:12mm;">Min.</td>
+                    <td class="Header-Content-Center" style="width:12mm;">Max.</td>
+                    <td class="Header-Content-Center" style="width:12mm;">Tool</td>
+                    <td class="Header-Content-Center" style="width:12mm;">1</td>
+                    <td class="Header-Content-Center" style="width:12mm;">2</td>
+                    <td class="Header-Content-Center" style="width:12mm;">3</td>
+                    <td class="Header-Content-Center" style="width:12mm;">4</td>
+                    <td class="Header-Content-Center" style="width:12mm;">5</td>
+                    <td class="Header-Content-Center" style="width:35mm;" colspan="3">Remark</td>
+                </tr>
+                <tr ng-repeat="x in [].constructor(10) track by $index">
+                    <td class="Detail-Content-Center" style="width:20mm;"><label ng-bind="r.items_group1[$index].groupLineNumber"></label></td>
+                    <td class="Detail-Content-Left" style="width:45mm;"><label ng-bind="r.items_group1[$index].topicDetail"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].min"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].max"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].qA_InspecMeasuring_Tool.measuringToolId"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].value_1" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].value_2" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].value_3" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].value_4" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group1[$index].value_5" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Left" style="width:35mm;" colspan="3"><label ng-bind="r.items_group1[$index].remark"></label></td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Center" style="width:20mm;">No.</td>
+                    <td class="Header-Content-Center" style="width:69mm;" colspan="3">สภาพภายนอก ( Appearance )</td>
+                    <td class="Header-Content-Center" style="width:12mm;">Tool</td>
+                    <td class="Header-Content-Center" style="width:12mm;">1</td>
+                    <td class="Header-Content-Center" style="width:12mm;">2</td>
+                    <td class="Header-Content-Center" style="width:12mm;">3</td>
+                    <td class="Header-Content-Center" style="width:12mm;">4</td>
+                    <td class="Header-Content-Center" style="width:12mm;">5</td>
+                    <td class="Header-Content-Center" style="width:35mm;" colspan="3">Remark</td>
+                </tr>
+                <tr ng-repeat="x in [].constructor(10) track by $index">
+                    <td class="Detail-Content-Center" style="width:20mm;"><label ng-bind="r.items_group2[$index].groupLineNumber"></label></td>
+                    <td class="Detail-Content-Left" style="width:69mm;" colspan="3"><label ng-bind="r.items_group2[$index].topicDetail"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].qA_InspecMeasuring_Tool.measuringToolId"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].value_1" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].value_2" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].value_3" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].value_4" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group2[$index].value_5" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Left" style="width:35mm;" colspan="3"><label ng-bind="r.items_group2[0].remark"></label></td>
+                </tr>
+                <tr>
+                    <td class="Header-Content-Center" style="width:101mm;" colspan="5">&emsp;การตัดสินใจ ( Judgement )</td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group3[0].value_1" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group3[0].value_2" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group3[0].value_3" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group3[0].value_4" style="color:blue;"></label></td>
+                    <td class="Detail-Content-Center" style="width:12mm;"><label ng-bind="r.items_group3[0].value_5" style="color:blue;"></label></td>
+                    <td class="Header-Content-Center" style="width:35mm;" colspan="3"></td>
+                </tr>
+            </table>
+            <table class="Content" style="width: 203mm; ">
+                <tr>
+                    <td class="Header-Content-Center" style="width:85mm;" colspan="4">Measuring Tools</td>
+                    <td class="Header-Content-Center" style="width:60mm;" colspan="5">Standard</td>
+                    <td class="Header-Content-Center" style="width:27mm;" colspan="2">Inspection</td>
+                    <td class="Header-Content-Center" style="width:24mm;" colspan="2">Approved</td>
+                </tr>
+                <tr>
+                    <td class="Detail-Content-Left" style="width:85mm;" colspan="4">VS : Visually &emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp;&emsp; MM : Micro Meter</td>
+                    <td class="Detail-Content-Left" style="width:60mm;" colspan="5">1.Working Sandard</td>
+                    <td class="Detail-Content-Left" style="width:27mm;" colspan="2" rowspan="3"></td>
+                    <td class="Detail-Content-Left" style="width:24mm;" colspan="2" rowspan="3"> </td>
+                </tr>
+                <tr>
+                    <td class="Detail-Content-Left" style="width:85mm;" colspan="4">M : Measuring Tape &emsp;&emsp;&emsp;&emsp;&ensp;&ensp; BZ : Buzzer</td>
+                    <td class="Detail-Content-Left" style="width:60mm;" colspan="5">2.Drawing Material</td>
+                </tr>
+                <tr>
+                    <td class="Detail-Content-Left" style="width:85mm;" colspan="4">VC : Vernier Caliper &emsp;&emsp;&emsp;&emsp;&ensp;&nbsp; MT : Mutimeter</td>
+                    <td class="Detail-Content-Left" style="width:60mm;" colspan="5">3.Working Specification</td>
+                </tr>
+                <tr>
+                    <td class="Detail-Content-Left" style="width:85mm;" colspan="4">G : Gauge Measuring Tube</td>
+                    <td class="Detail-Content-Left" style="width:60mm;" colspan="5">4.Sampling Table (AQL 1.0)</td>
+                    <td class="Detail-Content-Left" style="width:27mm;" colspan="2">Date :<label ng-bind="r.items.inspecDate.substring(0, 10)"></label></td>
+                    <td class="Detail-Content-Left" style="width:24mm;" colspan="2">Date :</td>
+                </tr>
+            </table>
+            <table style="width: 203mm; ">
+                <tr>
+                    <td style="text-align:right; vertical-align:middle;" colspan="13">TLP-F-QA-001-23/11/63</td>
+                </tr>
+            </table>
+        </div>
+
+    </page>
+
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/ui-bootstrap.js"></script>
+    <script src="../js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="../js/angular/underscore.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", []);
+        app.controller("ReportController", ["$http",
+            function ($http) {
+                var self = this;
+                this.items = [];
+                this.items_group1 = [];
+                this.items_group2 = [];
+                this.items_group3 = [];
+
+                this.templateId = "";
+                this.decode = function () {
+                    var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                    var string = window.location.search.replace('?', '');
+                    self.templateId = Base64.decode(string);
+                }
+
+                this.getData = function () {
+                    self.decode();
+
+                    if ((typeof (self.templateId) !== 'undefined') && (self.templateId !== null) && (self.templateId !== "")) {
+
+                        var url = linkAPI() + '/apiTLP/InspecActualData/FindByActualId/' + self.templateId;
+
+                        $http.get(url)
+                            .success(function (result) {
+                                if (result.length > 0) {
+                                    document.getElementById('a1').style.display = "block";
+                                    self.items = result[0];
+                                    self.items_group1 = _.where(result[0].qA_InspecActual_TopicDatas, { groupId: 1 });
+                                    self.items_group2 = _.where(result[0].qA_InspecActual_TopicDatas, { groupId: 2 });
+                                    self.items_group3 = _.where(result[0].qA_InspecActual_TopicDatas, { groupId: 3 });
+                                    //setTimeout(function () { window.print(); }, 1000);
+                                }
+                                else {
+                                    alert("ไม่พบข้อมูล !!!");
+                                }
+                            });
+                    }
+
+                }
+
+                self.getData();
+            }]);
+    </script>
+</body>
+
+
+
+</html>

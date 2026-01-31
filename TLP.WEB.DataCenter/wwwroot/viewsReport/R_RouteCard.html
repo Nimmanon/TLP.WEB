@@ -1,0 +1,224 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+
+    <link href="../Content/Report_bootstrap.css" rel="stylesheet" />
+    <link href="../Content/Report.css" rel="stylesheet" />
+
+
+</head>
+<body style=" padding: 0mm 0mm 0mm 0cm; margin-top:0.0mm;" ng-controller="ReportController as r">
+    <div class="row" style="text-align:center; vertical-align:middle;" ng-show="r.load">
+        <!--<img src="../Image/loadmore.gif" />-->
+        <img src="../Image/LoadReport.gif" />
+    </div>
+    <page size="A4LCOPY" ng-hide="r.load">
+        <div class="row" style=" padding: 0mm 5mm 0mm 5mm; margin-top:1mm; margin-bottom:0mm; font-family:'Segoe UI';">
+
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-top:0mm;">
+                <label style="font-size:large; font-weight:normal; ">ใบส่งมอบสินค้าของฝ่ายผลิต (Route Card / Tablet)</label>
+            </div>
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                <div class="row">
+                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align:left; vertical-align:middle;">
+                        <label style="font-size:larger; font-weight:bold; float:left;">วันที่ทำรายการ : </label>
+                        <label style="font-size:larger; font-weight:bold; margin-left:1mm;" ng-bind="r.items[0].createdate">  </label>
+                        <label style="font-size:larger; font-weight:bold; margin-left:5mm;">เลขที่เอกสาร : </label>
+                        <label style="font-size:larger; font-weight:bold; margin-left:1mm;" ng-bind="r.items[0].id"> </label>
+                    </div>
+                    <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align:right; vertical-align:middle;">
+                        <label style="font-size:larger; font-weight:bold;" ng-bind="r.datenow"></label>
+                    </div>
+                </div>
+            </div>
+
+            <hr style="margin-top:1mm; margin-bottom:0mm; border-width: 0.5mm; border-color:#000000;" />
+
+            <div style=" height:13.5cm;">
+                <!--<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">-->
+                <table style="width:100%; margin-top:1mm;">
+                    <thead>
+                        <tr>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">NO.</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">Date</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">ที่ตั้ง</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">หมายเลขสินค้า</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">Batch</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">Good Qty</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">Sale Order</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">Seq</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">สมุดรายวันเลขที่</label></th>
+                            <th style="text-align:center; vertical-align:middle;"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;">โซนจัดเก็บ</label></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="item in r.items[0].details" style="margin-top:0mm; margin-bottom:0mm; padding:0px 0px 0px 0px;">
+
+                            <td style="text-align:right; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="$index+1"></label></td> <!--ng-bind="item.prodid"-->
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.packdate"></label></td> <!--ng-bind="item.itemid"></label></td>-->
+                            <td style="text-align:left; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.location"></label></td> <!--ng-bind="item.qtygood | currency:'':0"></label></td>-->
+                            <td style="text-align:left; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.itemid"></label></td> <!--ng-bind="item.saleorder"></label></td>-->
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.prodid"></label></td> <!--ng-bind="item.packdate"></label></td>-->
+                            <td style="text-align:right; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.qtygood | currency:'':0" ng-init="r.sum = r.sum + item.qtygood"></label></td> <!--ng-bind="item.wmsStorezoneid"></label></td>-->
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.saleorder"></label></td> <!--ng-bind="item.location"></label></td>-->
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.seq"></label></td>
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.journalid"></label></td> <!--ng-bind="item.journalid"></label></td>-->
+                            <td style="text-align:center; vertical-align:middle; padding:0px 0px 0px 0px; "><label style="font-size:larger; font-weight:normal;" ng-bind="item.wmsstorezoneid"></label></td> <!--ng-bind="item.worker"></label></td>-->
+                        </tr>
+                    </tbody>
+                </table>
+                <!--</div>-->
+            </div>
+            <hr style="margin-top:1mm; margin-bottom:0mm; border-width: 0.5mm; border-color:#000000;" />
+
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-top:2mm;">
+                <label style="font-size:larger; font-weight:bold; ">ทั้งหมด</label>
+                <label style="font-size:larger; font-weight:bold; border-bottom:0.5mm solid #000000;" ng-bind="r.items[0].details.length"></label>
+                <label style="font-size:larger; font-weight:bold; ">รายการ</label>
+                <label style="font-size:larger; font-weight:bold; margin-left:5mm;">จำนวนทั้งหมด</label>
+                <label style="font-size:larger; font-weight:bold; border-bottom:0.5mm solid #000000;" ng-bind="r.sum | currency:'':0"></label>
+                <label style="font-size:larger; font-weight:bold; ">ชุด</label>
+            </div>
+
+            <hr style="margin-top:1mm; margin-bottom:0mm; border-width: 0.5mm; border-color:#000000;" />
+
+            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-top:3mm;">
+                <div class="row">
+                    <div class="col-xs-3  col-sm-3  col-md-3  col-lg-3 ">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">ผู้บันทึกข้อมูล</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:1cm; ">
+                                <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">ผู้ส่งสินค้า</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:1cm; ">
+                                <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-3 col-sm-3 col-md-3 col-lg-3">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">ผู้รับสินค้า</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:1cm; ">
+                                <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-xs-2 col-sm-2 col-md-2 col-lg-2">
+                        <div class="row">
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; padding:0mm 0mm 0mm 0mm; margin-top:1.5cm;">
+                                <label style="font-size:larger; font-weight:normal;">TLP-F-PD-020-11/11/60</label>
+
+                            </div>
+                            <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; padding:0mm 0mm 0mm 0mm; margin-top:0.1cm;">
+                                <label style="font-size:larger; font-weight:normal;">RoHS</label>
+
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--<div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="margin-top:1mm; text-align:right; vertical-align:middle;">
+                 <label style="font-size:larger; font-weight:normal;">TLP-F-PD-020</label>
+            </div>-->
+        </div>
+        <!--<pre>{{r.items | json}}</pre>-->
+    </page>
+
+    <script src="../Scripts/jquery-2.2.3.js"></script>
+    <script src="../Scripts/angular.js"></script>
+    <script src="../Scripts/bootstrap.js"></script>
+    <script src="../Scripts/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['io-barcode']);
+        app.controller("ReportController", ["$http",
+
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+
+                this.decodedString = "";
+                this.decode = function () {
+                    // Create Base64 Object
+                    var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+
+                    // Define the string
+                    var string = window.location.search.replace('?', '');
+                    self.decodedString = Base64.decode(string);
+                }
+
+
+                this.items = [];
+                //var routeid = "1606B00001";
+                this.sum = 0;
+                this.load = true;
+
+                var date = new Date;
+                var month = ("0" + (date.getMonth() + 1))
+                var dates = ("0" + (date.getDate()))
+                var time = date.getHours().toString() + ":" + date.getMinutes().toString() + ":" + date.getSeconds().toString()
+                this.datenow = (dates.toString().length > 2 ? dates.toString().substring(1, 3) : dates) + "/" + (month.toString().length > 2 ? month.toString().substring(1, 3) : month) + "/" + date.getFullYear() + "  " + time;
+
+                this.refreshData = function () {
+
+                    self.decode();
+                    //var url = appRoot + "/Productions/GetPackingByUser?user=" + self.user.toString();
+                    var url = "/Productions/GetReportRouteCard?routeid=" + self.decodedString.toString();
+                    $http.get(url)
+                        .success(function (result) {
+                            self.items = result;
+                            self.load = false;
+
+                            // Create Base64 Object
+                            var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+
+                            // Define the string
+                            var sum_item = self.items[0].details.length;
+                            var sum_qty = 0;
+                            var journal = "";
+
+                            for (i = 0; i <= sum_item - 1; i++) {
+                                sum_qty = sum_qty + self.items[0].details[i].qtygood;
+
+                                if (journal != "") { journal = journal + "," + self.items[0].details[i].journalid }
+                                else { journal = self.items[0].details[i].journalid }
+
+                            }
+
+                            var string = self.items[0].id.toString() + "|" + self.items[0].id.substring(4, 5).toString() + "|" + sum_item.toString() + "|" + sum_qty.toString() + "|" + journal.toString();
+                            // Encode the String
+                            var encodedString = Base64.encode(string);
+                            //serviceHelper.navigateTo('VeiwReport/R_RouteCard.html?' + encodedString);
+                            window.open('/VeiwReport/R_RouteCardQR.html?' + encodedString);
+                        });
+                }
+                self.refreshData();
+
+            }
+        ]);
+    </script>
+</body>
+
+</html>

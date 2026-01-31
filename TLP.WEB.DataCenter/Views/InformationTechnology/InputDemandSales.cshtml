@@ -1,0 +1,198 @@
+﻿@{
+    ViewBag.Title = "Input Demand Sales (ยังไม่เสร็จแก้ไขใหม่)";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+@* เหลือส่วน Run Api *@
+<style>
+    input[type=radio] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    .table thead td, .table thead th,
+    .table tbody td, .table tbody th,
+    .table tfoot td, .table tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">File</span>
+                                    </div>
+                                    <div class="custom-file">
+                                        <input type="file" class="custom-file-input" id="input1" name="input1">
+                                        <label class="custom-file-label" for="input1">Choose file</label>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickPostDataApi1()" id="input3"></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table class="table table-bordered" style="width: 100%; min-width: max-content;">
+                                <tbody>
+                                    <tr>
+                                        <th class="w-50" style="background-color:#e9ecef">Sales Order ทั้งหมด</th>
+                                        <td class="text-right w-50" ng-bind="m.dg.length"></td>
+                                    </tr>
+                                    <tr>
+                                        <th style="background-color:#e9ecef">ดึงข้อมูล Sales แล้ว</th>
+                                        <th style="background-color:#e9ecef">Sales ที่ลบ Demand แล้ว</th>
+                                    </tr>
+                                    <tr>
+                                        <td class="text-right" ng-bind="m.ldg"></td>
+                                        <td class="text-right">0</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Token</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="input2" ng-model="m.dataToken">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickPutDataApi1()" id="input4" disabled>Run Api</button>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" id="input5" ng-click="m.clickStopApi1()" disabled>Stop Api</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table class="table table-bordered" style="width: 100%; min-width: max-content;">
+                                <tbody>
+                                    <tr>
+                                        <th style="background-color:#e9ecef">Row ทั้งหมด</th>
+                                        <td class="text-right">{{m.dataTable.length}}</td>
+                                        <th style="background-color:#e9ecef">เริ่มทำที่ Row</th>
+                                        <td><input type="text" class="form-control text-right" style="width:100px" id="input3" ng-model="m.numberApi"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <table class="table table-bordered" style="width: 100%; min-width: max-content;">
+                        <thead>
+                            <tr>
+                                <th>อันดับ</th>
+                                <th>Sale Order</th>
+                                <th>Line</th>
+                                <th>Message</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr ng-repeat="item in m.dataTable">
+                                <td ng-bind="$index"></td>
+                                <td ng-bind="item.saleOrder" ng-style="{'background-color': item.saleOrder != null ? '#D9D9D9' : ''}"></td>
+                                <td ng-bind="item.line" ng-style="{'background-color': item.saleOrder != null ? '#D9D9D9' : ''}"></td>
+                                <td ng-bind="item.message" ng-style="{'background-color': item.saleOrder != null ? '#D9D9D9' : item.message != null ? item.message =='OK' ? '#B6DF89': '#FFC1C1' :''}"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.messageWarning"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDanger">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">พบปัญหา</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.messageDanger"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPrimary">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">สําเร็จ</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark" ng-switch="m.messagePrimary">
+                    <p ng-switch-when="p1">จบการทำงานแล้ว</p>
+                    <p ng-switch-default=""></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/InformationTechnology/InputDemandSales.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

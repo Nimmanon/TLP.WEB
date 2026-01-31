@@ -1,0 +1,504 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .border-full {
+            text-align: center;
+        }
+
+        .row-one {
+            margin: 1rem 0px;
+        }
+
+        .oneLine {
+            position: relative;
+            display: inline-block;
+        }
+
+        .display-inline-block {
+            display: inline-block;
+        }
+
+        .border-bottom-s000 {
+            border-bottom: 1px solid #000000
+        }
+
+        table {
+            width: 100%
+        }
+
+            table.table1 thead td, table.table1 thead th,
+            table.table1 tbody td, table.table1 tbody th,
+            table.table1 tfoot td, table.table1 tfoot th {
+                padding: 1px 2px;
+                text-align: center;
+                vertical-align: middle;
+                font-size: 8px;
+                border: 1px solid #000000;
+            }
+    </style>
+</head>
+
+<body style=" padding: 0mm 0mm 0mm 0cm; margin-top:0.0mm;" ng-controller="ReportController as m">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div id="divShow" style="display:none">
+        <page size="A4" style="padding:4mm 5mm 4mm 4mm;font-size:12px;" ng-repeat="i in m.data.complete">
+            <!--ได้ขอบกระดาษเหลือภายใน w201 h289-->
+            <div class="row-one">
+                <div style="position: absolute; width: 201mm; text-align: right;" ng-bind="i.page + ' / ' + m.data.complete.length"></div>
+                <h4 class="m-0 text-center">รายการตัด OS เข้า Production Order</h4>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">เลขที่เอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 73.07px)" ng-bind="m.data.docId"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                    <div class="display-inline-block">ชื่อเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 60.55px)" ng-bind="m.data.docName"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">สถานะ</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 42.14px)" ng-bind="m.data.status"></div>
+                </div>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">วันที่สร้างเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 91.69px)" ng-bind="m.data.createDate"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">วันที่จบเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 81.89px)" ng-bind="m.data.completeDate"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                </div>
+            </div>
+
+            <div class="row-one" style="height: 1000.50px">
+                <!--เหลือพื้นที่นิดหน่อย-->
+                <table class="table1">
+                    <thead>
+                        <tr>
+                            <th>Production Order ID</th>
+                            <th>Production Task ID</th>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Identified Stock</th>
+                            <th>Source Logistics Area ID</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="l in i.detail">
+                            <td ng-bind="l.productionOrderID"></td>
+                            <td ng-bind="l.productionTaskID"></td>
+                            <td ng-bind="l.productID"></td>
+                            <td style="text-align:left" ng-bind="l.productName"></td>
+                            <td ng-bind="l.identifiedStock"></td>
+                            <td ng-bind="l.sourceLogisticsAreaID"></td>
+                            <td style="text-align:right" ng-bind="l.quantity"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </page>
+        <page size="A4" style="padding:4mm 5mm 4mm 4mm;font-size:12px;" ng-repeat="i in m.data.error">
+            <!--ได้ขอบกระดาษเหลือภายใน w201 h289-->
+            <div class="row-one">
+                <div style="position: absolute; width: 201mm; text-align: right;" ng-bind="i.page + ' / ' + m.data.error.length"></div>
+                <h4 class="m-0 text-center">รายการ Error พบปัญหาจากการตัด</h4>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">เลขที่เอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 73.07px)" ng-bind="m.data.docId"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                    <div class="display-inline-block">ชื่อเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 60.55px)" ng-bind="m.data.docName"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">สถานะ</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 42.14px)" ng-bind="m.data.status"></div>
+                </div>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">วันที่สร้างเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 91.69px)" ng-bind="m.data.createDate"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">วันที่จบเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 81.89px)" ng-bind="m.data.completeDate"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                </div>
+            </div>
+
+            <div class="row-one" style="height: 1000.50px">
+                <!--เหลือพื้นที่นิดหน่อย-->
+                <table class="table1">
+                    <thead>
+                        <tr>
+                            <th>Production Order ID</th>
+                            <th>Production Task ID</th>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Identified Stock</th>
+                            <th>Source Logistics Area ID</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="l in i.detail">
+                            <td ng-bind="l.productionOrderID"></td>
+                            <td ng-bind="l.productionTaskID"></td>
+                            <td ng-bind="l.productID"></td>
+                            <td style="text-align:left" ng-bind="l.productName"></td>
+                            <td ng-bind="l.identifiedStock"></td>
+                            <td ng-bind="l.sourceLogisticsAreaID"></td>
+                            <td style="text-align:right" ng-bind="l.quantity"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </page>
+        <page size="A4" style="padding:4mm 5mm 4mm 4mm;font-size:12px;" ng-repeat="i in m.data.move">
+            <!--ได้ขอบกระดาษเหลือภายใน w201 h289-->
+            <div class="row-one">
+                <div style="position: absolute; width: 201mm; text-align: right;" ng-bind="i.page + ' / ' + m.data.move.length"></div>
+                <h4 class="m-0 text-center">รายการ Goods Movement กรณีพบปัญหาจากการตัด</h4>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">เลขที่เอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 73.07px)" ng-bind="m.data.docId"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                    <div class="display-inline-block">ชื่อเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 60.55px)" ng-bind="m.data.docName"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">สถานะ</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 42.14px)" ng-bind="m.data.status"></div>
+                </div>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm;white-space: nowrap;">
+                    <div class="display-inline-block">วันที่สร้างเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 91.69px)" ng-bind="m.data.createDate"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                    <div class="display-inline-block">วันที่จบเอกสาร</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 81.89px)" ng-bind="m.data.completeDate"></div>
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap">
+                    <div class="display-inline-block">วันที่เคลื่อนย้าย</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 84px)" ng-bind="m.data.moveDate"></div>
+                </div>
+            </div>
+            <div class="row-one">
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                    <div class="display-inline-block">Confirmation ID</div>
+                    <div class="display-inline-block">:</div>
+                    <div class="display-inline-block border-bottom-s000 text-center" style="width: calc(100% - 93.44px)" ng-bind="m.data.moveConfirmationID"></div>
+                </div>
+                <div class="oneLine" style="width: 67mm; white-space: nowrap;">
+                </div>
+                <div class="oneLine" style="width: 66mm; white-space: nowrap;">
+                </div>
+            </div>
+            <div class="row-one" style="height: 970.50px;">
+                <!--เหลือพื้นที่นิดหน่อย-->
+                <table class="table1">
+                    <thead>
+                        <tr>
+                            <th>Production Order ID</th>
+                            <th>Production Task ID</th>
+                            <th>Product ID</th>
+                            <th>Product Name</th>
+                            <th>Identified Stock</th>
+                            <th>Source Logistics Area ID</th>
+                            <th>Quantity</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr ng-repeat="l in i.detail">
+                            <td ng-bind="l.productionOrderID"></td>
+                            <td ng-bind="l.productionTaskID"></td>
+                            <td ng-bind="l.productID"></td>
+                            <td style="text-align:left" ng-bind="l.productName"></td>
+                            <td ng-bind="l.identifiedStock"></td>
+                            <td ng-bind="l.sourceLogisticsAreaID"></td>
+                            <td style="text-align:right" ng-bind="l.quantity"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../js/angular/underscore.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var base64 = Base64.decode(string);
+                var jsonText = JSON.parse(base64);
+                var getDataApi1 = [];
+                this.data = {};
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProductionAutoMake/Get_Doc_AutoMake?Id=' + jsonText.id + '&Tab=' + jsonText.tab
+                    }).then(function successCallback(response) {
+                        getDataApi1 = [];
+                        getDataApi1 = response.data[0];
+                        self.getShowData();
+                        document.getElementById("divLoading").style.display = "none";
+                        document.getElementById("divShow").style.display = "block";
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.getShowData = function () {
+                    self.data = {
+                        "completeDate": returnDate(getDataApi1.completeDate, 4),
+                        "createDate": returnDate(getDataApi1.createDate, 4),
+                        "docId": getDataApi1.docId,
+                        "docName": getDataApi1.docName,
+                        "moveConfirmationID": getDataApi1.moveConfirmationID,
+                        "moveDate": returnDate(getDataApi1.moveDate, 4),
+                        "status": self.returnDataEdit(getDataApi1.status,0,0),
+                        "complete": [],
+                        "error": [],
+                        "move": [],
+                    };
+
+                    if (getDataApi1.complete.length != 0) {
+                        self.getComplete();
+                    }
+
+                    if (getDataApi1.error.length != 0) {
+                        self.getError();
+                    }
+
+                    if (getDataApi1.move.length != 0) {
+                        self.getMove();
+                    }
+                }
+
+                this.getComplete = function () {
+                    var pass1 = true;
+                    var pass2 = true;
+                    var loopPass = 0;
+                    var loopData = 0;
+                    var maxPass = 57 //0-57
+                    var maxData = getDataApi1.complete.length - 1
+                    var data = []
+
+                    do {
+                        pass2 = true;
+                        loopPass = 0;
+                        data = []
+                        do {
+                            data[loopPass] = {
+                                "productionOrderID": getDataApi1.complete[loopData].productionOrderID,
+                                "productionTaskID": getDataApi1.complete[loopData].productionTaskID,
+                                "productID": getDataApi1.complete[loopData].productID,
+                                "productName": getDataApi1.complete[loopData].productName,
+                                "identifiedStock": getDataApi1.complete[loopData].identifiedStock,
+                                "sourceLogisticsAreaID": getDataApi1.complete[loopData].sourceLogisticsAreaID,
+                                "quantity": returnNumber(getDataApi1.complete[loopData].quantity, 1)
+                            }
+                            loopPass++;
+                            loopData++;
+                            if (loopPass >= maxPass || loopData >= maxData) {
+                                pass2 = false
+                            }
+                        } while (pass2)
+                        self.data.complete[self.data.complete.length] = {
+                            "page": self.data.complete.length + 1,
+                            "detail": data
+                        }
+                        if (loopData >= maxData) {
+                            pass1 = false
+                        }
+                    } while (pass1)
+                }
+
+                this.getError = function () {
+                    var pass1 = true;
+                    var pass2 = true;
+                    var loopPass = 0;
+                    var loopData = 0;
+                    var maxPass = 57 //0-57
+                    var maxData = getDataApi1.error.length - 1
+                    var data = []
+
+                    do {
+                        pass2 = true;
+                        loopPass = 0;
+                        data = []
+                        do {
+                            data[loopPass] = {
+                                "productionOrderID": getDataApi1.error[loopData].productionOrderID,
+                                "productionTaskID": getDataApi1.error[loopData].productionTaskID,
+                                "productID": getDataApi1.error[loopData].productID,
+                                "productName": getDataApi1.error[loopData].productName,
+                                "identifiedStock": getDataApi1.error[loopData].identifiedStock,
+                                "sourceLogisticsAreaID": getDataApi1.error[loopData].sourceLogisticsAreaID,
+                                "quantity": returnNumber(getDataApi1.error[loopData].quantity, 1)
+                            }
+                            loopPass++;
+                            loopData++;
+                            if (loopPass >= maxPass || loopData >= maxData) {
+                                pass2 = false
+                            }
+                        } while (pass2)
+                        self.data.error[self.data.error.length] = {
+                            "page": self.data.error.length + 1,
+                            "detail": data
+                        }
+                        if (loopData >= maxData) {
+                            pass1 = false
+                        }
+                    } while (pass1)
+                }
+
+                this.getMove = function () {
+                    var pass1 = true;
+                    var pass2 = true;
+                    var loopPass = 0;
+                    var loopData = 0;
+                    var maxPass = 56 //0-57
+                    var maxData = getDataApi1.move.length - 1
+                    var data = []
+
+                    do {
+                        pass2 = true;
+                        loopPass = 0;
+                        data = []
+                        do {
+                            data[loopPass] = {
+                                "productionOrderID": getDataApi1.move[loopData].productionOrderID,
+                                "productionTaskID": getDataApi1.move[loopData].productionTaskID,
+                                "productID": getDataApi1.move[loopData].productID,
+                                "productName": getDataApi1.move[loopData].productName,
+                                "identifiedStock": getDataApi1.move[loopData].identifiedStock,
+                                "sourceLogisticsAreaID": getDataApi1.move[loopData].sourceLogisticsAreaID,
+                                "quantity": returnNumber(getDataApi1.move[loopData].quantity, 1)
+                            }
+                            loopPass++;
+                            loopData++;
+                            if (loopPass >= maxPass || loopData >= maxData) {
+                                pass2 = false
+                            }
+                        } while (pass2)
+                        self.data.move[self.data.move.length] = {
+                            "page": self.data.move.length + 1,
+                            "detail": data
+                        }
+                        if (loopData >= maxData) {
+                            pass1 = false
+                        }
+                    } while (pass1)
+                }
+
+                //function scrollHeightText(text) {
+                //    let div = document.createElement("div");
+                //    div.innerText = text;
+                //    div.style.width = '45mm';
+                //    div.style.padding = '1mm';
+                //    div.style.border = '1px solid #000000';
+                //    div.style.wordBreak = 'break-all';
+                //    div.style.whiteSpace = 'normal';
+                //    div.style.fontSize = '12px';
+                //    document.body.appendChild(div);
+                //    let height = div.scrollHeight + 0.79;
+                //    document.body.removeChild(div);
+                //    return height;
+                //}
+
+                this.returnDataEdit = function (data, index, col) {
+                    var r = '';
+                    switch (col) {
+                        case 0:
+                            switch (data) {
+                                case 1: r = "Create"; break;
+                                case 2: r = "Cal"; break;
+                                case 3: r = "Move"; break;
+                                case 4: r = "กำลังทำรายการตัด NG ตาม Order"; break;
+                                case 5: r = "Finish But Some Record Are Wrong"; break;
+                                case 6: r = "Complete"; break;
+                                case 7: r = "Exception Error (Make ReserveLot)"; break;
+                            }
+                            break;
+                }
+
+                return r;
+
+
+
+
+                //Status 1 = "Create"
+                //Status 2 = "Cal"
+                //Status 3 = "Move"
+                //Status 4 = "กำลังทำรายการตัด NG ตาม Order"
+                //Status 5 = "Finish But Some Record Are Wrong"
+                //Status 6 = "Complete"
+                //Status 7 = "Exception Error (Make ReserveLot)"
+            }
+
+                    self.getData();
+
+                }]);
+    </script>
+</body>
+
+</html>

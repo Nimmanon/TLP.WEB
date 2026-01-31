@@ -1,0 +1,333 @@
+﻿@{
+    ViewBag.Title = "Invoice คงค้าง";
+    ViewBag.IDView = "DATA-CENTER-AC-0101";
+    ViewBag.ac_mo = "menu-open";
+    ViewBag.ac_a = "active";
+    ViewBag.ac_mo_1 = "menu-open";
+    ViewBag.ac_a_1 = "active";
+    ViewBag.ac_0101 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	input[type=radio] {
+	    border: 0px;
+	    width: 20px;
+	    height: 20px;
+	}
+
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+	#table1 tbody td:nth-of-type(4), 
+	#table1 tbody td:nth-of-type(5), 
+	#table1 tbody td:nth-of-type(6) {
+        text-align: right;
+		padding-right:8px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-4">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">ลูกค้า</span>
+                            </div>
+                            <select id="selectCustomer" class="form-control select2"></select>
+						</div>
+                    </div>
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-4">
+						<div class="input-group">
+							<input type="radio" name="r1" value='1' style="margin-top:8px;margin-right:7px;" ng-model="r" id="inputDateRadio1">
+							<div class="input-group-prepend">
+								<span class="input-group-text">วันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputFDate" ng-disabled="r != 1"  onkeydown="return false">
+							<div class="input-group-prepend">
+								<span class="input-group-text">ถึง วันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputTDate" ng-disabled="r != 1"  onkeydown="return false">
+						</div>
+                    </div>
+					<div class="col-xl-4"></div>
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-4 mt-1">
+						<button type="button" class="btn btn-secondary" ng-click="m.buttonClickGetDataTable1()">ค้นหา Invoice</button>
+						<a class="btn btn-app bg-primary" style="padding: .375rem .75rem;font-size: 1rem;margin: 0 0 0 0;height: auto;border-radius: .25rem;" ng-click="m.aClickpopUpCreateBillingNote()">
+							<span class="badge bg-danger" ng-bind="m.spanNumberBillingNote" style="font-size: 12px;right: -5px;"></span>
+							Create BillingNote
+						</a>
+                    </div>
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-4 mt-1">
+						<div class="input-group">
+							<input type="radio" name="r1" value='2' style="margin-top:8px;margin-right:7px;" ng-model="r" id="inputDateRadio2">
+							<div class="input-group-prepend">
+								<span class="input-group-text">จนถึงวันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputFTDate" ng-disabled="r != 2"  onkeydown="return false">
+						</div>
+					</div>
+					<div class="col-xl-4 mt-1"></div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+						<table id="table1" class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th class="p18">Invoice</th>
+									<th class="p18">Invoice Date</th>
+									<th class="p18">AR Status</th>
+									<th class="p18">Net Value</th>
+									<th class="p18">Tax</th>
+									<th class="p18">Total</th>
+									<th><button type="button" class="btn btn-primary" style="padding: 0px 5px" id="buttonAll" disabled>เลือกทั้งหมด</button></th>
+									<th>#</th>
+								</tr>
+							</thead>
+							<tfoot>
+							    <tr>
+							    	<th></th>
+							    	<th></th>
+							    	<th></th>
+							    	<td></td>
+									<td></td>
+							    	<td></td>
+							    	<td></td>
+							    	<td></td>
+							    </tr>
+							</tfoot>
+						</table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalPopUpCreateBillingNote">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">วางบิล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="input-group">
+						<div class="input-group-prepend">
+							<span class="input-group-text" style="width:268.72px">วันที่วางบิล/Bill Date</span>
+						</div>
+						<input type="text" class="form-control" ng-model="m.showDataBillingNote.billDate" id="inputBillDate" onkeydown="return false" />
+					</div>
+					<div class="input-group mt-1">
+						<div class="input-group-prepend">
+							<span class="input-group-text" style="width:268.72px">เงื่อนไขของการชำระ/Payment Terms</span>
+						</div>
+						<input type="text" class="form-control" ng-model="m.showDataBillingNote.paymentTerms" ng-blur="m.inputBlurPaymentTerms(m.showDataBillingNote.paymentTerms)" ng-change="m.inputChangePaymentTerms(m.showDataBillingNote.paymentTerms)" onkeypress="return event.charCode >= 48 && event.charCode <= 57" />
+						<div class="input-group-append">
+							<span class="input-group-text">วัน</span>
+						</div>
+					</div>
+					<div class="input-group mt-1">
+						<div class="input-group-prepend">
+							<span class="input-group-text" style="width:268.72px">วันที่ครบกำหนด/Due Date</span>
+						</div>
+						<input type="text" class="form-control" ng-model="m.showDataBillingNote.dueDate" id="inputDueDate" onkeydown="return false" />
+					</div>
+					<div class="input-group mt-1">
+						<div class="input-group-prepend">
+							<span class="input-group-text" style="width:268.72px">อ้างอิง/Reference No.</span>
+						</div>
+						<input type="text" class="form-control" ng-model="m.showDataBillingNote.reffNo"  />
+					</div>
+					<div class="input-group mt-1">
+						<div class="input-group-prepend">
+							<span class="input-group-text" style="width:268.72px">คำอธิบาย</span>
+						</div>
+						<textarea class="form-control" style="min-height:38px;height:38px;" ng-model="m.showDataBillingNote.remark" ></textarea>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpCreateBillingNoteMessageSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpAddBill">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">วางบิล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="input-group">
+						<div class="input-group-prepend">
+							<span class="input-group-text">เลขที่ใบวางบิล/Bill No</span>
+						</div>
+						<input type="text" class="form-control" ng-model="m.showDataAddBill.docId"/>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpAddBillMessageSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpAddBillSave">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpAddBillSave()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpCreateBillingNoteMessageSave">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpCreateBillingNoteSave()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalMessageSaveOut">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-success">
+				<div class="modal-header">
+					<h4 class="modal-title">ข้อมูล</h4>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p style="margin-bottom: 0rem;" ng-bind="'Bill No. : ' + m.messageSaveOut"></p>
+				</div>
+				<div class="modal-footer text-right bg-white text-dark">
+					<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="m.buttonClickNextGetDataTable1()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalMessageWarning">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p style="margin-bottom: 0rem;" ng-bind="m.messageWarning"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Account_Forms_/Invoice.js"></script>
+    <script type="text/javascript"></script>
+}

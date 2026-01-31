@@ -1,0 +1,309 @@
+﻿@{
+    ViewBag.Title = "Working Log";
+    ViewBag.IDView = "DATA-CENTER-PM-0004";
+    ViewBag.pm_mo_4 = "menu-open";
+    ViewBag.pm_0004 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style type="text/css">
+    .bg-lightgrey {
+		background-color: #e2e2e2;
+	}
+
+    .w-150{
+        max-width:150px
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+    table.table1 tbody td,table.table1 tbody th{
+        padding: 2px;
+        padding-left:8px;
+        text-align: left;
+        vertical-align: middle;
+        font-size: 14px;
+        border: 1px solid #000000;
+    }
+
+    table.table1 tbody th{
+        width:21%;
+    }
+
+    table.table2 tbody td,table.table2 tbody th{
+        padding: 2px;
+        padding-left:8px;
+        text-align: left;
+        vertical-align: middle;
+        font-size: 14px;
+        border: 1px solid #000000;
+    }
+
+    table.table2 tbody th{
+        width:21%;
+    }
+
+    #table3 tbody td:nth-of-type(7),
+    #table3 tbody td:nth-of-type(8),
+    #table3 tbody td:nth-of-type(9) {
+        text-align: right;
+		padding-right:8px;
+    }
+
+    table.table4 thead td,table.table4 thead th,
+    table.table4 tbody td,table.table4 tbody th{
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+        border: 1px solid #000000;
+    }
+
+    .table4 tbody td:nth-of-type(1),
+    .table4 tbody td:nth-of-type(6) {
+        text-align: left;
+		padding-left:4px;
+    }
+
+    table.table5 thead td,table.table5 thead th,
+    table.table5 tbody td,table.table5 tbody th{
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+        border: 1px solid #000000;
+    }
+
+    .table5 tbody td:nth-of-type(1),
+    .table5 tbody td:nth-of-type(2)  {
+        font-weight: bold;
+    }
+
+
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-header">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+							    <div class="input-group-prepend">
+							    	<span class="input-group-text">Order ID</span>
+							    </div>
+							    <input type="text" class="form-control w-150 mr-2" id="inputOrderID" ng-keyup="m.keyupOrderID($event)" autofocus>
+                                <button type="button" class="btn btn-primary" id="btnSearch1" ng-click="m.clickGetDataTable1()">ค้นหา</button>
+						    </div>
+                        </div>
+                        <div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 mt-1">
+                            <div class="row">
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                    <table class="table1 table table-bordered border-dark bg-white mb-0">
+                                        <tbody>
+                                            <tr>
+                                                <th>Order ID</th>
+                                                <td ng-bind="m.dataTable0102.productionOrderID"></td>
+                                                <th>Ax SO</th>
+                                                <td ng-bind="m.dataTable0102.ax_SO"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Ax WO</th>
+                                                <td ng-bind="m.dataTable0102.ax_WO"></td>
+                                                <th>Product ID</th>
+                                                <td ng-bind="m.dataTable0102.productID"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Product Name</th>
+                                                <td ng-bind="m.dataTable0102.productText"></td>
+                                                <th>Model ID</th>
+                                                <td ng-bind="m.dataTable0102.releasedExecutionModelID"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Model Version ID</th>
+                                                <td ng-bind="m.dataTable0102.releasedExecutionModelVersionID"></td>
+                                                <th>Status</th>
+                                                <td ng-bind="m.dataTable0102.productionOrderStatus"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Lot ID</th>
+                                                <td ng-bind="m.dataTable0102.productionLotID"></td>
+                                                <th>Request ID</th>
+                                                <td ng-bind="m.dataTable0102.productionRequestID"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Planed Qty</th>
+                                                <td ng-bind="m.dataTable0102.planedQty"></td>
+                                                <th>Full Qty</th>
+                                                <td ng-bind="m.dataTable0102.fullfillQty"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Open Qty</th>
+                                                <td ng-bind="m.dataTable0102.openQty"></td>
+                                                <th>Specification ID</th>
+                                                <td ng-bind="m.dataTable0102.productSpecificationID"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Dump Date</th>
+                                                <td ng-bind="m.dataTable0102.dumpDateTime"></td>
+                                                <th>Earliest End</th>
+                                                <td ng-bind="m.dataTable0102.earliestEnd"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Product Category ID</th>
+                                                <td ng-bind="m.dataTable0102.producDetail == null ? '&nbsp;' : m.dataTable0102.producDetail.productCategoryID"></td>
+                                                <th>Product Detail</th>
+                                                <td ng-bind="m.dataTable0102.producDetail == null ? '&nbsp;' : m.dataTable0102.producDetail.productDetail"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Product Packing</th>
+                                                <td ng-bind="m.dataTable0102.producDetail == null ? '&nbsp;' : m.dataTable0102.producDetail.productPacking"></td>
+                                                <th>Product Weight</th>
+                                                <td ng-bind="m.dataTable0102.producDetail == null ? '&nbsp;' : m.dataTable0102.producDetail.productWeight"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                                    <table class="table2 table table-bordered border-dark bg-white mb-0">
+                                        <tbody>
+                                            <tr>
+                                                <th>Create On</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strCreateOn"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Requested Start</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strRequestedStart"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Requested End</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strRequestedEnd"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Earliest Start</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strEarliestStart"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Earliest End</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strEarliestEnd"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Latest Start</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strLatestStart"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Latest End</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strLatestEnd"></td>
+                                            </tr>
+                                            <tr>
+                                                <th>Changed On</th>
+                                                <td ng-bind="m.dataTable0102.dateDetail.strChangedOn"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-7 col-sm-7 col-md-7 col-lg-7 col-xl-7 mt-1">
+                            <table id="table3" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Task ID</th>
+                                        <th>Order ID</th>
+                                        <th>Main Output Product</th>
+                                        <th>Operation ID</th>
+                                        <th>Confirm Main Resource ID</th>
+                                        <th>Planned Quantity</th>
+                                        <th>Total Confirm Qty</th>
+                                        <th>Remain</th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/PlanMachineCrimping_/WorkingLog.js"></script>
+    <script type="text/javascript"></script>
+}

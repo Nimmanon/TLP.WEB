@@ -1,0 +1,255 @@
+﻿@{
+    ViewBag.Title = "Create Template Incoming";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Create Template Incoming";
+    ViewBag.IDView = "DATA-CENTER-QA-0105";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    table.table tbody td {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.table thead th {
+        padding: 2px 2px 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                        <div class="input-group">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width:120.83px">Sap Item Type</span>
+                                </div>
+                                <select ng-options="i.text for i in m.optionDataItemType.data track by i.value" ng-model="m.optionDataItemType.getData" style="width: calc(100% - 120.83px);" ng-change="m.getDataIdName()"></select>
+                            </div>
+                        </div>
+                        <div class="input-group mt-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:120.83px">Item Id</span>
+                            </div>
+                            <select id="optionDataItemId" class="form-control select2"></select>
+                        </div>
+                        <div class="input-group mt-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:120.83px">Item Name</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.data.itemName" disabled>
+                        </div>
+                        <div class="input-group mt-1">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:120.83px">RoHS Version</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.data.roHS_Version">
+                        </div>
+                        <div class="input-group mt-1">
+                            <div class="input-group">
+                                <div class="input-group-append">
+                                    <span class="input-group-text" style="width:120.83px">Image</span>
+                                </div>
+                                <select id="optionDataImage" class="form-control select2"></select>
+                            </div>
+                        </div>
+                        <div class="input-group mt-1">
+                            <div class="custom-control custom-checkbox">
+                                <input class="custom-control-input" type="Checkbox" id="active" ng-model="m.data.active" ng-value='true' ng-checked="m.data.active">
+                                <label for="active" class="custom-control-label">Active</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6 text-center">
+                        <img ng-src="{{m.imageBase64}}" style="max-height:234px;max-width:783.5px;border: 1px solid black" />
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1 border border-dark">
+                        <button type="button" class="btn btn-primary mt-1" ng-click="m.clickAddDimention()">เพิ่มวัดระยะ</button>
+                        <table class="table table-bordered table-hover mt-3">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">Id</th>
+                                    <th style="width: 30%;">วัดระยะ</th>
+                                    <th style="width: 10%;">Min</th>
+                                    <th style="width: 10%;">Max</th>
+                                    <th style="width: 20%;">เครื่องมือวัด</th>
+                                    <th style="width: 20%;">Remark</th>
+                                    <th style="width: 5%;">#</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in m.dimention">
+                                    <td ng-bind="item.groupLineNumber"></td>
+                                    <td><input type="text" style="height: 28px;padding: 1px 2px;" class="form-control" ng-model="item.topicDetail"></td>
+                                    <td><input type="number" style="height: 28px;padding: 1px 2px;" class="form-control" ng-model="item.min"></td>
+                                    <td><input type="number" style="height: 28px;padding: 1px 2px;" class="form-control" ng-model="item.max"></td>
+                                    <td>
+                                        <select class="form-control" style="height: 28px;padding: 1px 2px;" ng-options="o.text for o in m.optionDataTool.data track by o.value" ng-model="item.qA_InspecMeasuring_ToolId"></select>
+                                    </td>
+                                    <td><input type="text" style="height: 28px;padding: 1px 2px;" class="form-control" ng-model="item.remark"></td>
+                                    <td><button type="button" class="btn btn-block btn-danger" ng-click="m.clickDeleteDimention(item.groupLineNumber)" style="padding: 0px 5px">Delete</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1 border border-dark">
+                        <button type="button" class="btn btn-primary mt-1" ng-click="m.clickAddAppearance()">เพิ่มสภาพภายนอก</button>
+                        <table class="table table-bordered table-hover mt-3">
+                            <thead>
+                                <tr>
+                                    <th style="width: 5%;">Id</th>
+                                    <th style="width: 50%;">สภาพภายนอก</th>
+                                    <th style="width: 20%;">เครื่องมือวัด</th>
+                                    <th style="width: 20%;">Remark</th>
+                                    <th style="width: 5%;">#</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="item in m.appearance">
+                                    <td>{{item.groupLineNumber}}</td>
+                                    <td><input type="text" class="form-control" ng-model="item.topicDetail"></td>
+                                    <td>
+                                        <select class="form-control" ng-options="o.text for o in m.optionDataTool.data track by o.value" ng-model="item.qA_InspecMeasuring_ToolId"></select>
+                                    </td>
+                                    <td><input type="text" class="form-control" ng-model="item.remark"></td>
+                                    <td><button type="button" class="btn btn-block btn-danger" ng-click="m.clickDeleteAppearance(item.groupLineNumber)">Delete</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <button type="button" class="btn btn-primary float-right" ng-click="m.clickModalSave()">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessSave">
+        <div class="modal-dialog">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessSaveWarning">
+        <div class="modal-dialog">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>มีข้อมูลอยู่แล้ว จะทำการบันทึกข้อมุูลใหม่หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarningSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    {{m.messageData}}
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/CreateTemplateIncoming.js"></script>
+    <script type="text/javascript"></script>
+}

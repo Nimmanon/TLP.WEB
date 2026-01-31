@@ -1,0 +1,352 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div>
+        <page size="A4" style="font-size:12px;font-family:Arial;padding:4mm 7mm 4mm 13mm">
+            <div class="page">
+                <div class="border-full" style="margin-top: 14px;">
+                    <div style="height:82px">
+                        <div style="width:13%;float:left;">
+                            <img src="../Images/AC.jpg" style="width:100%;height:70px" />
+                        </div>
+                        <div style="width:78%;float:left;text-align:left">
+                            <h4 style="margin-bottom:0px; margin-top:0px;">บริษัท ไทยลัสเตอร์ โปรดักส์ จำกัด (สำนักงานใหญ่)</h4>
+                            <h5 style="margin-bottom:0px; margin-top:0px;">THAI LUSTER PRODUCTS CO.,LTD (HEAD OFFICE)</h5>
+                            <div style="font-size:10px">นิคมอุตสาหกรรมอมตะซิตี้ ชลบุรี 700/151 หมู่ 1 ต.บ้านเก่า อ.พานทอง จ.ชลบุรี 20160 โทร.038-213097-9</div>
+                            <div style="font-size:10px">Amata City Chonburi Industrial Estate 700/151 Moo 1 T.Bankao,A.Panthong,Chonburi 20160 Tel.038-213097-9</div>
+                            <div style="font-size:10px">เลขประจำตัวผู้เสียภาษี / TAX REGISTRATION : 0 1 1 5 5 3 4 0 0 2 4 9 1</div>
+                        </div>
+                        <div style="width:9%;float:left;background-color:#a2e8ff!important;font-size:16px">
+                            Original
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom:0px; margin-top:20px;">ใบเสร็จรับเงิน</h4>
+                        <div style="position: relative;">
+                            <h5 style="margin-bottom:0px; margin-top:5px;">RECEIPT</h5>
+                            <div style="position:absolute;top:0;right:110px">
+                                <b>เลขที่</b>
+                            </div>
+                            <div style="border-bottom:1px solid #bfbfbf; width: 100px; height: 18px; position: absolute; top: -3px; right: 0;" ng-style="{'font-size': m.size ? '10px' : '14px'}" ng-bind="m.data.docId"></div>
+                        </div>
+                        <div style="margin-top:20px">
+                            <div style="height:32px">
+                                <div style="width:12%;float:left;text-align:left">ได้รับเงินจาก<br />Received From</div>
+                                <div style="width:68%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.h_AccountName"></div>
+                                </div>
+                                <div style="width:8%;float:left;text-align:left;padding-left:25px">วันที่<br />Date</div>
+                                <div style="width:12%;float:left;height:32px;border-bottom:1px solid #bfbfbf">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.receiptDate"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:12%;float:left;text-align:left">เพื่อชำระค่า<br />For Payment of</div>
+                                <div style="width:88%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.forPaymentOf"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:12%;float:left;text-align:left">จำนวนเงิน(บาท)<br />Amount(Baht)</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="width:100vh;height: 32px; text-align: right; display: table-cell;vertical-align:bottom;padding-bottom:5px;font-size:14px;" ng-bind="m.data.h_Amount"></div>
+                                </div>
+                                <div style="width:10%;float:left;text-align:left;padding-left:25px">ตัวอักษร<br />Text</div>
+                                <div style="width:63%;float:left;height:32px;background-color:#d7f4ff!important">
+                                    <div style="width:100vh;height:32px;text-align:center;display:table-cell;vertical-align:middle;font-size:14px;" ng-bind="m.data.h_Amount_Text"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectCheque" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:12%;float:left;text-align:left">เช็ค / ธนาคาร<br />Cheque / Bank</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;margin-right:10px">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.bankCheque"></div>
+                                </div>
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectTransfer" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:12%;float:left;text-align:left">โอน / ธนาคาร<br />Transfer / Bank</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;margin-right:10px">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.bankTransfer"></div>
+                                </div>
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectCash" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:31%;float:left;text-align:left">เงินสด<br />Cash</div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:15%;float:left;text-align:right;padding-right:10px;">เลขที่<br />No.</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.chequeNo"></div>
+                                </div>
+                                <div style="width:8%;float:left;text-align:right;padding-right:10px;">ลงวันที่<br />Date</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.chequeDate"></div>
+                                </div>
+                            </div>
+                            <div style="height:132px;margin-top:2px">
+                                <div style="width:50%;float:left;padding-left:60px; padding-right:60px ">
+                                    <div style="height:110px;width:100%;border-bottom:1px solid #bfbfbf;margin-bottom:6px"></div>
+                                    ผู้รับเงิน / Collector
+                                </div>
+                                <div style="width:50%;float:left;padding-left:60px;padding-right:60px ">
+                                    <div style="height:110px;width:100%;border-bottom:1px solid #bfbfbf;margin-bottom:6px"></div>
+                                    ผู้มีอำนาจลงนาม / Authorized Signature
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:26px;">
+                        <div style="font-size:10px">ใบเสร็จรับเงินที่สมบูรณ์จะต้องมีลายเซ็นต์ของพนักงานเก็บเงินและผู้มีอำนาจลงนาม ในกรณีการชำระเงินด้วยเช็คจะสมบูรณ์เมื่อบริษัทฯ ได้รับเงินตามเช็คเรียบร้อยแล้ว</div>
+                        <div style="font-size:10px">This receipt is not valid unless promptly signed by bill collector and authorized person, and payment by cheque is not valid till the cheque has been honored</div>
+                    </div>
+                    <hr style="border-top: 1px solid #bfbfbf;" />
+                    <div style="height:82px">
+                        <div style="width:13%;float:left;">
+                            <img src="../Images/AC.jpg" style="width:100%;height:70px" />
+                        </div>
+                        <div style="width:78%;float:left;text-align:left">
+                            <h4 style="margin-bottom:0px; margin-top:0px;">บริษัท ไทยลัสเตอร์ โปรดักส์ จำกัด (สำนักงานใหญ่)</h4>
+                            <h5 style="margin-bottom:0px; margin-top:0px;">THAI LUSTER PRODUCTS CO.,LTD (HEAD OFFICE)</h5>
+                            <div style="font-size:10px">นิคมอุตสาหกรรมอมตะซิตี้ ชลบุรี 700/151 หมู่ 1 ต.บ้านเก่า อ.พานทอง จ.ชลบุรี 20160 โทร.038-213097-9</div>
+                            <div style="font-size:10px">Amata City Chonburi Industrial Estate 700/151 Moo 1 T.Bankao,A.Panthong,Chonburi 20160 Tel.038-213097-9</div>
+                            <div style="font-size:10px">เลขประจำตัวผู้เสียภาษี / TAX REGISTRATION : 0 1 1 5 5 3 4 0 0 2 4 9 1</div>
+                        </div>
+                        <div style="width:9%;float:left;background-color:#fff39d!important;font-size:16px;">
+                            Copy
+                        </div>
+                    </div>
+                    <div>
+                        <h4 style="margin-bottom:0px; margin-top:20px;">ใบเสร็จรับเงิน</h4>
+                        <div style="position: relative;">
+                            <h5 style="margin-bottom:0px; margin-top:5px;">RECEIPT</h5>
+                            <div style="position:absolute;top:0;right:110px">
+                                <b>เลขที่</b>
+                            </div>
+                            <div style="border-bottom:1px solid #bfbfbf;width:100px;height:18px;position:absolute;top:-3px;right:0;" ng-style="{'font-size': m.size ? '10px' : '14px'}" ng-bind="m.data.docId"></div>
+                        </div>
+                        <div style="margin-top:20px">
+                            <div style="height:32px">
+                                <div style="width:12%;float:left;text-align:left">ได้รับเงินจาก<br />Received From</div>
+                                <div style="width:68%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.h_AccountName"></div>
+                                </div>
+                                <div style="width:8%;float:left;text-align:left;padding-left:25px">วันที่<br />Date</div>
+                                <div style="width:12%;float:left;height:32px;border-bottom:1px solid #bfbfbf">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.receiptDate"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:12%;float:left;text-align:left">เพื่อชำระค่า<br />For Payment of</div>
+                                <div style="width:88%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.forPaymentOf"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:12%;float:left;text-align:left">จำนวนเงิน(บาท)<br />Amount(Baht)</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="width:100vh;height: 32px; text-align: right; display: table-cell;vertical-align:bottom;padding-bottom:5px;font-size:14px;" ng-bind="m.data.h_Amount"></div>
+                                </div>
+                                <div style="width:10%;float:left;text-align:left;padding-left:25px">ตัวอักษร<br />Text</div>
+                                <div style="width:63%;float:left;height:32px;background-color:#d7f4ff!important">
+                                    <div style="width:100vh;height:32px;text-align:center;display:table-cell;vertical-align:middle;font-size:14px;" ng-bind="m.data.h_Amount_Text"></div>
+                                </div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectCheque" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:12%;float:left;text-align:left">เช็ค / ธนาคาร<br />Cheque / Bank</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;margin-right:10px">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.bankCheque"></div>
+                                </div>
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectTransfer" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:12%;float:left;text-align:left">โอน / ธนาคาร<br />Transfer / Bank</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;margin-right:10px">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.bankTransfer"></div>
+                                </div>
+                                <div style="border:1px solid black;width:20px;height:20px;float:left;margin-right:10px">
+                                    <div ng-show="m.data.selectCash" style="margin-top:2px;">
+                                        X
+                                    </div>
+                                </div>
+                                <div style="width:31%;float:left;text-align:left">เงินสด<br />Cash</div>
+                            </div>
+                            <div style="height:32px;margin-top:2px">
+                                <div style="width:15%;float:left;text-align:right;padding-right:10px;">เลขที่<br />No.</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.chequeNo"></div>
+                                </div>
+                                <div style="width:8%;float:left;text-align:right;padding-right:10px;">ลงวันที่<br />Date</div>
+                                <div style="width:15%;float:left;height:32px;border-bottom:1px solid #bfbfbf;">
+                                    <div style="height:32px;text-align:left;display:table-cell;vertical-align:bottom;padding-bottom:5px;padding-left:5px;font-size:14px;" ng-bind="m.data.chequeDate"></div>
+                                </div>
+                            </div>
+                            <div style="height:132px;margin-top:2px">
+                                <div style="width:50%;float:left;padding-left:60px; padding-right:60px ">
+                                    <div style="height:110px;width:100%;border-bottom:1px solid #bfbfbf;margin-bottom:6px"></div>
+                                    ผู้รับเงิน / Collector
+                                </div>
+                                <div style="width:50%;float:left;padding-left:60px;padding-right:60px ">
+                                    <div style="height:110px;width:100%;border-bottom:1px solid #bfbfbf;margin-bottom:6px"></div>
+                                    ผู้มีอำนาจลงนาม / Authorized Signature
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div style="margin-top:20px;">
+                        <div style="font-size:10px">ใบเสร็จรับเงินที่สมบูรณ์จะต้องมีลายเซ็นต์ของพนักงานเก็บเงินและผู้มีอำนาจลงนาม ในกรณีการชำระเงินด้วยเช็คจะสมบูรณ์เมื่อบริษัทฯ ได้รับเงินตามเช็คเรียบร้อยแล้ว</div>
+                        <div style="font-size:10px">This receipt is not valid unless promptly signed by bill collector and authorized person, and payment by cheque is not valid till the cheque has been honored</div>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                this.data = [];
+                this.size = false;
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/Receipt/Get_ReceiptById/' + id
+                    }).then(function successCallback(response) {
+                        self.data = response.data[0]
+                        self.size = false;
+                        if (self.data.h_AccountId == "C10050") {
+                            self.data.h_AccountName = self.data.h_AccountName + ' (สำนักงานใหญ่) ( ' + self.data.h_TaxNumber + ' )'
+                        }
+
+                        if (self.data.h_AccountId.startsWith("S3")) {
+                            self.size = true;
+                        }
+
+                        self.data.receiptDate = self.returnDate(self.data.receiptDate, 3);
+                        self.data.h_Amount = self.returnNumber(self.data.h_Amount, 1);
+                        self.data.h_Amount_Text = '( ' + self.data.h_Amount_Text + ' )';
+                        if (self.data.forPaymentOf == null) {
+                            self.data.forPaymentOf = "";
+                        }
+                        if (self.data.chequeDate != null) {
+                            self.data.chequeDate = self.returnDate(self.data.chequeDate, 3);
+                        }
+                        document.getElementById("divLoading").style.display = "none";
+                    }, function (response) {
+                        console.log(response)
+                    });
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+            }]);
+    </script>
+</body>
+</html>

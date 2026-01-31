@@ -1,0 +1,221 @@
+﻿@{
+    ViewBag.Title = "Production Confirm Mat And Order ID​";
+    ViewBag.IDView = "DATA-CENTER-DP-0002";
+    ViewBag.dp_mo = "menu-open";
+    ViewBag.dp_a = "active";
+    ViewBag.dp_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    .w-200 {
+        max-width: 200px
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+        tfoot input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px 8px;
+        text-align: center;
+        vertical-align: top;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(6) {
+        text-align: left;
+    }
+
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(13),
+    #table1 tbody td:nth-of-type(14),
+    #table1 tbody td:nth-of-type(15) {
+        text-align: right;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Order ID</span>
+                                </div>
+                                <input type="text" class="form-control w-200 mr-2" id="inputOrderID">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">กลุ่ม</span>
+                                </div>
+                                <select class="mr-2" id="group">
+                                    <option value="FG">FG</option>
+                                    <option value="SM">SM</option>
+                                </select>
+                                <button type="button" class="btn btn-primary" ng-click="m.clickGetDataApi1()">แสดงข้อมูลกราฟ</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                            <h1>Time <samp ng-show="m.sampText1_1" style="font-family:inherit;color:red">*เกิด error ไม่ถึง 90%*</samp><samp ng-show="m.sampText1_2" style="font-family:inherit;color:red">*เกิด error เกิน 110%*</samp></h1>
+                        </div>
+                        <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                            <div id="container1"></div>
+                        </div>
+                        <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9">
+                            <div id="container2"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                            <h1>Confirmed <samp ng-show="m.sampText2_1" style="font-family:inherit;color:red">*เกิด error ไม่ถึง 90%*</samp><samp ng-show="m.sampText2_2" style="font-family:inherit;color:red">*เกิด error เกิน 110%*</samp></h1>
+                        </div>
+                        <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                            <div id="container3"></div>
+                        </div>
+                        <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9">
+                            <div id="container4"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show="m.show">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" style="padding-top: 0.50rem;" ng-show="m.divTable1">
+                            <table id="table1" class="table table-bordered table-hover" style="width: max-content;">
+                                <thead>
+                                    <tr>
+                                        <th>Production Order ID</th>
+                                        <th>Production Status</th>
+                                        <th>Task ID</th>
+                                        <th>Operation Key</th>
+                                        <th>Input Product ID</th>
+                                        <th>Input Product</th>
+                                        <th>Orders Planned</th>
+                                        <th>Orders Fulfilled</th>
+                                        <th>Orders Open</th>
+                                        <th>Time Planned (วินาที)</th>
+                                        <th>Time Actual (วินาที)</th>
+                                        <th>Confirmed Planned</th>
+                                        <th>Confirmed Total</th>
+                                        <th>Confirmed Open</th>
+                                        <th>Confirmed Diff</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/ProductionConfirmMatAndOrderID.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

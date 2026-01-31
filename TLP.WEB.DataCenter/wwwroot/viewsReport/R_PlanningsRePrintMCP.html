@@ -1,0 +1,242 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+
+    <style>
+        .p-0 {
+            padding: 0mm 0mm 0mm 0mm;
+        }
+
+        .m-0 {
+            margin: 0mm 0mm 0mm 0mm;
+        }
+
+        .fw-b {
+            font-weight: bold;
+        }
+
+        .bb-0p5s0 {
+            border-bottom: 0.5mm solid #000000;
+        }
+
+        .bl-0p5s0 {
+            border-left: 0.5mm solid #000000;
+        }
+
+        .br-0p5s0 {
+            border-right: 0.5mm solid #000000;
+        }
+
+        .va-m {
+            vertical-align: middle;
+        }
+
+        .ta-l {
+            text-align: left;
+        }
+
+        .ta-c {
+            text-align: center;
+        }
+
+        .ta-r {
+            text-align: right;
+        }
+    </style>
+
+</head>
+<body ng-controller="ReportController as r" style="text-align:center; vertical-align:middle;">
+
+    <page ng-repeat="item in r.items" size="CUSTAG" class="p-0">
+        <div class="page" style="width:98mm; height:58mm; margin-left:4.0mm; margin-top:0.1mm; border:0.5mm solid #000000;">
+            <table class="p-0 m-0" style="height:100%; border-collapse: collapse;">
+                <tbody class="m-0" style="font-size: 14px; height: 100%;">
+                    <tr class="p-0 m-0 bb-0p5s0">
+                        <td style="width:98mm;" colspan="6">
+                            <table>
+                                <tr class="p-0">
+                                    <td class="p-0 m-0 va-m ta-l" style="width:18mm;">RoHS 2</td>
+                                    <td class="p-0 m-0 va-m ta-c" style="width:62mm;">THAI LUSTER PRODUCTS CO.,LTD.</td>
+                                    <td class="p-0 m-0 va-m ta-r" style="width:18mm;" ng-bind="item.type"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr class="p-0">
+                        <td class="p-0 m-0" style="width:8mm"></td>
+                        <td class="p-0 m-0" style="width:12mm"></td>
+                        <td class="p-0 m-0" style="width:15mm"></td>
+                        <td class="p-0 m-0" style="width:10mm"></td>
+                        <td class="p-0 m-0" style="width:25mm"></td>
+                        <td class="p-0 m-0"></td>
+
+                    </tr>
+                    <tr class="p-0 bb-0p5s0">
+                        <td class="p-0 m-0 va-m ta-c fw-b" colspan="2">MCP</td>
+                        <td class="p-0 m-0 va-m ta-c bl-0p5s0 fw-b" colspan="4" ng-bind="item.doitem">
+                        </td>
+                    </tr>
+                    <tr class="p-0 bb-0p5s0">
+                        <td class="p-0 m-0 va-m ta-l" style="padding-left:1mm;" colspan="2">Part No</td>
+                        <td class="p-0 m-0 va-m ta-c bl-0p5s0 fw-b" colspan="4">
+                            <div style="display:flex">
+                                <div style="width:80%;font-size:18px" ng-bind="item.itemname"></div>
+                                <div style="width:20%;text-align:right" ng-bind="item.page"></div>
+                            </div>
+
+                        </td>
+                    </tr>
+                    <tr class="p-0 bb-0p5s0">
+                        <td class="p-0 m-0 va-m ta-l" style="padding-left:1mm;" colspan="2">Part Detail</td>
+                        <td class="p-0 m-0 va-m ta-c bl-0p5s0 fw-b" colspan="4" ng-bind="item.itemdetail"></td>
+                    </tr>
+                    <tr class="p-0">
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-l" style="padding-left:1mm;" colspan="2">Pack Qty</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-r bl-0p5s0 fw-b" style="padding-right:1mm;" ng-bind="item.packqty"></td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-l bl-0p5s0" style="padding-left:1mm;">Line</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0 fw-b" style="padding-right:1mm;" ng-bind="item.line"></td>
+                        <td class="p-0 m-0 bl-0p5s0 fw-b" rowspan="5">
+                            <div style="display:flex;flex-direction:column;justify-content:space-around;height:100%">
+                                <div class="bb-0p5s0" style="padding-bottom:2mm;" ng-if="item.status == 2">
+                                    <qr text="item.qrcode" correction-level="L" type-number="0" size="90" image="true"></qr>
+                                </div>
+                                <div class="bb-0p5s0" style="padding-bottom:2mm;" ng-if="item.status == 5">
+                                    <div style="height:23mm"></div>
+                                </div>
+                                <div class="va-m ta-r" style="padding-right:1mm;">
+                                    kg.
+                                </div>
+                            </div>
+                        </td>
+                    </tr>
+                    <tr class="p-0">
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-l" style="padding-left:1mm;" colspan="2">Lot Qty</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-r bl-0p5s0 fw-b" style="padding-right:1mm;" ng-bind="item.lotqty"></td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-l bl-0p5s0" style="padding-left:1mm;">Seq</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0 fw-b" style="padding-right:1mm;" ng-bind="item.seq"></td>
+                    </tr>
+                    <tr class="p-0">
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c">R</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0" style="padding-left:1mm;" colspan="2">ProdOrder</td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0" style="padding-left:1mm;" colspan="2">Shop</td>
+                    </tr>
+                    <tr class="p-0">
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c fw-b" ng-bind="item.reprint"></td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0 fw-b" colspan="2" ng-bind="item.po"></td>
+                        <td class="p-0 m-0 bb-0p5s0 va-m ta-c bl-0p5s0 fw-b" colspan="2" ng-bind="item.shop"></td>
+                    </tr>
+                    <tr class="p-0" style="height:100%;">
+                        <td class="p-0 m-0 br-0p5s0 va-m ta-c" style="width:70mm;height:100%;" colspan="5">
+                            <div style="width: 68mm; height: 100%; display: flex; align-items: center; justify-content: center; ">
+                                <io-barcode code="{{ item.bercode }}" type="{{ r.type }}" options="r.options" style="width: 100%; height: 30px;"></io-barcode>
+                                <div ng-bind="item.poid" style="writing-mode: vertical-rl;text-orientation: mixed;margin-left: 5px"></div>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </page>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var base64 = Base64.decode(string);
+                var jsonText = JSON.parse(base64);
+                this.items = [];
+                this.type = 'CODE128B';
+                this.options = {
+                    width: 1,
+                    height: 30,
+                    displayValue: false,
+                    font: 'monospace',
+                    textAlign: 'center',
+                    fontSize: 15,
+                    backgroundColor: '#ffffff',
+                    lineColor: '#000000'
+                }
+
+                this.postData = function () {
+                    $http({
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/PackingTagMCP/Post_R_PlanningsRePrintMCP_ShowData?item=' + jsonText.id + '&status=' + jsonText.status
+                    }).then(function (response) {
+                        var nh = response.data.length;
+                        let data = {};
+                        for (var i = 0; i < nh; i++) {
+                            var nd = response.data[i].listPackingTagMCPDetails.length;
+                            for (var l = 0; l < nd; l++) {
+                                data = {
+                                    type: response.data[i].productName.trim().slice(-1) == 'B' ? 'BOI' : response.data[i].productName.trim().slice(-1) == 'N' ? "NON" : "-",
+                                    poid: response.data[i].productionOrderIDTLP,
+                                    itemname: response.data[i].productName.slice(0, -2),
+                                    itemdetail: response.data[i].productDetail,
+                                    packqty: response.data[i].listPackingTagMCPDetails[l].qty,
+                                    line: response.data[i].line,
+                                    lotqty: response.data[i].stdPack,
+                                    seq: response.data[i].seq,
+                                    po: response.data[i].productionOrderIDMCP,
+                                    shop: response.data[i].shopName,
+                                    page: jsonText.status ? (l + 1) + "/" + nd : response.data[i].listPackingTagMCPDetails[l].labelSubIndex + "/" + response.data[i].maxPage,
+                                    status: response.data[i].statusId,
+                                    doitem: response.data[i].doItem,
+                                    reprint: response.data[i].listPackingTagMCPDetails[l].rePrint, 
+                                    qrcode: response.data[i].productionOrderIDMCP + "|" +
+                                        response.data[i].line + "|" +
+                                        response.data[i].shopName + "|" +
+                                        response.data[i].seq + "|" +
+                                        response.data[i].productName.slice(0, -2) + "|" +
+                                        response.data[i].listPackingTagMCPDetails[l].qty + "|" +
+                                        response.data[i].listPackingTagMCPDetails[l].generateDate + "_" +
+                                        response.data[i].listPackingTagMCPDetails[l].pN_PackingTagMCP_Headers_ID + "_" +
+                                        response.data[i].listPackingTagMCPDetails[l].labelSubIndex + "|" +
+                                        response.data[i].po + "|" +
+                                        response.data[i].poItem + "|" +
+                                        response.data[i].doItem + "|",
+                                    bercode: response.data[i].productionOrderIDTLP,
+                                }
+
+                                self.items.push(data);
+                            }
+                        }
+                        //setTimeout(function () { window.print(); }, 2000);
+                    }, function (response) {
+                        //-----
+                        console.log(response)
+                    });
+                }
+
+
+                self.postData();
+            }
+        ]);
+    </script>
+</body>
+</html>

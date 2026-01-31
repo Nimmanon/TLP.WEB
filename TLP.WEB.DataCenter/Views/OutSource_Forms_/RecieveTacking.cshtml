@@ -1,0 +1,298 @@
+﻿@{
+    ViewBag.Title = "Recieve Tacking";
+    ViewBag.IDView = "DATA-CENTER-OS-0002";
+    ViewBag.os_mo = "menu-open";
+    ViewBag.os_a = "active";
+    ViewBag.os_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<link href="~/plugins/jquery-timeto/timeTo.css" rel="stylesheet" />
+
+<style>
+    .timeTo{
+        height: auto;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }  
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <select style="float:left;height:38px" ng-options="optionItem.text for optionItem in m.optionRecieve.options track by optionItem.value" ng-model="m.optionRecieve.select" ng-change="m.clickReloadOption()"></select>
+                        <div class="icheck-primary d-inline ml-3" style="float:left">
+                            <input type="checkbox" id="checkboxTime" ng-click="m.clickCheck()">
+                            <label for="checkboxTime">Time Show</label>
+                        </div>
+                        <div style="float:right;display:none" id="btnDis">
+                            <button class="btn btn-primary" ng-click="m.clickPopUp()">บาร์โค้ด</button>
+                            <button class="btn btn-success" ng-click="m.checkData()">ทำเอกสารสรุปส่ง</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-3">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th><button class="btn btn-primary">Group</button></th>
+                                    <th class="p18">Order ID</th>
+                                    <th class="p18">Account ID</th>
+                                    <th class="p18">Product</th>
+                                    <th class="p18">WO</th>
+                                    <th class="p18">Doc Id</th>
+                                    <th class="p18">Line</th>
+                                    <th class="p18">Status</th>
+                                    <th class="p18">Type</th>
+                                    <th class="p18">Delivered Qty</th>
+                                    <th class="p18">Weighed Qty</th>
+                                    <th class="p18">Confirm Qty</th>
+                                    <th class="p18">Receive Date</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalConclude">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">เอกสารสรุปส่ง</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark text-center">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-8 offset-xl-2">
+                        <table style="text-align:left;width:100%" class="table table-bordered">
+                            <tbody>
+                                <tr>
+                                    <td style="width: 50%">
+                                        <div class="icheck-primary d-inline">
+                                            <input type="checkbox" id="checkboxAdjust" disabled />
+                                            <label for="checkboxAdjust">สรุปรายงานปรับยอด</label>
+                                        </div>
+                                    </td>
+                                    <td style="background-color:#8adbff;width: 50%;" ng-style="{'background-color': m.AdjustC}" ng-bind="m.Adjust"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="icheck-primary d-inline">
+                                            <input type="checkbox" id="checkboxCut" disabled />
+                                            <label for="checkboxCut">สรุปรายงานตัดยอด</label>
+                                        </div>
+                                    </td>
+                                    <td style="background-color:#8adbff;width: 50%;"  ng-style="{'background-color': m.CutC}" ng-bind="m.Cut"></td>
+                                </tr>
+                                <tr>
+                                    <td>
+                                        <div class="icheck-primary d-inline">
+                                            <input type="checkbox" id="checkboxNg" disabled />
+                                            <label for="checkboxNg">ส่งรายงาน NG</label>
+                                        </div>
+                                    </td>
+                                     <td style="background-color:#8adbff;width: 50%;"  ng-style="{'background-color': m.NgC}" ng-bind="m.Ng"></td>
+                                </tr>
+                                <tr>
+                                    <td colspan="2" style="text-align:center;"><button type="button" id="clickAdjustCutNg" class="btn btn-success" ng-click="m.clickAdjustCutNg()">ทำเอกสารสรุปส่ง</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPopUp">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">สแกนบาร์โค้ด</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="m.clickOutPopUp()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark text-center">
+                    <p>สแกนบาร์โค้ด</p>
+                    <input id="ipBarCode" ng-keypress="m.clickBarCode($event)" autofocus />
+                    <p ng-bind="m.body"></p>
+                    <button type="button" class="btn btn-success" ng-click="m.checkData()">ทำเอกสารสรุปส่ง</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDeleteData">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">ลบข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการลบข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickDelete()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalGroup">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Select Group</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr ng-repeat="dg in m.dataGroup">
+                                        <td ng-repeat="dgc in dg" style="padding:.50rem;width:20%;text-align:center">
+                                            <div ng-click="m.getDataGroup(dgc.text)" ng-style="{'background-color':dgc.bg,'color':dgc.color}" style="padding: .50rem;cursor: pointer;font-size:40px" ng-bind="dgc.text"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Forms_/RecieveTacking.js"></script>
+    <script src="~/plugins/jquery-timeto/jquery.time-to.js"></script>
+
+    <script type="text/javascript">
+    </script>
+}

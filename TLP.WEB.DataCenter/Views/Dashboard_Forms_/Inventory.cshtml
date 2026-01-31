@@ -1,0 +1,158 @@
+﻿@{
+    ViewBag.Title = "Inventory";
+    ViewBag.IDView = "DATA-CENTER-IN-0001";
+    ViewBag.in_mo = "menu-open";
+    ViewBag.in_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    .bootstrap-switch .bootstrap-switch-handle-on {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+
+    .bootstrap-switch .bootstrap-switch-container {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+
+    .bootstrap-switch {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">กลุ่ม</span>
+                                    </div>
+                                    <select class="form-control" id="group">
+                                        <option value="">----- เลือกกลุ่ม -----</option>
+                                        <option value="FG">FG</option>
+                                        <option value="SM">SM</option>
+                                        <option value="SP">SP</option>
+                                        <option value="OS">OS</option>
+                                        <option value="WIP">WIP</option>
+                                        <optgroup label="RM">
+                                            <option value="PD">Stock PD</option>
+                                            <option value="PC">Stock PC</option>
+                                        </optgroup>
+                                        <optgroup label="PO">
+                                            <option value="OS">OS (PO งานบ้านค้างรับ)</option>
+                                            <option value="RM">RM (PO RM ค้างรับ)</option>
+                                        </optgroup>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Target</span>
+                                    </div>
+                                    <input class="form-control" id="target" ng-keyup="m.clickEnterApi1($event)" onclick="this.select()" oninput="this.value = this.value.replace(/[^0-9.]/g, '').replace(/(\..*?)\..*/g, '$1');" />
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickApi1()"><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="padding: 1px 0.50rem;">แสดง</span>
+                                </div>
+                                <input type="checkbox" id="switchShow" data-on-text="Amount" data-on-color="success" data-off-text="Qty" data-off-color="primary" checked >
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div id="container1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/Inventory.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

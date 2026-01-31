@@ -1,0 +1,279 @@
+﻿@{
+    ViewBag.Title = "Production Inspec (Shop Floor)";
+    ViewBag.IDView = "DATA-CENTER-QA-0002";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    table.table td {
+        padding:5px;
+        font-size:larger;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.table th {
+        padding:5px;
+        font-size:larger;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    .bg-grey{
+        background-color:#f9f9f9;
+        color:#ff0000;
+    }
+
+    input[type=checkbox] {
+        transform: scale(2);
+    }
+
+    .form-check {
+        position: relative;
+        display: block;
+        padding-left: 1.50rem;
+    }
+
+    .form-check-input {
+        position: absolute;
+        margin-top: .5rem;
+        margin-left: -1.50rem;
+    }
+
+    .table-bordered td, .table-bordered th {
+        border: 1px solid #000000;
+    }
+
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <button type="button" class="btn btn-primary mr-3" ng-click="m.clickOrderId()" style="float:left">ค้นหา SAP Order ID อื่น</button>
+                        <div class="form-check" style="float:left">
+                          <input class="form-check-input" type="checkbox" ng-change="m.timeout()" ng-model="m.alarm">
+                          <label class="form-check-label checkboxtext">Alarm</label>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1" ng-repeat="i in m.data">
+                        <div ng-show="i.formType == 1">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th class="bg-success" style="width:20%" rowspan="2">OPERRATION NO.</th>
+                                    <th class="bg-success" style="width:50%">MATERIAL NO.</th>
+                                    <th class="bg-success" style="width:15%">COLOR</th>
+                                    <th class="bg-success" style="width:15%" colspan="2">LENGTH</th>
+                                </tr>
+                                <tr>
+                                    <td class="bg-grey" ng-bind="i.productName == '' ? '&nbsp;' : i.productName"></td>
+                                    <td class="bg-grey" ng-bind="i.color  == '' ? '&nbsp;' : i.color"></td>
+                                    <td class="bg-grey" ng-bind="i.length  == '' ? '&nbsp;' : i.length"></td>
+                                    <td class="bg-grey" ng-bind="i.tolerance  == '' ? '&nbsp;' : i.tolerance"></td>
+                                </tr>
+                                <tr>
+                                    <th class="p-0" colspan="5">
+                                        <table class="w-100">
+                                            <tr>
+                                                <th style="width:10%;background-color:#f9f9f9;">Task ID :</th>
+                                                <td class="bg-grey" style="width:10%" ng-bind="i.productionTaskID == '' ? '&nbsp;' : i.productionTaskID"></td>
+                                                <th class="bg-info" style="width:26.67%" colspan="3">ก่อนตัดสาย</th>
+                                                <th class="bg-warning" style="width:26.67%"  colspan="3">ระหว่างตัดสาย</th>
+                                                <th class="bg-danger" style="width:26.66%" colspan="3">หลังตัดสาย</th>
+                                            </tr>
+                                            <tr>
+                                                <th style="background-color:#f9f9f9;">Operation ID :</th>
+                                                <td class="bg-grey" ng-bind="i.operationID == '' ? '&nbsp;' : i.operationID"></td>
+                                                <th class="bg-info">1</th>
+                                                <th class="bg-info">2</th>
+                                                <th class="bg-info">3</th>
+                                                <th class="bg-warning">1</th>
+                                                <th class="bg-warning">2</th>
+                                                <th class="bg-warning">3</th>
+                                                <th class="bg-danger">1</th>
+                                                <th class="bg-danger">2</th>
+                                                <th class="bg-danger">3</th>
+                                            </tr>
+                                            <tr>
+                                                <th style="background-color:#f9f9f9;">Activity ID :</th>
+                                                <td class="bg-grey" ng-bind="i.activityID == '' ? '&nbsp;' : i.activityID"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBefore1 == 0 ? '&nbsp;' : i.lengthBefore1" ng-style="{'background-color': m.color == 1 && i.lengthBefore1 == 0 ? '#dc3545' :'#ffffff'} "></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBefore2 == 0 ? '&nbsp;' : i.lengthBefore2" ng-style="{'background-color': m.color == 1 && i.lengthBefore2 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBefore3 == 0 ? '&nbsp;' : i.lengthBefore3" ng-style="{'background-color': m.color == 1 && i.lengthBefore3 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBetween1 == 0 ? '&nbsp;' : i.lengthBetween1" ng-style="{'background-color': m.color == 1 && i.lengthBetween1 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBetween2 == 0 ? '&nbsp;' : i.lengthBetween2" ng-style="{'background-color': m.color == 1 && i.lengthBetween2 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthBetween3 == 0 ? '&nbsp;' : i.lengthBetween3" ng-style="{'background-color': m.color == 1 && i.lengthBetween3 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthAfter1 == 0 ? '&nbsp;' : i.lengthAfter1" ng-style="{'background-color': m.color == 1 && i.lengthAfter1 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthAfter2 == 0 ? '&nbsp;' : i.lengthAfter2" ng-style="{'background-color': m.color == 1 && i.lengthAfter2 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.lengthAfter3 == 0 ? '&nbsp;' : i.lengthAfter3" ng-style="{'background-color': m.color == 1 && i.lengthAfter3 == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                            </tr>
+                                        </table>
+                                    </th>
+                                </tr>
+                            </table>           
+                        </div>
+
+                        <div ng-show="i.formType == 2">
+                            <table class="table table-bordered">
+                                <tr>
+                                    <th class="bg-success" style="width:20%" rowspan="4">OPERRATION NO.</th>
+                                    <th class="bg-success" style="width:16%" colspan="2">TERMINAL NO.</th>
+                                    <th class="bg-success" style="width:16%">S/L</th>
+                                    <th class="bg-success" style="width:16%" colspan="2">H/S</th>
+                                    <th class="bg-success" style="width:16%">TWIST</th>
+                                    <th class="bg-success" style="width:16%">SOLDER</th>
+                                </tr>
+                                <tr>
+                                    <td class="bg-grey" colspan="2" ng-bind="i.productName == '' ? '&nbsp;' : i.productName"></td>
+                                    <td class="bg-grey" ng-bind="i.s == '' ? '&nbsp;' : i.s"></td>
+                                    <td class="bg-grey" colspan="2" ng-bind="i.h == '' ? '&nbsp;' : i.h"></td>
+                                    <td class="bg-grey" ng-bind="i.tw == '' ? '&nbsp;' : i.tw"></td>
+                                    <td class="bg-grey" ng-bind="i.solder == '' ? '&nbsp;' : i.solder"></td>
+                                </tr>
+                                <tr>
+                                    <th class="bg-success" colspan="2">CON. C/H</th>
+                                    <th class="bg-success">MID. C/H</th>
+                                    <th class="bg-success" colspan="2">INS. C/H</th>
+                                    <th class="bg-success">TENSILE(kgf)</th>
+                                    <th class="bg-success">JOINT CIRCUIT</th>
+                                </tr> 
+                                <tr>
+                                    <td class="bg-grey" ng-bind="i.conch == '' ? '&nbsp;' : i.conch"></td>
+                                    <td class="bg-grey" ng-bind="i.cchStd == '' ? '&nbsp;' : i.cchStd"></td>
+                                    <td class="bg-grey" ng-bind="i.m == '' ? '&nbsp;' : i.m"></td>
+                                    <td class="bg-grey" ng-bind="i.i == '' ? '&nbsp;' : i.i"></td>
+                                    <td class="bg-grey" ng-bind="i.cciStd == '' ? '&nbsp;' : i.cciStd"></td>
+                                    <td class="bg-grey" ng-bind="i.t == '' ? '&nbsp;' : i.t"></td>
+                                    <td class="bg-grey" ng-bind="i.joint == '' ? '&nbsp;' : i.joint"></td>
+                                </tr>
+                                <tr>
+                                    <th class="p-0" colspan="8">
+                                        <table class="table table-bordered">
+                                            <tr>
+                                                <th style="width:10%;background-color:#f9f9f9;">Task ID :</th>
+                                                <td class="bg-grey" style="width:10%" ng-bind="i.productionTaskID == '' ? '&nbsp;' : i.productionTaskID"></td>
+                                                <th class="bg-info" style="width:26.67%" colspan="3">ก่อนย้ำ</th>
+                                                <th class="bg-warning" style="width:26.67%" colspan="3">ระหว่างย้ำ</th>
+                                                <th class="bg-danger" style="width:26.66%" colspan="3">หลังย้ำ</th>
+                                            </tr>                 
+                                            <tr>
+                                                <th>Operation ID :</th>
+                                                <td ng-bind="i.operationID == '' ? '&nbsp;' : i.operationID"></td>
+                                                <th class="bg-info">C. C/H</th>
+                                                <th class="bg-info">I. C/H</th>
+                                                <th class="bg-info">แรงดึง</th>
+                                                <th class="bg-warning">C. C/H</th>
+                                                <th class="bg-warning">I. C/H</th>
+                                                <th class="bg-warning">แรงดึง</th>
+                                                <th class="bg-danger">C. C/H</th>
+                                                <th class="bg-danger">I. C/H</th>
+                                                <th class="bg-danger">แรงดึง</th>
+                                            </tr>
+                                            <tr>
+                                                <th>Activity ID :</th>
+                                                <td class="bg-grey" ng-bind="i.activityID == '' ? '&nbsp;' : i.activityID"></td>
+                                                <td class="bg-grey" ng-bind="i.cchBefore == 0 ? '&nbsp;' : i.cchBefore" ng-style="{'background-color': m.color == 1 && i.cchBefore == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.cciBefore == 0 ? '&nbsp;' : i.cciBefore" ng-style="{'background-color': m.color == 1 && i.cciBefore == 0? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.tensileBefore == 0 ? '&nbsp;' : i.tensileBefore" ng-style="{'background-color': m.color == 1 && i.tensileBefore == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.cchBetween == 0 ? '&nbsp;' : i.cchBetween" ng-style="{'background-color': m.color == 1 && i.cchBetween == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.cciBetween == 0 ? '&nbsp;' : i.cciBetween" ng-style="{'background-color': m.color == 1 && i.cciBetween == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.tensileBetween == 0 ? '&nbsp;' : i.tensileBetween" ng-style="{'background-color': m.color == 1 && i.tensileBetween == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.cchAfter == 0 ? '&nbsp;' : i.cchAfter" ng-style="{'background-color': m.color == 1 && i.cchAfter == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.cciAfter == 0 ? '&nbsp;' : i.cciAfter" ng-style="{'background-color': m.color == 1 && i.cciAfter == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                                <td class="bg-grey" ng-bind="i.tensileAfter == 0 ? '&nbsp;' : i.tensileAfter" ng-style="{'background-color': m.color == 1 && i.tensileAfter == 0 ? '#dc3545' :'#ffffff'}"></td>
+                                            </tr>
+                                        </table>
+                                    </th>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInputOrderId">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">SAP Order ID</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="m.nextOut()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+                            <p>SAP Order ID</p>
+                            <input type="text" class="form-control" id="orderId" placeholder="Order ID" ng-model="m.orderId" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-keypress="m.keyPressEnter($event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/ProductionInspec.js"></script>
+    <script type="text/javascript">
+    </script>
+}

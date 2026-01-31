@@ -1,0 +1,84 @@
+﻿@{
+    ViewBag.Title = "Create Identified Stock";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <button type="button" class="btn btn-secondary" name="input1" href="~/Excel/Create_Identified_Stock.xlsx" download>Template</button>
+                        </div>
+                    </div>
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">File</span>
+                            </div>
+                            <div class="custom-file">
+                                <input type="file" class="custom-file-input" id="input2" name="input2">
+                                <label class="custom-file-label" for="input2">Choose file</label>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <button type="button" class="btn btn-primary" name="input3" ng-click="m.clickPostDataApi1()">Inport</button>
+                        </div>
+                    </div>
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <button type="button" class="btn btn-primary" name="input4">Create</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="card">
+        <div class="card-body">
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                    <table id="table1" class="table table-bordered" style="width: 100%; min-width: max-content;">
+                        <thead>
+                            <tr>
+                                <th>Identified Stock ID</th>
+                                <th>Product ID</th>
+                                <th>Data Start</th>
+                                <th>Data End</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                                <td></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/InformationTechnology/InputCreateIdentifiedStock.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

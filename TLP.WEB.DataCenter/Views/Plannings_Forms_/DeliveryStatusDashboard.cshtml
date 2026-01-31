@@ -1,0 +1,202 @@
+﻿@{
+    ViewBag.Title = "Delivery Status Dashboard";
+    ViewBag.IDView = "DATA-CENTER-PN-0505";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_5 = "menu-open";
+    ViewBag.pn_a_5 = "active";
+    ViewBag.pn_0505 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0.25rem;
+    }
+
+    thead input {
+        width: 100%;
+        max-width: 100px;
+        background: #bdeaff
+    }
+
+    table thead td, table thead th,
+    table tbody td, table tbody th,
+    table tfoot td, table tfoot th {
+        padding: 2px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: left;
+        padding-left: 4px
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card.card-outline-tabs .card-header .paginate_button a:hover {
+        border-top: 0px solid #dee2e6;
+    }
+
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table1 thead tr:nth-of-type(2) th input.search {
+        width: 100%;
+        max-width: 100px;
+        box-sizing: border-box;
+    }
+
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11) {
+        text-align: right;
+        padding-right: 4px
+    }
+
+    .calendar-table {
+        width: 100%;
+        border-collapse: collapse;
+    }
+
+        .calendar-table th, .calendar-table td {
+            border: 1px solid #ccc;
+            width: 14.2%;
+            height: 80px;
+            text-align: right;
+            padding: 5px;
+            vertical-align: top;
+        }
+
+        .calendar-table th {
+            background: #f8f9fa;
+            text-align: center;
+        }
+
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-9">
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ข้อมูลเฉพาะเดือน</span>
+                                    </div>
+                                    <input id="monthPick" class="form-control">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <button type="button" class="btn btn-primary" name="InputSearch" ng-click="m.clickGetDataApi1()">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div id="calendarContainer"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@* ?v=@Configuration["StaticVersion"] *@
+@* ?v=@DateTime.Now.Ticks *@
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/DeliveryStatusDashboard.js"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

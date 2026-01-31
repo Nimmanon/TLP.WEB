@@ -1,0 +1,51 @@
+﻿@{
+    ViewBag.Title = "Test Code";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .table-bordered td, .table-bordered th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 16px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div ng-bind="m.data2"></div>
+                        </div>
+                        <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-2 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-5">
+                            <table class="table table-bordered">
+                                <tr ng-repeat="l in m.data">
+                                    <td ng-bind="l.d1" style="width:100px"></td>
+                                    <td ng-bind="l.d2" style="width:100px"></td>
+                                    <td ng-bind="l.d3" style="width:100px"></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+                    </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/InformationTechnology/TestCode4.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

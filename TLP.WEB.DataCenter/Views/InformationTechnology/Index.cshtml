@@ -1,0 +1,2651 @@
+﻿@{
+    ViewBag.Title = "Data Center";
+}
+<style>
+    button.LinkCumtom {
+        font-size: large;
+        color: #ffffff;
+        float: left;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: top;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table2 tbody td:nth-of-type(2),
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(5) {
+        text-align: left;
+        padding-left: 4px
+    }
+</style>
+
+<div class="text-center ml-3 mr-3">
+    @*container*@
+    <div>
+        <img src="~/Images/logo.png" style="margin-top: 30px; width: 200px;" />
+        <h1 class="display-4"> Data Center v.2</h1>
+    </div>
+    <p>TLP - DataCenter Version : 2.0.0.20210715 </p>
+
+    <div class="accordion" id="accordionHome">
+        <div class="card">
+            <div class="card-header alert-success" id="headingThree">
+                <h2 class="mb-0">
+                    <button class="btn LinkCumtom collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        แบบฟอร์มการปฎิบัติงาน
+                    </button>
+                </h2>
+            </div>
+            <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionHome">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered " style="min-width: max-content">
+                                <thead>
+                                    <tr>
+                                        <th>ผู้จัดทำ</th>
+                                        <th>ชื่อเอกสาร</th>
+                                        <th>ผู้เกี่ยวข้อง</th>
+                                        <th>Excel</th>
+                                        <th>PDF</th>
+                                        <th>Last Update</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header alert-primary" id="headingOne">
+                <h2 class="mb-0 ">
+                    <button class="btn LinkCumtom collapsed" type="button" data-toggle="collapse" data-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                        คู่มือ
+                    </button>
+                </h2>
+            </div>
+            <div id="collapseOne" class="collapse show" aria-labelledby="headingOne" data-parent="#accordionHome">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered" style="min-width: max-content">
+                                <thead>
+                                    <tr>
+                                        <th>ผู้จัดทำ</th>
+                                        <th>ประเภท</th>
+                                        <th>หัวข้อ</th>
+                                        <th>ชื่อเอกสาร</th>
+                                        <th>รายละเอียด</th>
+                                        <th>ผู้เกี่ยวข้อง</th>
+                                        <th>Folder Path</th>
+                                        <th>Last Update</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card">
+            <div class="card-header alert-info" id="headingTwo">
+                <h2 class="mb-0">
+                    <button class="btn LinkCumtom collapsed" type="button" data-toggle="collapse" data-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                        Program อื่นๆของบริษัท
+                    </button>
+                </h2>
+            </div>
+            <div id="collapseTwo" class="collapse" aria-labelledby="headingTwo" data-parent="#accordionHome">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12">
+                            <table class="table table-bordered ">
+                                <thead>
+                                    <tr>
+                                        <th>Name</th>
+                                        <th>Link</th>
+                                    </tr>
+                                </thead>
+                                <tbody style="text-align:left;">
+                                    <tr>
+                                        <td>
+                                            1. WebSite บริษัท
+                                        </td>
+                                        <td>
+                                            <a target="_blank" href="http://192.168.0.88:80/">Link</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            2. โปรแกรมแจ้ง การลา ขอโอที ประวัตข้อมูลพนักงาน
+                                        </td>
+                                        <td>
+                                            <a target="_blank" href="http://192.168.0.14:99/">Link</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            3. SAP
+                                        </td>
+                                        <td>
+                                            <a target="_blank" href="https://my354121.sapbydesign.com/">Link</a>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td>
+                                            4. Shop Floor
+                                        </td>
+                                        <td>
+                                            <a target="_blank" href="http://saturn.thailuster.com/elogin">Link</a>
+                                        </td>
+                                    </tr>
+                                    @*<tr>
+                                            <td>3. แจ้งซ่อมเครื่องจักร Crimping</td>
+                                            <td><a target="_blank" href="http://192.168.0.18:8097/">...Link</a></td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                4. TLP Application
+                                                <span class="badge badge-pill badge-secondary">ไม่มีการ Support</span>
+                                            </td>
+                                            <td><a target="_blank" href="http://192.168.0.18:8099/">...Link</a></td>
+                                        </tr>*@
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="card ng-hide">
+            <div class="card-header alert-success" id="headingThree">
+                <h2 class="mb-0">
+                    <button class="btn LinkCumtom collapsed" type="button" data-toggle="collapse" data-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                        ข่าวสาร และ ประกาศ
+                    </button>
+                </h2>
+            </div>
+            <div id="collapseThree" class="collapse" aria-labelledby="headingThree" data-parent="#accordionHome">
+                <div class="card-body">
+                    -
+                </div>
+            </div>
+        </div>
+
+    </div>
+    <script src="https://ajax.aspnetcdn.com/ajax/jQuery/jquery-3.2.1.min.js"></script>
+    <script type="text/javascript">
+
+        $(document).ready(function () {
+
+            var data1 = [
+                {
+                    "organizer": "AC",
+                    "type": "เอกสารภายใน",
+                    "title": "อบรมภายใน",
+                    "document": "ระเบียบการเบิกจ่ายเงิน_AC_Y2023M08",
+                    "list": [
+                        { "details": "เงื่อนไขการเบิกเงิน" },
+                        { "details": "FLOWCHART การเบิกเงิน" },
+                        { "details": "อธิบายแบบฟอร์มใบเบิกงิน" },
+                        { "details": "อำนาจอนุมัติ" },
+                        { "details": "อธิบายแบบฟอร์มใบทดแทน" },
+                        { "details": "การเบิกค่าารับรอง" },
+                        { "details": "ระยะเวลาการเบิกจ่ายเงิน" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/06.AC_Training%20Document/S02.การเบิกจ่ายเงิน_AC_Y2023M08.pdf",
+                    "lastUpdate": "28/08/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "type": "เอกสารภายใน",
+                    "title": "อบรมภายใน",
+                    "document": "S01.ทะเบียนทรัพย์สิน_AC_Y2023M08",
+                    "list": [
+                        { "details": "ขั้นตอนการบันทึกข้อมูลสินทรัพย์ใหม่" },
+                        { "details": "ขั้นตอนการบันทึกข้อมูลสินทรัพย์ใหม่จากงานระหว่างก่อสร้าง" },
+                        { "details": "ขั้นตอนการโอนสินทรัพย์ระหว่างความเป็นเจ้าของ หรือเปลี่ยนสถานที่ตั้ง" },
+                        { "details": "ทรัพย์สินเสียหาย หรือสูญหาย" },
+                        { "details": "ขั้นตอนการตัดจำหน่ายสินทรัพย์" },
+                        { "details": "นำทรัพย์สินไปส่งซ่อม / นำทรัพย์สินนำออกนอกบริษัท" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/06.AC_Training%20Document/S01.ทะเบียนทรัพย์สิน_AC_Y2023M08.pdf",
+                    "lastUpdate": "28/08/2023"
+                },
+                {//05-01
+                    "organizer": "HR",
+                    "type": "เอกสารอบรม",
+                    "title": "KPI",
+                    "document": "ระบบวัดผลเพื่อการบริหารผลการปฏิบัติงาน.pptx",
+                    "list": [],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/05.HR_Training%20Document/%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%A7%E0%B8%B1%E0%B8%94%E0%B8%9C%E0%B8%A5%E0%B9%80%E0%B8%9E%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9A%E0%B8%A3%E0%B8%B4%E0%B8%AB%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%8F%E0%B8%B4%E0%B8%9A%E0%B8%B1%E0%B8%95%E0%B8%B4%E0%B8%87%E0%B8%B2%E0%B8%99.PPTX",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//04-01
+                    "organizer": "-",
+                    "type": "เอกสารภายนอก",
+                    "title": "SAP",
+                    "document": "SAP_byD-1702-product-info-manufacturing-warehousing-logistics.pdf",
+                    "list": [
+                        { "details": "คู่มือ SAP Bydesign ภาษาอังกฤษ" }
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/04.SAP_Others/SAP_byD-1702-product-info-manufacturing-warehousing-logistics.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//04-03
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "TLP_SAP-Production_Overview.ppt",
+                    "list": [
+                        { "details": "Slide อธิบาย SAP Concept" }
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/04.SAP_Others/TLP_SAP-Production_Overview.ppt",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//04-02
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "TLP_SAP-NonFinancial_Q&A.pdf",
+                    "list": [
+                        { "details": "รวบรวม SAP Q&A" }
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/04.SAP_Others/TLP_SAP-NonFinancial_Q&A.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-04
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_CUS_TLP-ImportSalesOrder_20201201_V1.pdf",
+                    "list": [
+                        { "details": "การ Import Sales Order" }
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_CUS_TLP-ImportSalesOrder_20201201_V1.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-03
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_CUS_TLP-Import_DemandForecast_20201211.pdf",
+                    "list": [
+                        { "details": "การ Import Demand Forecast" }
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_CUS_TLP-Import_DemandForecast_20201211.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-05
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_CUS_TLP-Migration Inventory.pdf",
+                    "list": [
+                        { "details": "การ Migrate Inventory" }
+                    ],
+                    "involved": "IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_CUS_TLP-Migration%20Inventory.pdf", "lastUpdate": "15/06/2022"
+                },
+                {//00-01
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_CUS_TLP-วิธีการใช้งาน PO receive Interface.pdf",
+                    "list": [
+                        { "details": "การรับของจาก PO ผ่าน Interface" }
+                    ],
+                    "involved": "PC, EN, PE",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_CUS_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%87%E0%B8%B2%E0%B8%99%20PO%20receive%20Interface.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-02
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_CUS_TLP-CostBreakdown.pdf",
+                    "list": [
+                        { "details": "การทำ Cost Break Down" }
+                    ],
+                    "involved": "MK",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_CUS_TLP-CostBreakdown.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-06
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP01-Supplier Invoice without PO.pdf",
+                    "list": [
+                        { "details": "สร้าง Invoice โดยที่ไม่มี PO" },
+                        { "details": "การดูรายละเอียด Invoice" },
+                        { "details": "การยกเลิก Invoice" },
+                        { "details": "การ Copy Invoice" },
+                        { "details": "การสร้าง การ์ดรายงานตัว" },
+                        { "details": "การสร้าง Report Aging List For Payables With Journal Entry Details" },
+                        { "details": "การสร้าง Report Accounts Payable - Open Items" },
+                        { "details": "การสร้าง Report Monitoring Invoice" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP01-Supplier%20Invoice%20without%20PO.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-07
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP02-Manual Payables.pdf",
+                    "list": [
+                        { "details": "การทำ Manual Payables (Outgoing Check)" },
+                        { "details": "การทำ Manual Payables (Outgoing Bank Transfer)" },
+                        { "details": "การทำ Manual New Charge (Debit/Credit) - Supplier Charge (รายการเรียกเก็บเงินจากเจ้าหนี้เพิ่มเติม)" },
+                        { "details": "การทำ Manual New Charge (Debit/Credit) - Supplier Credit (รายการค่าใช้จ่ายเพิ่มเติม)" },
+                        { "details": "การสร้าง Report: Aging List for Payables" },
+                        { "details": "การสร้าง Report: Report: Accounts Payable - Open Items" },
+                        { "details": "การสร้าง Report: Accounts Payable - Line Item" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP02-Manual%20Payables.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-08
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP03-Payment Run_R1.1.pdf",
+                    "list": [
+                        { "details": "การสร้าง New Payment Run" },
+                        { "details": "การดูรายละเอียด payment proposal" },
+                        { "details": "การทำ Payment Run (bank Transfer)" },
+                        { "details": "การทำ Payment Run (check)" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP03-Payment%20Run_R1.1.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-09
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP04-Down Payment.pdf",
+                    "list": [
+                        { "details": "การสร้าง New Down Payment Request" },
+                        { "details": "การทำ Payable Down Payment " },
+                        { "details": "การทำ Assigned Down Payment Request to Supplier Invoice" },
+                        { "details": "การ Cancel Down Payment Request โดย Reverse Down Payment" },
+                        { "details": "การ Cancel Down Payment Request โดย Cancel Down Payment Request" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP04-Down%20Payment.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-10
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP05-Allocate Change in Supplier Invoice.pdf",
+                    "list": [
+                        { "details": "การสร้าง Invoice โดยที่ไม่มี PO" },
+                        { "details": "การสร้าง GR/IR Run" },
+                        { "details": "การตรวจสอบ material unit cost" },
+                        { "details": "การทำ Actual Rollup" },
+                        { "details": "การตรวจสอบผลการรันต้นทุน" },
+                        { "details": "สรุปการลงบันทึกบัญชีตาม Transaction กรณีมีการปันส่วนค่าใช้จ่าย" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP05-Allocate%20Change%20in%20Supplier%20Invoice.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-11
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AP06-Supplier Credit Note.pdf",
+                    "list": [
+                        { "details": "การสร้างใบลดหนี้ (Credit Memo) ไม่อ้างอิง Invoice" },
+                        { "details": "การสร้างใบลดหนี้ (Credit Memo) จากการคืนสินค้า" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AP06-Supplier%20Credit%20Note.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-12
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AR01-Customer Invoice and Credit Memo.pdf",
+                    "list": [
+                        { "details": "การสร้าง Invoice Request (รายการตั้งหนี้) จาก Sales Order" },
+                        { "details": "การแสดงเอกสารใบแจ้งหนี้, ใบกำกับภาษี/ใบส่งสินค้า" },
+                        { "details": "การ Save Customer Invoice (Save ไว้ทำต่อ ยังไม่ต้องการ Post)" },
+                        { "details": "การ Release Customer Invoice (Post แล้วกลับไปแก้ไขไม่ได้แล้ว)" },
+                        { "details": "การดูรายละเอียดเอกสาร Invoice (Invoice Document)" },
+                        { "details": "การสร้างรายการตั้งหนี้ตรง ที่ไม่ผ่าน Sales Order (New Manual Invoice)" },
+                        { "details": "การ Save Customer Invoice ที่ตั้งหนี้ตรง (Save ไว้ทำต่อ ยังไม่ต้องการ Post)" },
+                        { "details": "การ Save as Invoice ที่ตั้งหนี้ตรง (ระบบ Generate เลขที่เอกสาร แต่ยังไม่ Post)" },
+                        { "details": "การ Release Customer Invoice ที่ตั้งหนี้ตรง" },
+                        { "details": "การยกเลิก Invoice แบบเอกสารทั้งใบ" },
+                        { "details": "การ Copy Invoice" },
+                        { "details": "การสร้างรายการลดหนี้จาก Sales Return - แบบคืนของ" },
+                        { "details": "การ Save customer invoice credit memo  - แบบคืนของ(ระบบสร้างเลขที่เอกสาร แต่ยังไม่ Post)" },
+                        { "details": "การ Release customer invoice credit memo - แบบคืนของ" },
+                        { "details": "การสร้างรายการลดหนี้ตรง - ลดเฉพาะจำนวนเงิน " },
+                        { "details": "การ Save customer invoice credit memo  - ลดเฉพาะจำนวนเงิน (ระบบสร้างเลขที่เอกสาร แต่ยังไม่ Post)" },
+                        { "details": "การ Release customer invoice credit memo - ลดเฉพาะจำนวนเงิน " },
+                        { "details": "การเรียกดูข้อมูลในการ์ดลูกหนี้รายตัว" },
+                        { "details": "การสร้าง Report: Invoice Volume" },
+                    ],
+                    "involved": "PN, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AR01-Customer%20Invoice%20and%20Credit%20Memo.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-13
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AR02-Payment Run V2.pdf",
+                    "list": [
+                        { "details": "การทำ Receivable – Payment Run" },
+                        { "details": "การตรวจสอบประวัติรายการ Payment Proposals" },
+                        { "details": "การทำรับชำระแบบโอนเงิน(Bank Transfer)" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AR02-Payment%20Run%20V2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-14
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-AR03-Manual Received-Check and Direct Debit.pdf",
+                    "list": [
+                        { "details": "Payment manual - Incoming Check(การรับชำระแบบ Check)" },
+                        { "details": "Payment manual - Direct Debit(การรับชำระแบบเงินโอน)" },
+                        { "details": "Manual New Charge(Debit / Credit) - Customer Charge" },
+                        { "details": "Manual New Charge(Debit / Credit) - Customer Credit" },
+                        { "details": "การสร้าง Report: Aging List for Receivables" },
+                        { "details": "การสร้าง Report Accounts Receivable - Open Items" },
+                        { "details": "การสร้าง Report Report: Accounts Receivable - Line Items" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-AR03-Manual%20Received-Check%20and%20Direct%20Debit.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-15
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-BC01-COA-Acct Determination.pdf",
+                    "list": [
+                        { "details": "การสร้าง / แก้ไข Chart of Account(Master Data) ผ่าน GL" },
+                        { "details": "การสร้าง / แก้ไข Chart of Account(Master Data) ผ่าน Business Configuration" },
+                        { "details": "การสร้าง Account Determination Group" },
+                        { "details": "การตั้งค่า Account Determination(การผูก Account Determination Group และการลงบัญชี)" },
+                        { "details": "การสร้าง / แก้ไข Exchange Rate" },
+                        { "details": "การกำหนดสมุดบัญชี" },
+                        { "details": "การกำหนดเลขที่เอกสารทาบัญชี" },
+                    ],
+                    "involved": "AC, IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-BC01-COA-Acct%20Determination.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-18
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-Design KPI.pdf",
+                    "list": [
+                        { "details": "การสร้าง KPI" }
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-Design%20KPI.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-19
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-Employee.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้างพนักงาน"
+                        },
+                        {
+                            "details": "การตรวจสอบข้อมูลพนักงาน"
+                        },
+                        {
+                            "details": "การเลิกจ้างพนักงาน"
+                        },
+                    ],
+                    "involved": "HR",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-Employee.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-20
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-FA01-Fixed Asset Process.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้างรายการขอซื้อสินทรัพย์(PR)"
+                        },
+                        {
+                            "details": "การสร้างรายการสั่งซื้อสินทรัพย์(PO)"
+                        },
+                        {
+                            "details": "การดูรายละเอียดการสั่งซื้อสินทรัพย์(Display Data)"
+                        },
+                        {
+                            "details": "การสร้างรหัสโครงการระหว่างก่อสร้าง"
+                        },
+                        {
+                            "details": "การกำหนดสินทรัพย์ระหว่างก่อสร้างในโครงการ"
+                        },
+                        {
+                            "details": "การสร้างรายการข้อซื้อสินทรัพย์เพื่อใช้สำหรับงานระหว่างก่อสร้าง(PR)"
+                        },
+                        {
+                            "details": "การสร้างรายการสั่งซื้อสินทรัพย์เพื่อใช้สำหรับงานระหว่างก่อสร้าง(PO)"
+                        },
+                        {
+                            "details": "การดูรายละเอียดการสั่งซื้อสินทรัพย์เพื่อใช้สำหรับงานระหว่างก่อสร้าง(Display Data)"
+                        },
+                        {
+                            "details": "การสร้างรายการรับของ(สินทรัพย์ทั่วไป)"
+                        },
+                        {
+                            "details": "การสร้างรายการรับของ(สินทรัพย์ระหว่างก่อสร้าง)"
+                        },
+                        {
+                            "details": "การสร้างรายการตั้งหนี้จากการสั่งซื้อสินทรัพย์"
+                        },
+                        {
+                            "details": "การสร้าง / แก้ไข Fixed Asset Master"
+                        },
+                        {
+                            "details": "การคำนวณค่าเสื่อมราคาสินทรัพย์"
+                        },
+                        {
+                            "details": "การสร้างทะเบียนทรัพย์สินโดยไม่ผ่าน PO"
+                        },
+                        {
+                            "details": "การสร้างทะเบียนทรัพย์สินระหว่างก่อสร้างโดยไม่ผ่าน PO"
+                        },
+                        {
+                            "details": "การบันทึกมูลค่าสินทรัพย์(Acquisition) - เพิ่ม / ลดมูลค่าแบบใส่เข้าเลขเองเข้าไปตรงๆ(ปรับได้เฉพาะมูค่า FA)"
+                        },
+                        {
+                            "details": "การโอนย้ายสินทรัพย์ระหว่าง Cost Center โดยไม่เปลี่ยนเลขที่ Dixed Asset ID"
+                        },
+                        {
+                            "details": "การโอนย้านสินทรัพย์ระหว่าง Location"
+                        },
+                        {
+                            "details": "การโอนย้านสินทรัพย์ระหว่างก่อสร้างไปเป็นทรัพย์สินบางส่วน"
+                        },
+                        {
+                            "details": "การโอนย้านสินทรัพย์ระหว่างก่อสร้างไปเป็นทรัพย์สินเต็มจำนวน"
+                        },
+                        {
+                            "details": "การเพิ่ม / ลดมูลค่าสินทรัพย์(Revaluation) - ทำรายการมากจากซื้อและอาจมีการปรับมูลค่า FA ตามราคาท้องตลาด ณ สิ้นปี"
+                        },
+                        {
+                            "details": "การเพิ่ม / ลดมูลค่าเสื่อมราคาสะสมสินทรัพย์"
+                        },
+                        {
+                            "details": "การตัดสินทรัพย์เป็นเศษซากกรณีไม่มีการใช้งานแล้ว(Complate Scrapping)"
+                        },
+                        {
+                            "details": "การตรวจสอบข้อมูลก่อนการขายสินทรัพย์"
+                        },
+                        {
+                            "details": "การขายสินทรัพย์"
+                        },
+                        {
+                            "details": "การสร้าง Report Master Data(Fixed Asset)"
+                        },
+                        {
+                            "details": "การสร้าง Report Line Item(Fixed Asset)"
+                        },
+                        {
+                            "details": "การสร้าง Report Depreciation(Fixed Asset)"
+                        },
+                        {
+                            "details": "การสร้าง Report – Schedule of Fixed Assets"
+                        },
+                    ],
+                    "involved": "HR, EN, PC, IT, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-FA01-Fixed%20Asset%20Process.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-21
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-FI-Document.pdf",
+                    "list": [
+                        { "details": "Account Payable Voucher" },
+                        { "details": "Account Receivable Voucher" },
+                        { "details": "Journal Voucher" },
+                        { "details": "Payment Voucher" },
+                        { "details": "Receipt Voucher" },
+                        { "details": "Receipt - Direct Debit" },
+                        { "details": "Receipt - Incoming Check" },
+                        { "details": "TAX Input - Receivable" },
+                        { "details": "TAX Output - Payable" },
+                        { "details": "WHT01 - Withholding Certificate" },
+                        { "details": "WHT02 - Withholding Tax PND" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-FI-Document.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-29
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL-06-Balance Carryforward.pdf",
+                    "list": [
+                        {
+                            "details": "การทำ Balance Carryforward"
+                        },
+                        {
+                            "details": "การตรวจสอบการประมวลผล Balance Carryforward"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL-06-Balance%20Carryforward.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-23
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL01-Journal Entry Voucher V2.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง Journal Entry Voucher"
+                        },
+                        {
+                            "details": "การ Copy ข้อมูลการลงบัญชีจาก Voucher เดิมมาเป็น Voucher ใหม่"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL01-Journal%20Entry%20Voucher%20V2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-24
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL02-Recurring Journal Entry Voucher V2.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง Supplier Invoicing กรณีที่กำหนด Recurring Type เป็น Recurring Pattern"
+                        },
+                        {
+                            "details": "การ Post ข้อมูลเข้า GL กรณีที่กำหนด Recurring Type เป็น Recurring Pattern"
+                        },
+                        {
+                            "details": "การตรวจสอบการลงบัญชี กรณีที่กำหนด Recurring Type เป็น Recurring Pattern"
+                        },
+                        {
+                            "details": "การสร้าง Supplier Invoicing กรณีที่กำหนด Recurring Type เป็น Individual Dates"
+                        },
+                        {
+                            "details": "การ Post ข้อมูลเข้า GL กรณีที่กำหนด Recurring Type เป็น Individual Dates"
+                        },
+                        {
+                            "details": "การตรวจสอบการลงบัญชี กรณีที่กำหนด Recurring Type เป็น Individual Dates"
+                        },
+                        {
+                            "details": "การ Run Recurring Journal Entry(แบบ Batch)"
+                        },
+                        {
+                            "details": "การแก้ไขยอดเงิน Recurring เดือนถัดมา"
+                        },
+                        {
+                            "details": "การปิด Recurring"
+                        },
+                        {
+                            "details": "การ Run Report Recurring Journal"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL02-Recurring%20Journal%20Entry%20Voucher%20V2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-25
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL03-Reverse Journal.pdf",
+                    "list": [
+                        {
+                            "details": "การตรวจสอบและทำ Reverse Journal Entry"
+                        },
+                        {
+                            "details": "การทำ Reverse Customer Invoice"
+                        },
+                        {
+                            "details": "การทำ Reverse Customer Received"
+                        },
+                        {
+                            "details": "การทำ Reverse Supplier Invoice"
+                        },
+                        {
+                            "details": "การทำ Reverse Supplier Payment"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL03-Reverse%20Journal.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-26
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL04-Trial Balance-Report List-Financial Structure.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง / ปรับแต่ง Report List - Trial Balance"
+                        },
+                        {
+                            "details": "การสร้าง / ปรับแต่ง Report List - Trial Balance Two Years"
+                        },
+                        {
+                            "details": "การ Download Report List เป็น Excel"
+                        },
+                        {
+                            "details": "การ Save Report template"
+                        },
+                        {
+                            "details": "การสร้าง Financial Reporting Structure จาก Copy Standard Template(Balance Sheet, Income Statement)"
+                        },
+                        {
+                            "details": "การสร้าง Financial Reporting Structure จาก รูปแบบที่ตัวเองต้องการ(Balance Sheet, Income Statement)"
+                        },
+                        {
+                            "details": "การนำ Financial Report Structure ที่สร้างไปใช้งาน(Balance Sheet, Income Statement)"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL04-Trial%20Balance-Report%20List-Financial%20Structure.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-27
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-GL05-การปิด-เปิด Period และ Year.pdf",
+                    "list": [
+                        {
+                            "details": "การเปิด - ปิด Period"
+                        },
+                        {
+                            "details": "การเปิดวันที่วำหรับ Business Process Group"
+                        },
+                        {
+                            "details": "การเปิด Fiscal Year"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-GL05-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9B%E0%B8%B4%E0%B8%94-%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%20Period%20%E0%B9%81%E0%B8%A5%E0%B8%B0%20Year.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-30
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-LM-02-Cash and Bank Process_29062021_R1.pdf",
+                    "list": [
+                        {
+                            "details": "Payment Monitor"
+                        },
+                        {
+                            "details": "Bank Statement"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-LM-02-Cash%20and%20Bank%20Process_29062021_R1.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-29
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-LM01-Setup Bank Master-Petty Cash Master.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง Bank Directory master"
+                        },
+                        {
+                            "details": "การสร้าง My Bank Master"
+                        },
+                        {
+                            "details": "การสร้าง Petty Cash Master"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-LM01-Setup%20Bank%20Master-Petty%20Cash%20Master.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-31
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-LM02-Petty Cash Process.pdf",
+                    "list": [
+                        {
+                            "details": "การทำ Incoming Cash Transfer(การโอนเงินข้าวงเงินสดย่อย)"
+                        },
+                        {
+                            "details": "การทำ Outgoing Cash Payment - Reference to Items(การจ่ายชำระหนี้ Supplier Invoice โดยผ่านวงเงินสดย่อยหรือเงินทดลองจ่าย)"
+                        },
+                        {
+                            "details": "การทำ Outgoing Cash Payment - Direct Posting to G / L account(การบันทึกจ่ายชำระโดยผ่านวงเงินสดย่อยหรือเงินทดลองจ่าย)"
+                        },
+                        {
+                            "details": "การทำ Incoming Cash Payment - Reference to Items(การรับชำระหนี้ Customer Invoice โดยผ่านวงเงินสดย่อย)"
+                        },
+                        {
+                            "details": "การทำ Incoming Cash Payment - Direct Posting to G / L account(การบันทึกรับชำระโดยผ่านวงเงินสดย่อย)"
+                        },
+                        {
+                            "details": "การทำ Reverse Cash Journal กรณียกเลิกรายการรับชำระหรือจ่ายชำระผ่านวงเงินสดย่อย"
+                        },
+                        {
+                            "details": "การทำ Outgoing Cash Transfer"
+                        },
+                        {
+                            "details": "การทำ Close Petty Cash(ปิดวงเงินสดย่อย)"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-LM02-Petty%20Cash%20Process.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-32
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-LM03-Payment Monitor by Check and Bank Transfer.pdf",
+                    "list": [
+                        {
+                            "details": "การทำ Payment Method Outgoing Bank Transfer(การจ่ายชำระแบบเงินโอน)"
+                        },
+                        {
+                            "details": "การตรวจสอบข้อมูลของรายการจ่ายชำระ(การจ่ายชำระแบบเงินโอน)"
+                        },
+                        {
+                            "details": "การสร้าง Payment File / Batch(การจ่ายชำระแบบเงินโอน)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Outgoing Check(การจ่ายชำระแบบ Check)"
+                        },
+                        {
+                            "details": "การตรวจสอบข้อมูลของรายการจ่ายชำระ(การจ่ายชำระแบบเงินโอน)"
+                        },
+                        {
+                            "details": "การสร้าง Renumber Check(Renumber Check)"
+                        },
+                        {
+                            "details": "การพิมพ์ Check(Print Check)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Outgoing Cash(การจ่ายชำระแบบเงินสดย่อย)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Outgoing Cash Transfer(การโอนเงินออกจากธนาคาร)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Incoming Bank Transfer(การรับชำระแบบเงินโอน)"
+                        },
+                        {
+                            "details": "การ Confirm Set In Transfer กรณีรับชำระแบบเงินโอน"
+                        },
+                        {
+                            "details": "การทำ Payment Method Incoming Check(การรับชำระแบบ Check)"
+                        },
+                        {
+                            "details": "การทำ Assign Check Deposit(การเอกรายการ Check เพื่อสร้างรายการนำฝาก)"
+                        },
+                        {
+                            "details": "การทำ Release Deposit and Print Deposit Slip(การยืนยันการนำฝาก Check เข้าธนาคาร)"
+                        },
+                        {
+                            "details": "การทำ Reverse Check Depo(การยกเลิกรายการฝาก Check)"
+                        },
+                        {
+                            "details": "การทำ Unassign Check / Change Assignment to Check Deposit(การแก้ไขข้อมูล Check)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Incoming Cash(การรับชำระแบบเงินสดย่อย)"
+                        },
+                        {
+                            "details": "การทำ Payment Method Incoming Cash Transfer(การโอนเงินเข้าธนาคาร)"
+                        },
+                        {
+                            "details": "การสร้าง / แก้ไข Bank Statement"
+                        },
+                        {
+                            "details": "การสร้างรายงานแสดงรายการ Check จ่ายที่เกิดขึ้นในระบบ(Checkbook Register)"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-LM03-Payment%20Monitor%20by%20Check%20and%20Bank%20Transfer.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-33
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_LM-04 Bank to Bank Transfer_Outgoing Check_Incoming Check_Bank Payment Advice.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง Out Going Check"
+                        },
+                        {
+                            "details": "การสร้าง Invoming Check"
+                        },
+                        {
+                            "details": "การสร้าง Bank - to - Back Transfer"
+                        },
+                        {
+                            "details": "การทำ Bank Payment Advice"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_LM-04%20Bank%20to%20Bank%20Transfer_Outgoing%20Check_Incoming%20Check_Bank%20Payment%20Advice.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-22
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-Getting Reports and Documents.pdf",
+                    "list": [
+                        {
+                            "details": "Number Range Configuration: การกาหนดเลขที่เอกสาร"
+                        },
+                        {
+                            "details": "Voucher Document: ใบสาคัญ"
+                        },
+                        {
+                            "details": "Receipt Document: ใบเสร็จรับเงิน"
+                        },
+                        {
+                            "details": "Input Tax Report: รายงานภาษีซื้อ"
+                        },
+                        {
+                            "details": "Output Tax Report: รายงานภาษีขาย"
+                        },
+                        {
+                            "details": "Withholding Tax: หนังสือรับรองการหักภาษี ณ ที่จ่าย"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-Getting%20Reports%20and%20Documents.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-35
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-PC01-Product Cost 160920.pdf",
+                    "list": [
+                        {
+                            "details": "การลงบัญชีผลต่าง การซื้อสินค้าจาก Supplier(External Procurement) กรณี Standard cost > Coods receipt / Invoice receipt"
+                        },
+                        {
+                            "details": "การลงบัญชีผลต่าง การซื้อสินค้าจาก Supplier(External Procurement) กรณี Standard cost < Coods receipt / Invoice receipt"
+                        },
+                        {
+                            "details": "การลงบัญชีผลต่าง กรณีที่เกิดผลต่างจากการรัน GR / IR Clearing(Goods Receipt > Invoice Receipt)"
+                        },
+                        {
+                            "details": "การลงบัญชีผลต่าง กรณีที่เกิดผลต่างจากการรัน GR / IR Clearing(Goods Receipt < Invoice Receipt)"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี Goods issue to production(ตัด material เข้ากระบวนผลิต)"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี Goods Issue for Consumption"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี Service Confirmation"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี Goods Receipt from Production"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี Overhead"
+                        },
+                        {
+                            "details": "การลงบัญชีผลต่าง กรณี  WIP clearing(Production Costs(GI for PRD) > Goods Receipt(GR from PRD)"
+                        },
+                        {
+                            "details": "การลงบัญชีผลต่าง กรณี  WIP clearing(Production Costs(GI for PRD) < Goods Receipt (GR from PRD)"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณีแก้ไขราคา Material(ปรับราคาเพิ่มขึ้น)"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณีแก้ไขราคา Material(ปรับราคาลดลง)"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี  Goods issue to customer"
+                        },
+                        {
+                            "details": "การลงบัญชี กรณี  Customer return"
+                        },
+                        {
+                            "details": "การทำ New GR / IR Clearing Run"
+                        },
+                        {
+                            "details": "การ Copy GR / IR Clearing Run"
+                        },
+                        {
+                            "details": "การทำ New Absorption Run for Production Lots"
+                        },
+                        {
+                            "details": "การ Copy Absorption Run for Production Lots"
+                        },
+                        {
+                            "details": "การทำ New WIP Clearing Run"
+                        },
+                        {
+                            "details": "การ Copy WIP Clearing Run"
+                        },
+                        {
+                            "details": "การทำ New Actual Cost Rollup Run"
+                        },
+                        {
+                            "details": "การ Set to Active Actual Cost Rollup Run"
+                        },
+                        {
+                            "details": "การ Execution Actual Cost Rollup Run"
+                        },
+                        {
+                            "details": "การ View Run Results"
+                        },
+                        {
+                            "details": "การดูผลการทำ Material Actual Costing"
+                        },
+                        {
+                            "details": "การดูผลการทำ Production Lot Actual Costing & Material Inventory & Resource"
+                        },
+                        {
+                            "details": "การทำ New Actual Cost Allocation Run"
+                        },
+                        {
+                            "details": "การ Copy Actual Cost Allocation Run"
+                        },
+                        {
+                            "details": "การทำ New Actual Cost Release Run"
+                        },
+                        {
+                            "details": "การทำ New Update Inventory Costs Run"
+                        },
+                        {
+                            "details": "การสร้าง Report: GR / IR Inventories - Balance Summary"
+                        },
+                        {
+                            "details": "การสร้าง Report: Purchase Document – Line Item"
+                        },
+                        {
+                            "details": "การสร้าง Report: Material Unit Costs"
+                        },
+                        {
+                            "details": "การสร้าง Report: WIP Inventories - Balance Summary"
+                        },
+                        {
+                            "details": "การสร้าง Report: Production Lots - Line Items"
+                        },
+                        {
+                            "details": "การสร้าง Report: Cost Centers - Line Items"
+                        },
+                        {
+                            "details": "การสร้าง Report: TLP - Material Receipt from Supplier"
+                        },
+                        {
+                            "details": "การสร้าง Report: Report: TLP - Material Unit Costs(All Period)"
+                        },
+                    ],
+                    "involved": "PD,PN,PC,MK,AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-PC01-Product%20Cost%20160920.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-48
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-TAX03-Tax Return_21July2021.pdf",
+                    "list": [
+                        {
+                            "details": "Tax Return"
+                        },
+                        {
+                            "details": "Tax Payments"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-TAX03-Tax%20Return_21July2021.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-49
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-TX01-Manual Withholding Tax.pdf",
+                    "list": [
+                        {
+                            "details": "การทำ Manual Withholding Tax"
+                        }
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-TX01-Manual%20Withholding%20Tax.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-50
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-TX02-Manual VAT Entries.pdf",
+                    "list": [
+                        {
+                            "details": "การทำ Manual VAT Entries"
+                        }
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-TX02-Manual%20VAT%20Entries.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-51
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP-Working With Report in SAP ByD.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้างและแก้ไขรายงาน (Report) ใน SAP"
+                        }
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP-Working%20With%20Report%20in%20SAP%20ByD.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-16
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Costing_Overhead Distribution_20211105.pdf",
+                    "list": [
+                        {
+                            "details": "การกระจาย Overhead"
+                        },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Costing_Overhead%20Distribution_20211105.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-17
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_CustomerMaster.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Private Account(ข้อมูลทั่วไป + ข้อมูลทางบัญชี) ของ Prospect"
+                        },
+                        {
+                            "details": "สร้าง Corporate Account(ข้อมูลทั่วไป + ข้อมูลทางบัญชี) ของ Prospect"
+                        },
+                        {
+                            "details": "สร้าง Private Account(ข้อมูลทั่วไป + ข้อมูลทางบัญชี) ของ Customer"
+                        },
+                        {
+                            "details": "สร้าง Corporate Account(ข้อมูลทั่วไป + ข้อมูลทางบัญชี) ของ Customer"
+                        },
+                    ],
+                    "involved": "MK",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_CustomerMaster.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-28
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Inventory.pdf",
+                    "list": [
+                        {
+                            "details": "การตรวจสอบยอด Stock คงเหลือ"
+                        },
+                        {
+                            "details": "การสร้าง New Identified Stock ID"
+                        },
+                        {
+                            "details": "การรับสินค้าจากการสั่งซื้อ(Stock Item) แบบทีละ PO ผ่าน Inbound Logistics"
+                        },
+                        {
+                            "details": "การรับสินค้าจากการสั่งซื้อ(Stock Item) แบบทีละหลายรายการ ผ่าน Supplier Delivery Notification"
+                        },
+                        {
+                            "details": "การรับสินค้า Non Stock / Service / ค่าบริการ / Fixed Asset ผ่าน Goods and Service Receipt"
+                        },
+                        {
+                            "details": "การทำรับตรง"
+                        },
+                        {
+                            "details": "การทำเบิกตรง"
+                        },
+                        {
+                            "details": "การเบิกของเพื่อทำงานระหว่างก่อสร้าง(AUC)"
+                        },
+                        {
+                            "details": "การย้ายพื้นที่ในการจัดเก็บสินค้า(Goods Movement)"
+                        },
+                        {
+                            "details": "Change of Stock การเปลี่ยนสถานะ"
+                        },
+                        {
+                            "details": "การเปลี่ยน Lot / Identified Stock ID"
+                        },
+                        {
+                            "details": "การตัดทำลาย(Scrapping)"
+                        },
+                        {
+                            "details": "การย้ายระหว่างคลัง(Transfer between warehouse)"
+                        },
+                        {
+                            "details": "การทำ Inventory Adjustment"
+                        },
+                        {
+                            "details": "การทำ Physical count + การรายงานยอดที่นับได้"
+                        },
+                        {
+                            "details": "การยกเลิกการรับสินค้าจากคำสั่งซื้อ(Stock Item)"
+                        },
+                        {
+                            "details": "การยกเลิกการรับสินค้าจากคำสั่งซื้อ(Non - Stock Item)"
+                        },
+                    ],
+                    "involved": "PN, PD, QA, MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Inventory.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-34
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Outbound Logistics.pdf",
+                    "list": [
+                        {
+                            "details": "Customer Demand การยืนยันความต้องการของสินค้า"
+                        },
+                        {
+                            "details": "Delivery Proposal การตัดจ่ายสินค้า"
+                        },
+                        {
+                            "details": "Outbound Deliveries"
+                        },
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Outbound%20Logistics.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-36
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Planning and Production Master Data_V2.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้างและจัดการ ECO"
+                        },
+                        {
+                            "details": "การสร้าง BOM"
+                        },
+                        {
+                            "details": "การ Copy BOM"
+                        },
+                        {
+                            "details": "การตรวจสอบ BOM(Multi Level Structure)"
+                        },
+                        {
+                            "details": "การพิมพ์ Report BOM(Multi Level Structure)"
+                        },
+                        {
+                            "details": "การกำหนด Resource"
+                        },
+                        {
+                            "details": "การสร้าง BOO"
+                        },
+                        {
+                            "details": "การตรวจสอบ BOO"
+                        },
+                        {
+                            "details": "การสร้าง Production Models"
+                        },
+                        {
+                            "details": "การตรวจสอบ Production Models"
+                        },
+                    ],
+                    "involved": "MK, PE",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Planning%20and%20Production%20Master%20Data_V2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-37
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_PriceListsForSales.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Base Price List"
+                        },
+                        {
+                            "details": "สร้าง Customer Specific Price List"
+                        },
+                        {
+                            "details": "สร้าง Base Price List(Gross)"
+                        },
+                        {
+                            "details": "สร้าง Customer Specific Price List(Gross)"
+                        },
+                    ],
+                    "involved": "MK, PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_PriceListsForSales.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-38
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Production_Control.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง Production Request จาก Production Proposal"
+                        },
+                        {
+                            "details": "การยกเลิก Production Request"
+                        },
+                        {
+                            "details": "การปล่อย Production Order"
+                        },
+                        {
+                            "details": "การสร้าง Production Order จาก Production Request แบบเต็มจำนวน(Full Quantity)"
+                        },
+                        {
+                            "details": "การสร้าง Production Order จาก Production Request แบบทยอย(Partial Quantity)"
+                        },
+                        {
+                            "details": "การยกเลิก Production Order"
+                        },
+                        {
+                            "details": "การตรวจสอบ Material Stock ก่อนสั่งผลิต"
+                        },
+                        {
+                            "details": "การ Confirm Task(Supply) + การย้าย location material + Confirm ยอด"
+                        },
+                        {
+                            "details": "การ Confirm Task(Make) + การตัด Material ใช้ + Confirm ยอด"
+                        },
+                        {
+                            "details": "การ Confirm Task(Check) + การตัด Material ใช้ + Confirm ยอด"
+                        },
+                        {
+                            "details": "การ Finish Production Order + สร้างเลข Identify Stock ของ FG ที่ผลิตได้"
+                        },
+                    ],
+                    "involved": "PC, PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Production_Control.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-39
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Product_Master_Manual.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้างรหัสสินค้าและกรอกข้อมูลของ Stock item(ข้อมูลทั่วไป + ข้อมูลทางบัญชี)"
+                        },
+                        {
+                            "details": "การสร้างรหัสสินค้าและกรอกข้อมูลของ Fixed Asset(ข้อมูลทั่วไป + ข้อมูลทางบัญชี)"
+                        },
+                        {
+                            "details": "การสร้างรหัสสินค้าและกรอกข้อมูลของ Service item(ข้อมูลทั่วไป + ข้อมูลทางบัญชี)"
+                        },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Product_Master_Manual.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-40
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Purchasing Process.pdf",
+                    "list": [
+                        {
+                            "details": "การกำหนดราคา List Price ในการสั่งซื้อกับ Supplier"
+                        },
+                        {
+                            "details": "การเปิด Purchase Request"
+                        },
+                        {
+                            "details": "การพิมพ์เอกสาร Purchase Request"
+                        },
+                        {
+                            "details": "การซื้อผ่าน Shopping Cart(สำหรับ Service, Non Stock item)"
+                        },
+                        {
+                            "details": "การซื้อผ่าน Shopping Cart(สำหรับ Fixed Asset)"
+                        },
+                        {
+                            "details": "การซื้อผ่าน Shopping Cart(สำหรับ ทรัพย์สินรอจัดสร้าง AUC, Project)"
+                        },
+                        {
+                            "details": "การอนุมัติ Purchase Request"
+                        },
+                        {
+                            "details": "การอนุมัติ Shopping Cart"
+                        },
+                        {
+                            "details": "การปล่อย Purchase Request เป็น Purchase Order ด้วย Edit"
+                        },
+                        {
+                            "details": "การปล่อย Purchase Request ด้วย Quick Order"
+                        },
+                        {
+                            "details": "การปล่อย Purchase Request ด้วย New Purchase Order"
+                        },
+                        {
+                            "details": "การปล่อย Purchase Request ด้วย Bundle and Order(สำหรับรวมหลาย PR)"
+                        },
+                        {
+                            "details": "การเปิด Purchase Order จาก Purchase Request"
+                        },
+                        {
+                            "details": "การเปิด Purchase Order โดยไม่มี Purchase Request(Manual)"
+                        },
+                        {
+                            "details": "การ Split Purchase Delivery"
+                        },
+                        {
+                            "details": "การเปิด Purchase Order สั่งซื้อ Fixed Asset"
+                        },
+                        {
+                            "details": "การอนุมัติ Purchase Order"
+                        },
+                        {
+                            "details": "การยกเลิกรายการที่รอขออนุมัติ"
+                        },
+                        {
+                            "details": "การพิมพ์ Purchase Order"
+                        },
+                        {
+                            "details": "การรับของจากการสั่งซื้อ(Stock Item) แบบทีละ PO"
+                        },
+                        {
+                            "details": "การรับของจากการสั่งซื้อ แบบทีละหลายรายการจาก Supplier Delivery Notification"
+                        },
+                        {
+                            "details": "การทำรับ Non Stock item จากหน้า Goods and Service Receipt"
+                        },
+                        {
+                            "details": "การทำรับ Service จากหน้า Goods and Service Receipt"
+                        },
+                        {
+                            "details": "การทำรับ Fixed Asset จากหน้า Goods and Service Receipt"
+                        },
+                        {
+                            "details": "การทำ Supplier Invoicing"
+                        },
+                        {
+                            "details": "การทำจ่ายชำระ"
+                        },
+                        {
+                            "details": "การเปิดเอกสารคืนสินค้า Supplier"
+                        },
+                        {
+                            "details": "การตัดเบิกของออกเพื่อคืน Supplier"
+                        },
+                        {
+                            "details": "ตั้ง Invoice ของ Return"
+                        },
+                        {
+                            "details": "การ Monitor PO"
+                        },
+                        {
+                            "details": "การะบุค่าใช้จ่ายส่วนเพิ่มใน PO รู้ก่อนทำรับสินค้า"
+                        },
+                        {
+                            "details": "การระบุค่าใช้จ่ายส่วนเพิ่มใน Invoice เดียวกับ Invoice ที่ส่งของ"
+                        },
+                        {
+                            "details": "การ Run GR / IR Clearing"
+                        },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Purchasing%20Process.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-41
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Quality Planning and Control.pdf",
+                    "list": [
+                        {
+                            "details": "การสร้าง New Inspection Plan"
+                        },
+                        {
+                            "details": "การดูรายละเอียดเกี่ยวกับการตรวจสอบคุณภาพ(Quality Control)"
+                        },
+                        {
+                            "details": "การทำ Change of Stock เช่นเปลี่ยนจากของดีเป็นของกัก, เปลี่ยนของเสียเป็นดี"
+                        },
+                    ],
+                    "involved": "QA",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Quality%20Planning%20and%20Control.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-42
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_SalesLead.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Lead"
+                        },
+                        {
+                            "details": "Accept and Follow up sales quote(ยอมรับและส่งต่อใบเสนอราคา)"
+                        },
+                    ],
+                    "involved": "MK",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_SalesLead.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-43
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_SalesManagement.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Sales Order"
+                        },
+                        {
+                            "details": "แก้ไข Sales Order"
+                        },
+                        {
+                            "details": "Follow - Up to Sales Order(สร้าง Sales Order จาก Sales Quote)"
+                        },
+                        {
+                            "details": "Submit Sales Order(กรณีขายสินค้า)"
+                        },
+                        {
+                            "details": "Submit Sales Order(กรณีค่าบริการ)"
+                        },
+                        {
+                            "details": "Release Delivery Proposal(เหมือนปล่อยใบเสนอส่งของ)"
+                        },
+                        {
+                            "details": "Outbound Deliveries(ตัดจ่ายสินค้าและจัดส่ง)"
+                        },
+                        {
+                            "details": "สร้าง Invoice Request"
+                        },
+                        {
+                            "details": "การค้นหา Invoice Document"
+                        },
+                        {
+                            "details": "สร้าง Debit Note"
+                        },
+                        {
+                            "details": "สร้าง Credit Note"
+                        },
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_SalesManagement.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-44
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_SalesQuotes.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Sale Quote"
+                        },
+                        {
+                            "details": "Follow - Up to Sales Quote(สร้าง Sales Quote จาก Lead)"
+                        },
+                        {
+                            "details": "อนุมัติ Sales Quote"
+                        },
+                    ],
+                    "involved": "MK",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_SalesQuotes.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-45
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_SalesReturnV1.1.pdf",
+                    "list": [
+                        {
+                            "details": "ทำการคืนสินค้าและคืนเงิน"
+                        },
+                        {
+                            "details": "ทำการคืนสินค้าอย่างเดียว(ไม่คืนเงิน)"
+                        },
+                    ],
+                    "involved": "PN, QA",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_SalesReturnV1.1.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-46
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Supplier Master.pdf",
+                    "list": [
+                        {
+                            "details": "สร้าง Supplier Master(ข้อมูลทั่วไป + ข้อมูลทางบัญชี)"
+                        },
+                        {
+                            "details": "แก้ไข Supplier Master(ข้อมูลทั่วไป + ข้อมูลทางบัญชี)"
+                        },
+                        {
+                            "details": "เปลี่ยนสถานะ Supplier(Active, Blocked, Obsolete)"
+                        },
+                        {
+                            "details": "การออก Report Supplier"
+                        },
+                    ],
+                    "involved": "PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Supplier%20Master.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//00-47
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรม",
+                    "title": "SAP",
+                    "document": "SAP_TRN_TLP_Supply Chain Planning and Control.pdf",
+                    "list": [
+                        {
+                            "details": "การตรวจสอบ / แก้ไขข้อมูลของ Product ที่เกี่ยข้องกับ Planning(Product Data)"
+                        },
+                        {
+                            "details": "การดู Overview ของ Supply Planning"
+                        },
+                        {
+                            "details": "การสร้าง / แก้ไข Demand Forecast"
+                        },
+                        {
+                            "details": "การจัดการความต้องการที่เกิดจากการขาย(Customer Demand)"
+                        },
+                        {
+                            "details": "การเคลียร์ Stock ในคลังก่อน Run MRP เช่นของดี ของเสีย ของกำหลังรอตรวจสอบ"
+                        },
+                        {
+                            "details": "การตั้งค่าและ Run MRP"
+                        },
+                        {
+                            "details": "การวิเคราะห์ผลจากการ Run MRP"
+                        },
+                        {
+                            "details": "การจัดการ Resource Load"
+                        },
+                        {
+                            "details": "การตรวจสอบแผนการผลิต(Process Production Proposals)"
+                        },
+                        {
+                            "details": "การตรวจสอบแผนการสั่งซื้อวัตถุดิบ(Process Purchase Proposals)"
+                        },
+                        {
+                            "details": "การตรวจสอบแผนการขนถ่ายวัตถุดิบหรือสินค้าระหว่าง Site(Process Stock Transfer Proposals)"
+                        },
+                    ],
+                    "involved": "PN, PC, PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/00.SAP_Training%20Document/SAP_TRN_TLP_Supply%20Chain%20Planning%20and%20Control.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-22
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Cancel or Start scheduled job.pdf",
+                    "list": [
+                        { "details": "การยกเลิก Task ที่ Start ไปแล้ว" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Cancel%20or%20Start%20scheduled%20job.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-24
+                    "organizer": "LAWSON",
+                    "type": "ตัวอย่างเคส",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Case New Credit.pdf",
+                    "list": [
+                        { "details": "การสร้าง Credit Note CASE กรณีจ่ายชำระค่าสินค้าให้ Supplier ก่อนส่งของ" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Case%20New%20Credit.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-23
+                    "organizer": "LAWSON",
+                    "type": "ตัวอย่างเคส",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Case สินค้าระหว่างทาง with down payment.pdf",
+                    "list": [
+                        { "details": "การทำ Down payment CASE กรณีจ่ายชำระค่าสินค้าให้ Supplier ก่อนส่งของ" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Case%20%E0%B8%AA%E0%B8%B4%E0%B8%99%E0%B8%84%E0%B9%89%E0%B8%B2%E0%B8%A3%E0%B8%B0%E0%B8%AB%E0%B8%A7%E0%B9%88%E0%B8%B2%E0%B8%87%E0%B8%97%E0%B8%B2%E0%B8%87%20with%20down%20payment.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-25
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Cost Accounting.xlsx",
+                    "list": [
+                        { "details": "ขั้นตอนการบันทึกต้นทุนทางบัญชี" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Cost%20Accounting.xlsx",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-26
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-exportimportmaterialtaxdata.pdf",
+                    "list": [
+                        { "details": "การ Import และ Export Material Tax Data" },
+                    ],
+                    "involved": "IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-exportimportmaterialtaxdata.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-27
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Goods Movement.pdf",
+                    "list": [
+                        { "details": "การทำ Goods Movement" },
+                    ],
+                    "involved": "PC, PD, PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Goods%20Movement.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-28
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-MaterialCostEstimate-Details__SAPxPress.xlsx",
+                    "list": [
+                        { "details": "การเปรียบเทียบคำนวณCost Estimate ระหว่าง SAP และ Express" },
+                    ],
+                    "involved": "MK, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-MaterialCostEstimate-Details__SAPxPress.xlsx",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-29
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-NumberOfResourcesINResourceMasterและBOO.pdf",
+                    "list": [
+                        { "details": "การคำนวณจำนวน Resource ใน BOO" },
+                    ],
+                    "involved": "PE, MK, PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-NumberOfResourcesINResourceMaster%E0%B9%81%E0%B8%A5%E0%B8%B0BOO.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-30
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Overview Planning.pdf",
+                    "list": [
+                        { "details": "การทำ Planning(budget) ใน SAP" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Overview%20Planning.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-31
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Purchasing Process_Approve_PR.pdf",
+                    "list": [
+                        { "details": "การ Approve PR" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Purchasing%20Process_Approve_PR.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-32
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Reporting Run.pdf",
+                    "list": [
+                        { "details": "การทำ Reporting Run" },
+                    ],
+                    "involved": "IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Reporting%20Run.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-33
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Set up sampling scheme table.pdf",
+                    "list": [
+                        { "details": "การสร้าง Sampling Scheme" },
+                    ],
+                    "involved": "QA",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Set%20up%20sampling%20scheme%20table.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-34
+                    "organizer": "LAWSON",
+                    "type": "ตัวอย่างเคส",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Solution PO for Assets(เครื่องดูดตะกั่ว).pdf",
+                    "list": [
+                        { "details": "การสร้าง PO CASE เครื่องดูดตะกั่ว" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Solution%20PO%20for%20Assets(%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%94%E0%B8%B9%E0%B8%94%E0%B8%95%E0%B8%B0%E0%B8%81%E0%B8%B1%E0%B9%88%E0%B8%A7).pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-35
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-updatestocktozero.pdf",
+                    "list": [
+                        { "details": "การแก้ไข item ที่ผูกบัญชีผิดแล้วมีการลงบันทึกไปแล้ว" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-updatestocktozero.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-36
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-VAT-WH Tax Code-28Jan2021.xlsx",
+                    "list": [
+                        { "details": "SAP TAX Code" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-VAT-WH%20Tax%20Code-28Jan2021.xlsx",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-37
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-wht_3_53_030260.pdf",
+                    "list": [
+                        { "details": "คู่มือการหักภาษี ณ ที่จ่าย เฉพาะกรณีนำส่งด้วยแบบ ภ.ง.ด. 3 และ แบบ ภ.ง.ด. 53" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-wht_3_53_030260.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-38
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-Working with Notifications and Alerts_20Apr2021.pdf",
+                    "list": [
+                        { "details": "การสร้าง Notification และ Alert" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-Working%20with%20Notifications%20and%20Alerts_20Apr2021.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-01
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-กรณี เปิด PO ด้วยราคาผิด  แล้วแก้ไขราคาตอน Invoic.pdf",
+                    "list": [
+                        { "details": "การแก้ไขราคาที่ Supplier Invoice" },
+                    ], "involved": "PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%20%E0%B9%80%E0%B8%9B%E0%B8%B4%E0%B8%94%20PO%20%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%9C%E0%B8%B4%E0%B8%94%20%20%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2%E0%B8%95%E0%B8%AD%E0%B8%99%20Invoic.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-03
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-การยกเลิกการรับจาก PO และแก้ไข ราคา.pdf",
+                    "list": [
+                        { "details": "การยกเลิกการรับ PO และแก้ไขราคา" },
+                    ],
+                    "involved": "PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A2%E0%B8%81%E0%B9%80%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%88%E0%B8%B2%E0%B8%81%20PO%20%E0%B9%81%E0%B8%A5%E0%B8%B0%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%20%E0%B8%A3%E0%B8%B2%E0%B8%84%E0%B8%B2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-06
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-การอนุมัติ PR ตามแผนก.pdf",
+                    "list": [
+                        { "details": "ลำดับการ Approve PR" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AD%E0%B8%99%E0%B8%B8%E0%B8%A1%E0%B8%B1%E0%B8%95%E0%B8%B4%20PR%20%E0%B8%95%E0%B8%B2%E0%B8%A1%E0%B9%81%E0%B8%9C%E0%B8%99%E0%B8%81.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-05
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-การเรียก report  Material connect Location.pdf",
+                    "list": [
+                        { "details": "การเรียก MOD Report for MaterialProductLocation" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%20report%20%20Material%20connect%20Location.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-04
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-การเรียกรายงานดูความเคลื่อนไหว.pdf",
+                    "list": [
+                        { "details": "การเรียก Transaction Movement Report" },
+                    ], "involved": "PN, PD, QA, MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%A3%E0%B8%B5%E0%B8%A2%E0%B8%81%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%94%E0%B8%B9%E0%B8%84%E0%B8%A7%E0%B8%B2%E0%B8%A1%E0%B9%80%E0%B8%84%E0%B8%A5%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%99%E0%B9%84%E0%B8%AB%E0%B8%A7.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-02
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-การแก้ไข employee.pdf",
+                    "list": [
+                        { "details": "การแก้ไขข้อมูลพนักงาน" },
+                    ],
+                    "involved": "HR",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%20employee.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-07
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-ขั้นตอนการ เปลี่ยนวันที่ผลิตย้อนหลังสำหรับรายการที่ Post แล้ว.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการ เปลี่ยนวันที่ผลิตย้อนหลัง สาหรับ รายการที่ post ไปแล้ว" },
+                    ],
+                    "involved": "PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%20%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B8%A7%E0%B8%B1%E0%B8%99%E0%B8%97%E0%B8%B5%E0%B9%88%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95%E0%B8%A2%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%AB%E0%B8%A5%E0%B8%B1%E0%B8%87%E0%B8%AA%E0%B8%B3%E0%B8%AB%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B5%E0%B9%88%20Post%20%E0%B9%81%E0%B8%A5%E0%B9%89%E0%B8%A7.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-09
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-คู่มือการMigrate Material Valuationจากไฟล์xml.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการ Migrate Valuation" }
+                    ],
+                    "involved": "MK, PC, IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3Migrate%20Material%20Valuation%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B9%84%E0%B8%9F%E0%B8%A5%E0%B9%8Cxml.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-08
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-คู่มือการสร้างSupplierเป็นCustomerโดยใช้รหัสเดียว.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการกำหนด Customer และ Supplier รหัสเดียวกัน" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%84%E0%B8%B9%E0%B9%88%E0%B8%A1%E0%B8%B7%E0%B8%AD%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87Supplier%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99Customer%E0%B9%82%E0%B8%94%E0%B8%A2%E0%B9%83%E0%B8%8A%E0%B9%89%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA%E0%B9%80%E0%B8%94%E0%B8%B5%E0%B8%A2%E0%B8%A7.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-10
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-ชี้แจงการเดินรายการทางบัญชี Material Item Subcontract.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการลงบัญชีของ Part OS(งานบ้าน)" },
+                    ],
+                    "involved": "PC, PD, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%8A%E0%B8%B5%E0%B9%89%E0%B9%81%E0%B8%88%E0%B8%87%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%94%E0%B8%B4%E0%B8%99%E0%B8%A3%E0%B8%B2%E0%B8%A2%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B2%E0%B8%87%E0%B8%9A%E0%B8%B1%E0%B8%8D%E0%B8%8A%E0%B8%B5%20Material%20Item%20Subcontract.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-19
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธี ดึง Extend Field มาแสดง.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการดึง Extended Field(Adaptation)" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%20%E0%B8%94%E0%B8%B6%E0%B8%87%20Extend%20Field%20%E0%B8%A1%E0%B8%B2%E0%B9%81%E0%B8%AA%E0%B8%94%E0%B8%87.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-16
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการ Adaptation.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการทำ Adaptation" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%20Adaptation.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-17
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการ load List Price ผ่านทาง excel.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการ Import list Price ผ่าน Excel" },
+                    ],
+                    "involved": "PC, IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%20load%20List%20Price%20%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%E0%B8%97%E0%B8%B2%E0%B8%87%20excel.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-18
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการ load PO ผ่าน Excel.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการ Import PO" },
+                    ],
+                    "involved": "PC, IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%20load%20PO%20%E0%B8%9C%E0%B9%88%E0%B8%B2%E0%B8%99%20Excel.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-15
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการสร้าง production proposal แบบ manual.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการสร้าง Production proposal โดยไม่ผ่าน MRP" },
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%20production%20proposal%20%E0%B9%81%E0%B8%9A%E0%B8%9A%20manual.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-13
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการเซต notification  ด้วย workflow rules.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการสร้าง Notification โดยใช้ Workfloe Rules" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%8B%E0%B8%95%20notification%20%20%E0%B8%94%E0%B9%89%E0%B8%A7%E0%B8%A2%20workflow%20rules.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-14
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการเปลี่ยน source of supply ของ production proposal.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการเปลี่ยน Model ตอนสร้าง Production proposal" },
+                    ],
+                    "involved": "PN, PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%20source%20of%20supply%20%E0%B8%82%E0%B8%AD%E0%B8%87%20production%20proposal.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-12
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีการแก้ไข  Approve PI ไม่ได้ เนื่องจากระบบฟ้อง.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการแก้ขั้นกรณี Approve PO ไม่ได้เนื่องจาก Error Negative Stock" },
+                    ],
+                    "involved": "IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%20%20Approve%20PI%20%E0%B9%84%E0%B8%A1%E0%B9%88%E0%B9%84%E0%B8%94%E0%B9%89%20%E0%B9%80%E0%B8%99%E0%B8%B7%E0%B9%88%E0%B8%AD%E0%B8%87%E0%B8%88%E0%B8%B2%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%9A%E0%B8%9F%E0%B9%89%E0%B8%AD%E0%B8%87.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-20
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีตรวจสอบแก้ไขกรณีกำหนด Standard Cost ผิด.pdf",
+                    "list": [
+                        { "details": "วิธีการตรวจสอบและแก้ไขเมื่อกำหนด Inventory Cost ผิด" },
+                    ],
+                    "involved": "MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%81%E0%B8%81%E0%B9%89%E0%B9%84%E0%B8%82%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B8%81%E0%B8%B3%E0%B8%AB%E0%B8%99%E0%B8%94%20Standard%20Cost%20%E0%B8%9C%E0%B8%B4%E0%B8%94.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-21
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-วิธีรัน lot closure.pdf",
+                    "list": [
+                        { "details": "วิธีการรัน Lot Closure" },
+                    ],
+                    "involved": "IT",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%A3%E0%B8%B1%E0%B8%99%20lot%20closure.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//01-11
+                    "organizer": "LAWSON",
+                    "type": "เอกสารอบรมเพิ่มเติม",
+                    "title": "SAP",
+                    "document": "SAP_ADD_TLP-ในการรับยอด  เบิก ออก เข้า เป็นยอดสรุป ณ.สิ้นเดือน.pdf",
+                    "list": [
+                        { "details": "การทำข้อมูลเพื่อ Migrate ยอด Stock" },
+                    ],
+                    "involved": "PN, PD, QA, MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/01.SAP_LWS_Additional/SAP_ADD_TLP-%E0%B9%83%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A3%E0%B8%B1%E0%B8%9A%E0%B8%A2%E0%B8%AD%E0%B8%94%20%20%E0%B9%80%E0%B8%9A%E0%B8%B4%E0%B8%81%20%E0%B8%AD%E0%B8%AD%E0%B8%81%20%E0%B9%80%E0%B8%82%E0%B9%89%E0%B8%B2%20%E0%B9%80%E0%B8%9B%E0%B9%87%E0%B8%99%E0%B8%A2%E0%B8%AD%E0%B8%94%E0%B8%AA%E0%B8%A3%E0%B8%B8%E0%B8%9B%20%E0%B8%93.%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-01
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การขอ Reset รหัส.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการขอ Reset Password ใน SAP" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%82%E0%B8%AD%20Reset%20%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-02
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การตรวจสอบกระบวนการผลิต.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการตรวจสอบความถูกต้องของกระบวนการผลิต" },
+                    ],
+                    "involved": "PD, MK, QA",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B8%81%E0%B8%A3%E0%B8%B0%E0%B8%9A%E0%B8%A7%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-03
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การตรวจสอบเอกสารสิ้นเดือน.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการส่งเอกสารสิ้นเดือนให้บัญชี" },
+                    ],
+                    "involved": "PN, PD, QA, MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%A3%E0%B8%A7%E0%B8%88%E0%B8%AA%E0%B8%AD%E0%B8%9A%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%B4%E0%B9%89%E0%B8%99%E0%B9%80%E0%B8%94%E0%B8%B7%E0%B8%AD%E0%B8%99.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-06
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การทำ Actual Costing.pdf",
+                    "list": [{ "details": "ขั้นตอนการรันต้นทุน" }],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%20Actual%20Costing.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-07
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การทำ AUC.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการสร้างงานระหว่างทำ" },
+                    ],
+                    "involved": "EN, HR, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%20AUC.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-08
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การทำ Supply.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการทำ Supply" },
+                    ],
+                    "involved": "PC, PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%20Supply.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-04
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การทำงาน กรณีเบิกย่อย.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการเบิกย่อย" },
+                    ],
+                    "involved": "PC, PD, MK",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99%20%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B9%80%E0%B8%9A%E0%B8%B4%E0%B8%81%E0%B8%A2%E0%B9%88%E0%B8%AD%E0%B8%A2.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-05
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การทำงาน(ผลิต).pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการทำงานภาพรวม PD" },
+                    ],
+                    "involved": "PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99(%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95).pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-10
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การวิเคราะห์ต้นทุน.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการตรวจสอบข้อมูลที่ฝ่ายต่างๆคีย์มาก่อนรันต้นทุน" },
+                    ],
+                    "involved": "AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A7%E0%B8%B4%E0%B9%80%E0%B8%84%E0%B8%A3%E0%B8%B2%E0%B8%B0%E0%B8%AB%E0%B9%8C%E0%B8%95%E0%B9%89%E0%B8%99%E0%B8%97%E0%B8%B8%E0%B8%99.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-12
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การสร้างรหัสพนักงานใหม่.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการสร้างพนักงานใหม่ใน SAP" },
+                    ],
+                    "involved": "General",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%A3%E0%B8%AB%E0%B8%B1%E0%B8%AA%E0%B8%9E%E0%B8%99%E0%B8%B1%E0%B8%81%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%83%E0%B8%AB%E0%B8%A1%E0%B9%88.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-11
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-การส่งเอกสาร Stock ให้ AC.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการส่งเอกสารที่การปรับ Stock ให้บัญชี" },
+                    ],
+                    "involved": "PN, PD, QA, MK, PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B9%88%E0%B8%87%E0%B9%80%E0%B8%AD%E0%B8%81%E0%B8%AA%E0%B8%B2%E0%B8%A3%20Stock%20%E0%B9%83%E0%B8%AB%E0%B9%89%20AC.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-13
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน (Flow)",
+                    "title": "SAP",
+                    "document": "SAP_FLOW_TLP-ขั้นตอนการทำงาน กรณียืม Material.pdf",
+                    "list": [
+                        { "details": "ขั้นตอนการทำงานกรณียืม material จากภายนอก" },
+                    ],
+                    "involved": "PC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW_TLP-%E0%B8%82%E0%B8%B1%E0%B9%89%E0%B8%99%E0%B8%95%E0%B8%AD%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%97%E0%B8%B3%E0%B8%87%E0%B8%B2%E0%B8%99%20%E0%B8%81%E0%B8%A3%E0%B8%93%E0%B8%B5%E0%B8%A2%E0%B8%B7%E0%B8%A1%20Material.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-14
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_ID-TLP-Error Interface รับ Material.pdf",
+                    "list": [
+                        { "details": "Error Interface รับ Material" },
+                    ],
+                    "involved": "PC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-Error%20Interface%20%E0%B8%A3%E0%B8%B1%E0%B8%9A%20Material.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-09
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_FLOW-TLP-การยกเลิกหรือลดยอดWO.pdf",
+                    "list": [
+                        { "details": "การยอกเลิกหรือลดยอดที่เปิด Production order ไปแล้ว" },
+                    ],
+                    "involved": "PN",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_FLOW-TLP-%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%A2%E0%B8%81%E0%B9%80%E0%B8%A5%E0%B8%B4%E0%B8%81%E0%B8%AB%E0%B8%A3%E0%B8%B7%E0%B8%AD%E0%B8%A5%E0%B8%94%E0%B8%A2%E0%B8%AD%E0%B8%94WO.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-15
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_ID-TLP-SAP_การสร้างงานเบอร์งานบ้าน.pdf",
+                    "list": [
+                        { "details": "การสร้าง Part OS(งานบ้าน)" },
+                    ],
+                    "involved": "PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-SAP_%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%AA%E0%B8%A3%E0%B9%89%E0%B8%B2%E0%B8%87%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B9%80%E0%B8%9A%E0%B8%AD%E0%B8%A3%E0%B9%8C%E0%B8%87%E0%B8%B2%E0%B8%99%E0%B8%9A%E0%B9%89%E0%B8%B2%E0%B8%99.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-16
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_ID-TLP-SAP_วิธีการดึง_BOI_Report.xlsx",
+                    "list": [
+                        { "details": "การดึง Report เพื่อ Support BOI" },
+                    ],
+                    "involved": "PC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-SAP_%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%94%E0%B8%B6%E0%B8%87_BOI_Report.xlsx",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-17
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_ID-TLP-SAP_วิธีการเปลี่ยนการตั้งค่า TAX ใน Master.pdf",
+                    "list": [
+                        { "details": "การเปลี่ยนการตั้งค่า TAX ใน Master(Product data)" },
+                    ],
+                    "involved": "PC, AC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-SAP_%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B9%80%E0%B8%9B%E0%B8%A5%E0%B8%B5%E0%B9%88%E0%B8%A2%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%95%E0%B8%B1%E0%B9%89%E0%B8%87%E0%B8%84%E0%B9%88%E0%B8%B2%20TAX%20%E0%B9%83%E0%B8%99%20Master.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-18
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "SAP_ID-TLP-SAP_วิธีดูReportจำนวนการผลิต.pdf",
+                    "list": [
+                        { "details": "การดึง Report ผลิต" },
+                    ],
+                    "involved": "PD",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-SAP_%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%94%E0%B8%B9Report%E0%B8%88%E0%B8%B3%E0%B8%99%E0%B8%A7%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95.pdf",
+                    "lastUpdate": "15/06/2022"
+                },
+                {//03-18
+                    "organizer": "IT",
+                    "type": "เอกสารภายใน",
+                    "title": "SAP",
+                    "document": "คู่มื่อแตก Bom จาก ForeCast.pdf",
+                    "list": [
+                        { "details": "วิธีดึงข้อมูล Forecast จากระบบ SAP" },
+                        { "details": "วิธีแตกข้อมูล BOM จาก Data Center" },
+                    ],
+                    "involved": "PD,PN,MK,PC",
+                    "link": "http://192.168.0.88:9000/DocumentsCenter/03.SAP_Internal%20Document/SAP_ID-TLP-SAP_%E0%B8%A7%E0%B8%B4%E0%B8%98%E0%B8%B5%E0%B8%94%E0%B8%B9Report%E0%B8%88%E0%B8%B3%E0%B8%99%E0%B8%A7%E0%B8%99%E0%B8%81%E0%B8%B2%E0%B8%A3%E0%B8%9C%E0%B8%A5%E0%B8%B4%E0%B8%95.pdf",
+                    "lastUpdate": "26/10/2022"
+                },
+            ]
+
+            var data2 = [
+                {
+                    "organizer": "AC",
+                    "document": "ใบเบิก-เคลียร์เงินทดรอง",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/001.ใบเบิก-เคลียร์เงินทดรอง-rev.01.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/001.ใบเบิก-เคลียร์เงินทดรอง-rev.01.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบเบิกค่าใช้จ่ายทั่วไป",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/002.ใบเบิกค่าใช้จ่ายทั่วไป.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/002.ใบเบิกค่าใช้จ่ายทั่วไป.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบรับรองแทนใบเสร็จรับเงิน",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/003.ใบรับรองแทนใบเสร็จรับเงิน-rev.01.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/003.ใบรับรองแทนใบเสร็จรับเงิน-rev.01.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบแทนหลักฐานเบิกค่ารับรอง",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/004.ใบแทนหลักฐานเบิกค่ารับรอง-rev.01.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/004.ใบแทนหลักฐานเบิกค่ารับรอง-rev.01.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบแจ้งทรัพย์สินเสียหาย-ขอตัดจำหน่าย",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/005.ใบแจ้งทรัพย์สินเสียหาย-ขอตัดจำหน่าย.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/005.ใบแจ้งทรัพย์สินเสียหาย-ขอตัดจำหน่าย.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบรับทรัพย์สิน",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/007.ใบรับทรัพย์สิน.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/007.ใบรับทรัพย์สิน.xlsx",
+                    "lastUpdate": "30/10/2023"
+                },
+                {
+                    "organizer": "AC",
+                    "document": "ใบโอนย้ายทรัพย์สิน",
+                    "involved": "General",
+                    "link1": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/008.ใบโอนย้ายทรัพย์สิน.pdf",
+                    "link2": "http://192.168.0.88:9000/DocumentsCenter/Forms_App/AC/008.ใบโอนย้ายทรัพย์สิน.xlsx",
+                    "lastUpdate": "30/10/2023"
+                }
+            ];
+
+            $('#table1 thead tr:nth-of-type(2) th').each(function (i) {
+                var r = _.contains([0, 1, 2, 3, 4, 5], i);
+                if (r) {
+                    switch (i) {
+                        case 0:
+                            $(this).html('<input class="search" type="text" placeholder="Search" style="max-width: 70px;" />');
+                            break;
+                        case 1:
+                            $(this).html('<input class="search" type="text" placeholder="Search" style="max-width: 130px;" />');
+                            break;
+                        case 2:
+                            $(this).html('<input class="search" type="text" placeholder="Search" style="max-width: 80px;" />');
+                            break;
+                        case 5:
+                            $(this).html('<input class="search" type="text" placeholder="Search" style="max-width: 100px;" />');
+                            break;
+                        default: $(this).html('<input class="search" type="text" placeholder="Search" />');
+                    }
+
+                    $('input.search', this).on('keyup change clear', function () {
+                        if (table1.column(i).search() !== this.value) {
+                            table1
+                                .column(i)
+                                .search(this.value)
+                                .draw();
+                        }
+                    });
+                }
+            });
+
+            $('#table2 thead tr:nth-of-type(2) th').each(function (i) {
+                var r = _.contains([0, 1, 2], i);
+                if (r) {
+
+                    $(this).html('<input class="search" type="text" placeholder="Search" />');
+
+                    $('input.search', this).on('keyup change clear', function () {
+                        if (table2.column(i).search() !== this.value) {
+                            table2
+                                .column(i)
+                                .search(this.value)
+                                .draw();
+                        }
+                    });
+                }
+            });
+
+            var table1 = $("#table1").DataTable({
+                "data": data1,
+                "columns": [
+                    { data: "organizer" },
+                    { data: "type" },
+                    { data: "title" },
+                    { data: "document" },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            return returnTable(data, 0);
+                        },
+                    },
+                    { data: "involved" },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            return returnTable(data, 1);
+                        },
+                    },
+                    { data: "lastUpdate" },
+                ],
+                "orderCellsTop": true,
+                "ordering": false,
+                "autoWidth": false,
+                "pageLength": 25,
+                "dom": "<<'col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 table-responsive p-0'tr><'col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1'<'oneLine float-left'<'input-group'li>>p>>",
+            });
+
+            var table2 = $("#table2").DataTable({
+                "data": data2,
+                "columns": [
+                    { data: "organizer" },
+                    { data: "document" },
+                    { data: "involved" },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            return returnTable(data, 2);
+                        },
+                    },
+                    {
+                        data: null,
+                        render: function (data, type, row) {
+                            return returnTable(data, 3);
+                        },
+                    },
+                    { data: "lastUpdate" },
+                ],
+                "orderCellsTop": true,
+                "ordering": false,
+                "autoWidth": false,
+                "pageLength": 25,
+                "dom": "<<'col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 table-responsive p-0'tr><'col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1'<'oneLine float-left'<'input-group'li>>p>>",
+            });
+
+            function returnTable(data, type) {
+                var data1;
+                switch (type) {
+                    case 0:
+                        data1 = '<ul class="mb-0 pl-4">';
+                        for (var i = 0; i < data.list.length; i++) {
+                            data1 += '<li>' + data.list[i].details + '</li>';
+                        }
+                        data1 += '</ul>';
+                        break;
+                    case 1:
+                        data1 = '<a target="_blank" href="' + data.link + '">Donwload</a>'
+                        break;
+                    case 2:
+                        data1 = '<a class="fa-solid fa-file-excel text-success" target="_blank" href="' + data.link2 + '" style="font-size: x-large;cursor: pointer;"></a>';
+                        break;
+                    case 3:
+                        data1 = '<a class="fa-solid fa-file-pdf text-danger" target="_blank" href="' + data.link1 + '" style="font-size: x-large;cursor: pointer;"></a>';
+                        break;
+                }
+                return data1;
+            }
+
+        });
+
+
+    </script>
+</div>
+

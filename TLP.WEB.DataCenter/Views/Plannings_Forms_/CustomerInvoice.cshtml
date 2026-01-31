@@ -1,0 +1,245 @@
+﻿@{
+    ViewBag.Title = "Customer Invoice Tag";
+    ViewBag.IDView = "DATA-CENTER-PN-0301";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_3 = "menu-open";
+    ViewBag.pn_a_3 = "active";
+    ViewBag.pn_0301 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	table#table1 tbody td, table#table1 thead th {
+		padding: 2px 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	table#table2 tbody td, table#table2 thead th {
+		padding: 2px 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	table#table3 tbody td, table#table3 thead th {
+		padding: 2px 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+	<div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+		<div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+	</div>
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		<div class="card">
+			<div class="card-header">
+				<div class="row">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4 mt-1">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text">วันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputFDate" onkeydown="return false">
+							<div class="input-group-prepend">
+								<span class="input-group-text">ถึง วันที่</span>
+							</div>
+							<input type="text" class="form-control" id="inputTDate" onkeydown="return false">
+						</div>
+					</div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4 mt-1">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text">ลูกค้า</span>
+							</div>
+							<select id="selectCustomer" class="form-control select2"></select>
+						</div>
+					</div>		
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+						<div id ="divStep1">
+							<div class="card card-primary">
+								<div class="card-header">
+									<h4 class="card-title">Step 1</h4>
+								</div>
+								<div class="card-body">
+									<div class="row">
+										<div class="col-8 col-sm-8 col-md-8 col-lg-8 col-xl-8">
+											<div style="margin: 3px 0px 2px 0px;" ng-bind="'Invoice ทั้งหมด : ' + m.numberDataTable1"></div>
+											<div class="card-body table-responsive p-0" style="height:calc(100vh - 333px)">
+												<table id="table1" class="table table-bordered table-head-fixed text-nowrap table-hover">
+													<thead>
+														<tr>
+															<th><button type="button" class="btn btn-success" style="padding: 0px 5px" ng-disabled="m.numberDataTable1 == 0 ? true : false" ng-click="m.buttonClickSelectTable1('All')">All Select</button></th>
+															<th style="width:14%">Invoice ID</th>
+															<th>Customer</th>
+															<th>Invoice Date</th>
+															<th>Due Date</th>
+															<th>Account</th>
+														</tr>
+														<tr>
+															<th></th>
+															<th><input type="text" id="inputSearch" style="padding:2px;width:100%;" /></th>
+															<th></th>
+															<th></th>
+															<th></th>
+															<th></th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr ng-show="i.show" ng-repeat="i in m.showDataTable1">
+															<td><button type="button" class="btn btn-success" style="padding: 0px 5px" ng-click="m.buttonClickSelectTable1($index)">Select</button></td>
+															<td ng-bind="i.invoiceID"></td>
+															<td ng-bind="i.accountName"></td>
+															<td ng-bind="i.invoiceDate"></td>
+															<td ng-bind="i.dueDate"></td>
+															<td ng-bind="i.accountID"></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>	
+										</div>
+										<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+											<div style="float:left;margin: 3px 5px 2px 0px;" ng-bind="'Invoice ที่เลือก : ' + m.numberDataTable2"></div>
+											<div style="float:left;">
+												<button type="button" class="btn btn-info" style="padding: 0px 5px" ng-disabled="m.numberDataTable2 == 0 ? true : false" ng-click="m.buttonClickCalculatePacking()">คำนวณ Packing</button>
+											</div>
+											<div class="card-body table-responsive p-0" style="height:calc(100vh - 333px)">
+												<table id="table2" class="table table-bordered table-head-fixed text-nowrap table-hover">
+													<thead>
+														<tr>
+															<th><button type="button" class="btn btn-danger" style="padding: 0px 5px" ng-disabled="m.numberDataTable2 == 0 ? true : false" ng-click="m.buttonClickCancelTable2('All')">All Cancel</button></th>
+															<th>Invoice ID</th>
+															<th>Invoice Date</th>
+															<th>Account</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr ng-show="i.show" ng-repeat="i in m.showDataTable2">
+															<td><button type="button" class="btn btn-danger" style="padding: 0px 5px" ng-click="m.buttonClickCancelTable2($index)">Cancel</button></td>
+															<td ng-bind="i.invoiceID"></td>
+															<td ng-bind="i.invoiceDate"></td>
+															<td ng-bind="i.accountID"></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>	
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+						<div id ="divStep2" style="display:none">
+							<div class="card card-primary">
+								<div class="card-header">
+									<h4 class="card-title">Step 2</h4>
+								</div>
+								<div class="card-body">
+									<div class="row">
+										<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+											<div style="float:left;margin: 3px 5px 2px 0px;" ng-bind="'Invoice ที่เลือก : ' + m.showDataTable3.length"></div>
+											<div style="float:left;margin-right:2px">
+												<button type="button" class="btn btn-success" style="padding: 0px 5px" ng-click="m.buttonClickBackStep1()">กลับ Step1</button>
+											</div>
+											<div style="float:left;">
+												<button type="button" class="btn btn-info" style="padding: 0px 5px" ng-click="m.buttonClickPrint()">Print</button>
+											</div>
+											<div class="card-body table-responsive p-0" style="height:calc(100vh - 333px)">
+												<table id="table3" class="table table-bordered table-head-fixed text-nowrap table-hover">
+													<thead>
+														<tr>
+															<th>#</th>
+															<th>Invoice ID</th>
+															<th>Line ID</th>
+															<th>Item</th>
+															<th>Page</th>
+															<th>จำนวนเต็ม</th>
+															<th>จำนวนต่อกล่อง</th>
+															<th>Qty</th>
+														</tr>
+													</thead>
+													<tbody>
+														<tr ng-repeat="i in m.showDataTable3">
+															<td><button type="button" class="btn btn-danger" style="padding: 0px 5px" ng-click="m.buttonClickDeleteTable3($index)">Delete</button></td>
+															<td ng-bind="i.invoiceID"></td>
+															<td ng-bind="i.invoiceLineID"></td>
+															<td ng-bind="i.productName"></td>
+															<td ng-bind="i.page + '/' + i.pageMax"></td>
+															<td ng-bind="i.qty"></td>
+															<td ng-bind="i.pack"></td>
+															<td style="width:10%"><input type="text" ng-blur="m.blurQty(i.tagQty,$index)" ng-change="m.changeQty(i.tagQty,$index)" ng-model="i.tagQty" style="padding:2px;width:100%;text-align:right" onkeypress="return event.charCode >= 48 && event.charCode <= 57" /></td>
+														</tr>
+													</tbody>
+												</table>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/CustomerInvoice.js"></script>
+	<script src="~/js/angular/ui-bootstrap.js"></script>
+	<script src="~/js/angular/ui-bootstrap-tpls.js"></script>
+	<script src="~/js/angular/underscore.js"></script>
+    <script type="text/javascript"></script>
+}

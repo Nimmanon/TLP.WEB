@@ -1,0 +1,246 @@
+﻿@{
+    ViewBag.Title = "View Stock Detail";
+    ViewBag.IDView = "DATA-CENTER-OO-0003";
+    ViewBag.oo_mo = "menu-open";
+    ViewBag.oo_a = "active";
+    ViewBag.oo_0003 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .close-image span img {
+        display: block;
+        height: 38px;
+        width: 92px;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+    #table1 tbody td:nth-of-type(13) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table1 tbody td:nth-of-type(18) {
+        font-size: 16px;
+        font-weight: 700!important;
+    }
+
+    #table2 tbody td:nth-of-type(4) {
+        padding-right:8px;
+        text-align:right;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" id="divTable1">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="p18">PO</th>
+                                    <th class="p18">WO</th>
+                                    <th class="p18">Customer</th>
+                                    <th class="p18">Item Description</th>
+                                    <th class="p18">Group</th>
+                                    <th class="p18">Doc Id</th>
+                                    <th class="p18">Page</th>
+                                    <th class="p18">Line</th>
+                                    <th class="p18">Zone</th>
+                                    <th class="p18">Location</th>
+                                    <th class="p18">Type</th>
+                                    <th class="p18">Qty</th>
+                                    <th class="p18">Sum Last Page</th>
+                                    <th class="p18">Delivery Date</th>
+                                    <th class="p18">Status</th>
+                                    <th class="p18">Receive Date</th>
+                                    <th class="p18">Stock Aging<br />dd:hh:mm</th>
+                                    <th class="p18">Issue Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" id="divTable2">
+                        <table id="table2" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th class="p18">Customer</th>
+                                    <th class="p18">Item Description</th>
+                                    <th class="p18">Type</th>
+                                    <th class="p18">Qty</th>
+                                    <th class="p18">Status</th>
+                                    <th class="p18">Issue Status</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSAP">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>คุณจะทำ Up Data SAP หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPostDataSAP()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalLine">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Line</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <table class="table table-bordered">
+                        <tbody>
+                            <tr>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('1')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 1</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('2')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 2</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('3')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 3</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('4')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 4</div></td>
+                            </tr>
+                            <tr>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('5')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 5</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('6')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 6</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('7')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 7</div></td>
+                                <td style="padding:.50rem;width:20%;text-align:center"><div ng-click="m.clickReport('8')" style="padding: .50rem;cursor: pointer;font-size:40px;background-color:#79E013">Line 8</div></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Onhand_Forms_/ViewStockDetail.js"></script>
+    <script type="text/javascript">
+    </script>
+}

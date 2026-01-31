@@ -1,0 +1,259 @@
+﻿@{
+	Layout = null;
+}
+<html style="height: auto;">
+	<head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<title>Data Center</title>
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+		<link rel="stylesheet" href="/plugins/daterangepicker/daterangepicker.css">
+		<link rel="stylesheet" href="/css/adminLTE/ionicons.min.css">
+		<link href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet">
+		<link rel="stylesheet" href="/plugins/select2/css/select2.min.css">
+		<link rel="stylesheet" href="/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+		<link rel="stylesheet" href="/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+		<link rel="stylesheet" href="/dist/css/adminlte.min.css">
+		<link rel="stylesheet" href="/css/dataTable/jquery.dataTables.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-daygrid/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-timegrid/main.min.css">
+		<link rel="stylesheet" href="/plugins/fullcalendar-bootstrap/main.min.css">
+		<link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+		<link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+	<style>
+		tfoot {
+			display: table-row-group;
+		}
+
+		tfoot input {
+		    width: 100%;
+		    background:#bdeaff
+		}
+
+	    table.dataTable thead td,table.dataTable thead th,
+	    table.dataTable tbody td,table.dataTable tbody th,
+	    table.dataTable tfoot td,table.dataTable tfoot th {
+	        padding: 2px;
+	        text-align: center;
+	        vertical-align: middle;
+	        font-size: 14px;
+	    }
+	
+	    table.dataTable thead th.p18 {
+	        padding-right: 18px;
+	    }
+
+		#table1 tbody td:nth-of-type(4) {
+			text-align: left;
+			padding-left: 8px;
+		}
+
+		#table1 tbody td:nth-of-type(6) {
+			text-align: right;
+			padding-right: 8px;
+		}
+
+		#table2 tbody td:nth-of-type(3) {
+			text-align: left;
+			padding-left: 8px;
+		}
+
+		#table2 tbody td:nth-of-type(4) {
+			text-align: right;
+			padding-right: 8px;
+		}
+
+	</style>
+	</head>
+	<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true" style="height: auto;">
+		<div class="wrapper">
+			<div class="content-wrapper" style="min-height: 920.578px;">
+				<div class="content-header ng-scope" ng-app="myApp" ng-controller="MainController as m">
+				    <div class="overlay-wrapper" id="divLoading">
+				        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+				    </div>
+
+					<div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4 offset-sm-1 offset-md-2 offset-lg-3 offset-xl-4" id="divButtonNext">
+						<div class="card">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+										<h1>เลือกขั้นตอนการจัด Mat</h1>
+										<h1>(จัดชุดรวม Mat งานประกอบ)</h1>
+										<button type="button" class="btn btn-block btn-primary mt-1" ng-click="m.clickNextBackDiv('เริ่มการจัด Mat',1)">เริ่มการจัด Mat</button>
+										<button type="button" class="btn btn-block btn-info mt-1" ng-click="m.clickNextBackDiv('จบการจัด Mat',1)">จบการจัด Mat</button>
+										<hr style="border-top: 2px solid rgb(255 0 0 / 100%);" />
+										<button type="button" class="btn btn-block btn-danger mt-1" ng-click="m.clickNextBackDiv('จ่ายออกไป PP',1)">จ่ายออกไป PP</button>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 offset-3 offset-sm-3 offset-md-3 offset-lg-3 offset-xl-3" style="display:none" id="divInputData">
+						<div class="card">
+							<div class="card-body">
+								<div class="row">
+									<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center">
+										<button type="button" class="btn btn-primary float-left" ng-click="m.clickNextBackDiv('หน้าหลัก',0)">หน้าหลัก</button>
+										<h1 ng-bind="m.menuHead"></h1>
+									</div>
+									<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center mt-1">
+										<div class="input-group">
+											<div class="input-group-prepend">
+												<span class="input-group-text" style="width:109.38px">รหัสพนักงาน</span>
+											</div>
+											<input type="password" class="form-control" id="inputID" onclick="this.select()" ng-keyup="m.clickKeyUpID($event)">
+										</div>
+										<div class="input-group mt-1" ng-show="m.divShelf">
+											<div class="input-group-prepend">
+												<span class="input-group-text" style="width:109.38px">ชั้นวาง</span>
+											</div>
+											<input type="text" class="form-control" id="inputShelf" onclick="this.select()" ng-keyup="m.clickKeyUpShelf($event)">
+										</div>
+										<div class="input-group mt-1" ng-show="m.divTagQR">
+											<div class="input-group-prepend">
+												<span class="input-group-text" style="width:109.38px">Order ID</span>
+											</div>
+											<input type="text" class="form-control" id="inputTagQR" onclick="this.select()" ng-keyup="m.clickKeyUpTagQR($event)">
+										</div>
+									</div>
+									<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center mt-1" ng-show="m.table1">
+										<table id="table1" class="table table-bordered">
+											<thead>
+												<tr>
+													<th>#</th>
+													<th>Production Order ID</th>
+													<th>Input Product</th>
+													<th>Input Product Name</th>
+													<th>To Shelf</th>
+													<th>Packing Qty</th>
+													<th>Start Date Time</th>
+													<th></th>
+												</tr>
+											</thead>
+										</table>
+									</div>
+									<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 text-center mt-1" ng-show="m.table2">
+										<table id="table2" class="table table-bordered">
+											<thead>
+												<tr>
+													<th>Production Order ID</th>
+													<th>Input Product</th>
+													<th>Input Product Name</th>
+													<th>Packing Qty</th>
+													<th>Start Date Time</th>
+													<th>Issue Date Time</th>
+												</tr>
+											</thead>
+										</table>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal fade" id="modalMessDelete">
+						<div class="modal-dialog modal-sm">
+							<div class="modal-content bg-danger">
+								<div class="modal-header">
+									<h4 class="modal-title">ลบข้อมูล</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body bg-white text-dark">
+									<p>ต้องการลบข้อมูลหรือไม่</p>
+								</div>
+								<div class="modal-footer justify-content-between bg-white text-dark">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+									<button type="button" class="btn btn-primary" ng-click="m.clickDelete()">OK</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+					<div class="modal fade" id="modalWarning">
+						<div class="modal-dialog modal-xl">
+							<div class="modal-content bg-warning">
+								<div class="modal-header">
+									<h4 class="modal-title">แจ้งเตือน</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body bg-white text-dark">
+									<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+									<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+									<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+									<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+									<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+									<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+								</div>
+								<div class="modal-footer justify-content-between bg-white text-dark">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<div class="modal fade" id="modalError">
+						<div class="modal-dialog modal-xl">
+							<div class="modal-content bg-danger">
+								<div class="modal-header">
+									<h4 class="modal-title">Error</h4>
+									<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+										<span aria-hidden="true">&times;</span>
+									</button>
+								</div>
+								<div class="modal-body bg-white text-dark">
+									<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+									<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+									<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+									<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+									<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+									<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+								</div>
+								<div class="modal-footer justify-content-between bg-white text-dark">
+									<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+								</div>
+							</div>
+						</div>
+					</div>
+
+				</div>
+			</div>
+		</div>
+
+		<script src="/plugins/angular-1.8.0/angular.min.js"></script>
+		<script src="/viewsScripts/App.js"></script>
+		<script src="/plugins/jquery/jquery.min.js"></script>
+		<script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+		<script src="/plugins/moment/moment.min.js"></script>
+		<script src="/plugins/daterangepicker/daterangepicker.js"></script>
+		<script src="/plugins/select2/js/select2.full.min.js"></script>
+		<script src="/dist/js/adminlte.min.js"></script>
+		<script src="/dist/js/demo.js"></script>
+		<script src="/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+		<script src="/js/dataTable/jquery.dataTables.min.js"></script>
+		<script src="/plugins/toastr/toastr.min.js"></script>
+		<script src="/js/angular/ui-bootstrap.js"></script>
+		<script src="/js/angular/ui-bootstrap-tpls.js"></script>
+		<script src="/js/angular/underscore.js"></script>
+		<script src="/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+		<script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+		<script src="/plugins/jszip/jszip.min.js"></script>
+		<script src="/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+		<script src="/plugins/moment/moment.min.js"></script>
+		<script src="/plugins/fullcalendar/main.min.js"></script>
+		<script src="/plugins/fullcalendar-daygrid/main.min.js"></script>
+		<script src="/plugins/fullcalendar-timegrid/main.min.js"></script>
+		<script src="/plugins/fullcalendar-interaction/main.min.js"></script>
+		<script src="/plugins/fullcalendar-bootstrap/main.min.js"></script>
+	    <script src="/viewsScripts/Purchase_Forms_/DetachedPreparePacking.js"></script>
+	    <script type="text/javascript">
+	    </script>
+	</body>
+</html>

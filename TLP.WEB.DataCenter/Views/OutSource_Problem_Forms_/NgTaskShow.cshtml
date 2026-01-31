@@ -1,0 +1,158 @@
+﻿@{
+    ViewBag.Title = "Ng Task";
+    ViewBag.IDView = "DATA-CENTER-OP-0003";
+    ViewBag.op_mo = "menu-open";
+    ViewBag.op_a = "active";
+    ViewBag.op_0003 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    tfoot {
+        display: table-row-group;
+    }
+
+    table.dataTable tbody td, table.dataTable tfoot th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.dataTable thead th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                       <table  class="w-100 text-center" border="1">
+                            <thead>
+                                <tr>
+                                    <th>Reff Recieve Doc Id</th>
+                                    <th>Shot Name</th>
+                                    <th>Cust</th>
+                                    <th>Item Id</th>
+                                    <th>Item Name</th>
+                                    <th>Ng Doc Id</th>
+                                    <th>Po</th>
+                                    <th>Production Order</th>
+                                    <th>Reff Process Id</th>
+                                    <th>Ng Qty</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td ng-bind="m.showData.reffRecieveDocId"></td>
+                                    <td ng-bind="m.showData.shotName"></td>
+                                    <td ng-bind="m.showData.cust"></td>
+                                    <td ng-bind="m.showData.itemId"></td>
+                                    <td ng-bind="m.showData.itemName"></td>
+                                    <td ng-bind="m.showData.ngDocId"></td>
+                                    <td ng-bind="m.showData.po"></td>
+                                    <td ng-bind="m.showData.productionOrder"></td>
+                                    <td ng-bind="m.showData.reffProcessId"></td>
+                                    <td ng-bind="m.showData.ngQty"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-4 py-1">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:98.09px">Qty</span>
+                            </div>
+                                <input class="form-control" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="m.showData.ngTask.taskQty" ng-blur="m.inputBlurTaskQty(m.showData.ngTask.taskQty)" ng-change="m.inputChangeTaskQty(m.showData.ngTask.taskQty)" />
+                        </div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-4 py-1">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:98.09px">เวลาเริ่มต้น</span>
+                            </div>
+                                <input class="form-control text-center" id="dateStart" ng-model="m.startTime" onkeydown=" return false;"/>
+                        </div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-4 py-1" id="divDisplayTime" style="display:none">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:98.09px">เวลาจบ</span>
+                            </div>
+                                <input class="form-control text-center" id="dateEnd" ng-model="m.endTime" />
+                        </div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-4 py-1">
+                        <button type="button" class="btn btn-block" ng-class="(m.dataTextColor.color == 0) ? 'btn-primary':'btn-danger'" ng-bind="m.dataTextColor.text" ng-click="m.buttonClickStopTime()"></button>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-4 offset-sm-4 offset-md-4 offset-lg-4 offset-xl-4 py-1">
+                        <button type="button" class="btn btn-block btn-primary" ng-click="m.buttonClickNextQP()">กลับหน้าหลัก</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+     </div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Problem_Forms_/NgTaskShow.js"></script>
+    <script type="text/javascript"></script>
+}

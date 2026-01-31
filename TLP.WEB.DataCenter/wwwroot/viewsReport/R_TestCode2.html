@@ -1,0 +1,157 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .border-1 {
+            border: 1px solid #000000;
+        }
+
+        .row-1 {
+            display: flex;
+            flex-wrap: wrap;
+            align-content: flex-start;
+        }
+
+        .w-100 {
+            width: 100%;
+        }
+
+        .w-20 {
+            width: 20%;
+        }
+
+
+        table thead tr th, table thead tr td,
+        table tbody tr th, table tbody tr td,
+        table tfoot tr th, table tfoot tr td {
+            text-align: center;
+            border: 1px solid #000000;
+            padding: 1mm;
+            word-break: break-all;
+            white-space: normal;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <!--<div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>-->
+    <div>
+        <page size="A4" style="font-size:12px;padding: 4mm 5mm 4mm 4mm;" ng-repeat="i in m.data">
+            <div class="page">
+                <!--w202h288/w210h297-->
+                <div class="row-1">
+                    <div class="row-1" style="width: 30mm;">
+                        <div class="border-1" style="width: 30mm; height: 10mm; word-break: break-all; white-space: normal; display: flex; align-items: center;" ng-bind="i.id"></div>
+                        <div class="border-1" style="width: 30mm; height: 10mm; word-break: break-all; white-space: normal; display: flex; align-items: center;" ng-bind="i.id"></div>
+                    </div>
+                    <div class="border-1" style="width: 171mm; height: 20mm;word-break:break-all; white-space: normal;" display: flex; align-items: center;></div>
+                </div>
+                <div class="row-1 border-1" style="height:100mm">
+                    <table class="w-100">
+                        <tbody>
+                            <tr ng-repeat="l in i.detail">
+                                <td style="width:45mm" ng-bind="l.id">a</td>
+                                <td style="width:45mm" ng-bind="l.name">s</td>
+                                <td style="width:45mm">d</td>
+                                <td style="width:45mm">f</td>
+                                <td style="width:22mm">g</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="row-1">
+                    <div class="border-1" style="width: 10mm; height: 10mm;word-break:break-all; white-space: normal;" ng-bind="i.id"></div>
+                    <div class="border-1" style="width: 10mm; height: 10mm;word-break:break-all; white-space: normal;"></div>
+                    <div class="border-1" style="width: 10mm; height: 10mm;word-break:break-all; white-space: normal;"></div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http", '$scope',
+            function ($http, $scope, IO_BARCODE_TYPES) {
+                var self = this;
+                this.data = []
+                var index1 = 0;
+                var index2 = 0;
+                var maxHeight = 0;
+
+                this.getData = function () {
+                    var text = ['aa', 'ee', 'bb', 'rr', 'qq', 'ww', 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa']//aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa
+                    var d = [];
+
+                    for (var i = 0; i < 20; i++) {
+                        var number = Math.floor(Math.random() * 7)
+
+                        var t = text[number]
+                        maxHeight += scrollHeightText(t);
+
+                        if (maxHeight <= 377.95) {
+                            d[index2] = {
+                                id: i,
+                                name: t
+                            }
+                            index2++;
+                        } else {
+                            self.data[index1] = {
+                                id: "a0000000",
+                                detail: d
+                            }
+                            index1++
+                            index2 = 0;
+                            d = [];
+                            maxHeight = 0;
+                        }
+                    }
+                    self.data[index1] = {
+                        id: "a1",
+                        detail: d
+                    }
+                    //setTimeout(function () { $scope.$apply(); }, 100);
+                }
+
+                function scrollHeightText(text) {
+                    let div = document.createElement("div");
+                    div.innerText = text;
+                    div.style.width = '45mm';
+                    div.style.padding = '1mm';
+                    div.style.border = '1px solid #000000';
+                    div.style.wordBreak = 'break-all';
+                    div.style.whiteSpace = 'normal';
+                    div.style.fontSize = '12px';
+                    document.body.appendChild(div);
+                    let height = div.scrollHeight + 0.79;
+                    document.body.removeChild(div);
+                    return height;
+                }
+
+                self.getData();
+
+
+
+
+                console.log(self.data)
+            }]);
+    </script>
+</body>
+</html>

@@ -1,0 +1,949 @@
+﻿@{
+    ViewBag.Title = "Quality Problem";
+    ViewBag.IDView = "DATA-CENTER-OP-0002";
+    ViewBag.op_mo = "menu-open";
+    ViewBag.op_a = "active";
+    ViewBag.op_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    input[type=checkbox] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+	.bg-lightgrey {
+		background-color: #e2e2e2;
+	}
+
+	tfoot {
+		display: table-row-group;
+	}
+
+	tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+	
+	table.dataTable tbody td, table.dataTable tfoot th {
+		padding: 2px 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	#table1 tbody td:nth-of-type(3) {
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+	#table1 tbody td:nth-of-type(5) {
+        font-weight: bold;
+		color:blue;
+    }
+
+	#table1 tbody td:nth-of-type(7) {
+		padding-left:8px;
+		text-align: left;
+    }
+
+	table.dataTable thead th {
+		padding: 2px 18px 2px 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	#table1 thead th:nth-of-type(1) {
+		padding: 2px 2px;
+	}
+	
+	#table1 thead th:nth-of-type(2) {
+		padding: 2px 2px;
+	}
+	.input-group-text {
+		align-items: normal;
+	}
+	
+	.buttonSize {
+		padding-top: 0px;
+		padding-bottom: 0px;
+		border-radius: 0rem;
+	}
+	
+	.selectSize {
+		border-radius: 0rem;
+		height: 27px;
+	}
+	
+	.inputSize {
+		border: 2px solid #0080ff;
+		padding-top: 0px;
+		padding-bottom: 0px;
+		height: 27px;
+		border-radius: 0rem;
+	}
+	
+	.textareaSize {
+		border: 2px solid #0080ff;
+		padding-top: 0px;
+		padding-bottom: 0px;
+		height: 27px;
+		border-radius: 0rem;
+	}
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+	<div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+		<div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+	</div>
+
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		<div class="card">
+			<div class="card-header">
+				<div class="row">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+						<select ng-options="o.name for o in m.selectData.data track by o.val" ng-model="m.selectData.index" ng-change="m.selectGetData()"></select>
+					</div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+						<table id="table1" class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>#</th>
+									<th>Group</th>
+									<th>Doc Id</th>
+									<th>Reff Recieve Doc Id</th>
+									<th>Reff Process Id</th>
+                                    <th>Item Name</th>
+									<th>Doc Status Name</th>
+                                    <th>Doc Type Name</th>
+									<th>Ng Pass</th>
+									<th>Loss Pass</th>
+									<th>Return Pass</th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+								</tr>
+							</thead>
+							<tfoot>
+								<tr>
+									<td></td>
+									<td></td>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+								</tr>
+							</tfoot>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalNg">
+		<div class="modal-dialog modal-xl mt-0">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">เอกสารงาน NG แยกมาจากบ้าน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close"><span aria-hidden="true">&times;</span></button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">เลขที่เอกสาร NG</span>
+								</div>
+								<input class="form-control" ng-model="m.data.docId" disabled />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:134.58px">Line</span>
+								</div>
+								<input class="form-control" ng-model="m.data.fromLine" disabled />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:151.45px">พบงาน Ng</span>
+								</div>
+								<input class="form-control" ng-model="m.data.ngQty" disabled />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">	
+								<div class="input-group-prepend">	 
+									<span class="input-group-text" style="width:134.58px">ค่าแรงต่อ ชม.</span>
+								</div>
+								<input class="form-control text-right" ng-disabled="m.db.disabled" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) ||  event.charCode == 46" ng-blur="m.blurNgDataPriceOfOverHead_Hours(m.data.priceOfOverHead_Hours)" ng-change="m.changeNgDataPriceOfOverHead_Hours(m.data.priceOfOverHead_Hours)" ng-model="m.data.priceOfOverHead_Hours" onClick="this.select();" />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">Fix ต้นทุนแก้ไขงาน</span>
+								</div>
+								<input class="form-control text-right" ng-disabled="m.db.disabled" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) ||  event.charCode == 46" ng-blur="m.blurNgDataPriceOfStartCost_Fix(m.data.priceOfStartCost_Fix)" ng-change="m.changeNgDataPriceOfStartCost_Fix(m.data.priceOfStartCost_Fix)" ng-model="m.data.priceOfStartCost_Fix" onClick="this.select();" />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:134.58px">หมายเหตุ</span>
+								</div>
+								<textarea class="form-control" ng-disabled="m.db.disabled" style="min-height:38px;height:38px" ng-model="m.data.remark"></textarea>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<table class="w-100 text-center" border="1">
+								<thead>
+									<tr>
+										<th colspan="4" style="background-color:black;color:white;">ชำรุด</th>
+									</tr>
+									<tr>
+										<th style="width:7%;padding:0px;margin:0px;">
+											<button class="btn btn-block btn-primary buttonSize" ng-show="m.db.show" style="padding-top:0px;padding-bottom:0px;" ng-click="m.newNgFixList()">เพิ่ม</button>
+										</th>
+										<th style="width:31%">สาเหตุ</th>
+										<th style="width:31%">ส่งซ่อม</th>
+										<th style="width:31%">จำนวน</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="i in m.dataFixList">
+										<td style="width:7%;padding:0px;margin:0px;">
+											<button type="button" class="btn btn-block btn-danger buttonSize" ng-show="m.db.show" ng-click="m.deleteMessNgFixList(i.id,this,m.data.id)">ลบ</button>
+										</td>
+										<td style="width:31%;padding:0px;margin:0px;">
+											<select class="w-100 selectSize" ng-disabled="m.db.disabled" ng-options="o.name for o in m.dataNgList track by o.val" ng-model="i.cause"></select>
+										</td>
+										<td style="width:31%;padding:0px;margin:0px;">
+											<select class="w-100 selectSize" ng-disabled="m.db.disabled" ng-options="o.name for o in m.dataFixInlist track by o.val" ng-model="i.fixIn"></select>
+										</td>
+										<td style="width:31%;padding:0px;margin:0px;">
+											<input class="form-control w-100 text-right inputSize" ng-disabled="m.db.disabled" ng-change="m.changeNgDataFixListDetailNgQty(i.detailNgQty,i.number)" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="i.detailNgQty" onClick="this.select();" />
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<table class="w-100 text-center" border="1">
+								<thead>
+									<tr>
+										<th colspan="6" style="background-color:black;color:white;">วัตถุประสงค์</th>
+									</tr>
+									<tr>
+										<th style="width:7%;padding:0px;margin:0px;">
+											<button class="btn btn-block btn-primary buttonSize" ng-show="m.db.show" ng-click="m.newNgFineList()">เพิ่ม</button>
+										</th>
+										<th style="width:27%">ประเภทปรับ</th>
+										<th style="width:22%">ปรับราคาต่อหน่วย</th>
+										<th style="width:22%">จำนวน</th>
+										<th style="width:22%">รวม</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="i in m.dataFineList">
+										<td style="width:7%;padding:0px;margin:0px;">
+											<button type="button" class="btn btn-block btn-danger buttonSize" ng-show="m.db.show" ng-click="m.deleteMessNgFineList(i.id,this,m.data.id)">ลบ</button>	
+										</td>
+										<td style="width:23.25%;padding:0px;margin:0px;">
+											<select class="w-100 selectSize" ng-disabled="m.db.disabled" ng-options="o.name for o in m.fineTypeList track by o.val" ng-model="i.fineType" ng-change="m.changeNgFineType(this)"></select>
+										</td>
+										<td style="width:23.25%;padding:0px;margin:0px;">
+											<div class="input-group">
+												<input class="form-control text-right kpress inputSize" ng-disabled="m.db.disabled" ng-blur="m.blurNgDataFineListFineUnitPrice(i.fineUnitPrice,i.number)" ng-change="m.changeNgDataFineListFineUnitPrice(i.fineUnitPrice,i.number)" ng-style="{'background-color' : (i.fineType.val == 2) ? '#f98585' : (m.db.disabled == true) ? '#e9ecef' : '#ffffff', 'color':(i.fineType.val == 2) ? '#ffffff' : '#000000'} " onkeypress="return (event.charCode >= 48 && event.charCode <= 57) ||  event.charCode == 46 ||  event.charCode == 45" ng-model="i.fineUnitPrice" onClick="this.select();" />
+												<span class="input-group-text" style="padding-top:0px;padding-bottom:0px;height:27px;">บาท</span>
+											</div>
+										</td>
+										<td style="width:23.25%;padding:0px;margin:0px;">
+											<input class="form-control text-right inputSize" ng-disabled="m.db.disabled" ng-change="m.changeNgDataFineListFineQty(i.fineQty,i.number)" ng-style="{'background-color' : (i.fineType.val == 2) ? '#f98585' : (m.db.disabled == true) ? '#e9ecef' : '#ffffff', 'color':(i.fineType.val == 2) ? '#ffffff' : '#000000'}  " onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="i.fineQty" onClick="this.select();" />
+										</td>
+										<td style="width:23.25%;padding:0px;margin:0px;">
+											<div class="input-group">
+												<input class="form-control text-right inputSize" onkeypress="return false" ng-model="i.total" disabled />
+												<span class="input-group-text" style="padding-top:0px;padding-bottom:0px;height:27px;">บาท</span>
+											</div>
+										</td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<table class="w-100 text-center" border="1">
+								<thead>
+									<tr>
+										<th colspan="7" style="background-color:black;color:white;">Task</th>
+									</tr>
+									<tr>
+										<th style="width:5%">อันดับ</th>
+										<th style="width:5%">#</th>
+										<th style="width:20%">เวลาเริ่ม</th>
+										<th style="width:20%">เวลาจบ</th>	
+										<th style="width:15%">รวมเวลา</th>
+										<th style="width:15%">จำนวน</th>	
+										<th style="width:20%">ชื่อ</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="i in m.dataNgTask">
+										<td style="width:5%" ng-bind="i.id"></td>
+										<td style="width:5%;padding:0px;margin:0px;">
+											<button type="button" ng-show="m.db.show" class="btn btn-block btn-danger buttonSize" ng-click="m.deleteMessDataNgTask(i.idNumber,this,m.data.id)">ลบ</button>
+										</td>
+										<td style="width:20%" ng-bind="i.startTime"></td>
+										<td style="width:20%" ng-bind="i.endTime" ng-style="{'background-color' : (i.endTime == null) ? '#f98585' : '#ffffff'}"></td>
+										<td style="width:15%">
+											<div class="input-group">
+												<input class="form-control text-right" style="padding-top:0px;padding-bottom:0px;height:24px;" ng-model="i.totalTime" disabled />
+												<span class="input-group-text" style="padding-top:0px;padding-bottom:0px;height:24px;">นาที</span>
+											</div>
+										</td>
+										<td class="text-right" style="padding-right:10px;width:15%" ng-bind="i.taskQty"></td>
+										<td style="width:20%" ng-bind="i.taskBy"></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<table class="w-100 text-center" border="1">
+								<thead>
+									<tr>
+										<th colspan="6" style="background-color:black;color:white;">เบิกย่อย</th>
+									</tr>
+									<tr>
+										<th style="width:40%">รายการที่เบิก</th>
+										<th style="width:10%">ราคาใหม่</th>
+										<th style="width:10%">จำนวน</th>
+										<th style="width:10%">จำนวนเงิน</th>
+										<th style="width:30%">หมายเหตุ</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="i in m.dataNgLoss">
+										<td style="width:40%;text-align:left;padding-left:10px" ng-bind="i.matName"></td>
+										<td style="width:10%;text-align:right;padding-right:10px" ng-bind="i.editPrice"></td>
+										<td style="width:10%;text-align:right;padding-right:10px" ng-bind="i.qty"></td>
+										<td style="width:10%;text-align:right;padding-right:10px" ng-bind="i.totalPrice"></td>
+										<td style="width:30%;text-align:left;padding-left:10px" ng-bind="i.remark"></td>
+									</tr>
+								</tbody>
+							</table>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:113.98px">รวมค่าแรง</span>
+								</div>
+								<input class="form-control text-right" ng-model="m.data.totalServicelCost" disabled />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">รวมค่า Mat สูญเสีย</span>
+								</div>
+								<input class="form-control text-right" ng-model="m.data.totalMaterialCost" disabled />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">รวมค่าปรับ</span>
+								</div>
+								<input class="form-control text-right" ng-model="m.data.totalfineCost" disabled />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 offset-8 offset-sm-8 offset-md-8 offset-lg-8 offset-xl-8 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:94.84px">ผลรวม</span>
+								</div>
+								<input class="form-control text-right" ng-model="m.data.totalSummarize" disabled />
+								<div class="input-group-append">
+									<span class="input-group-text">บาท</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickModeSaveNg()" ng-bind="m.btnName" ng-show="m.db.show"></button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalLoss">
+		<div class="modal-dialog modal-xl mt-0">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">เอกสารเบิกย่อย</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">วันที่</span>
+								</div>
+								<input type="date" class="form-control" ng-disabled="m.db.disabled" id="createDateLoss" />
+							</div>
+						</div>
+						<div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">Support ใบเบิกย่อยเลขที่</span>
+								</div>
+								<input class="form-control" ng-model="m.data.docId" disabled />
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">ฝ่าย</span>
+								</div>
+								<div class="icheck-primary d-inline pl-1">
+									<input type="radio" id="radioPD" name="r1" value='PD' ng-disabled="m.db.disabled">
+									<label for="radioPD">PD</label>
+								</div>
+								<div class="icheck-primary d-inline pl-1">
+									<input type="radio" id="radioMK" name="r1" value='MK' ng-disabled="m.db.disabled">
+									<label for="radioMK">MK</label>
+								</div>
+								<div class="icheck-primary d-inline pl-1">
+									<input type="radio" id="radioPN" name="r1" value='PN' ng-disabled="m.db.disabled">
+									<label for="radioPN">PN</label>
+								</div>
+								<div class="icheck-primary d-inline pl-1">
+									<input type="radio" id="radioQA" name="r1" value='QA' ng-disabled="m.db.disabled">
+									<label for="radioQA">QA</label>
+								</div>
+								<div class="icheck-primary d-inline pl-1">
+									<input type="radio" id="radioEN" name="r1" value='EN' ng-disabled="m.db.disabled">
+									<label for="radioEN">EN</label>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">สาเหตุเพราะ</span>
+								</div>
+								<textarea class="form-control" ng-disabled="m.db.disabled" style="min-height:38px;height:38px" ng-model="m.data.cause"></textarea>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:107.8px">รายละเอียด</span>
+								</div>
+								<textarea class="form-control" ng-disabled="m.db.disabled" style="min-height:38px;height:38px" ng-model="m.data.remark"></textarea>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<table class="w-100 text-center" border="1">
+								<thead>
+									<tr>
+										<th style="width:5%">ลำดับ</th>
+										<th style="width:35%">รายการที่เบิก</th>	
+										<th style="width:10%">ราคาเดิม</th>
+										<th style="width:10%;visibility:hidden">ราคาใหม่</th>
+										<th style="width:10%">จำนวน</th>
+										<th style="width:10%">จำนวนเงิน</th>
+										<th style="width:20%">หมายเหตุ</th>
+									</tr>
+								</thead>
+								<tbody>
+									<tr ng-repeat="i in m.dataLossMatPickingLines">
+										<td ng-bind="i.lineNum"></td>
+										<td style="padding-left:10px ;text-align:left" ng-bind="i.matName"></td>
+										<td style="padding-right:10px ;text-align:right" ng-bind="i.originPrice"></td>
+										<td style="padding:0px;margin:0px;visibility:hidden">
+											<input class="form-control text-right inputSize" ng-disabled="m.db.disabled" ng-blur="m.blurLossDataLossMatPickingLinesEditPrice(i.editPrice,i.lineNum)" ng-change="m.changeLossDataLossMatPickingLinesEditPrice(i.editPrice,i.lineNum)" onkeypress="return (event.charCode >= 48 && event.charCode <= 57) ||  event.charCode == 46" ng-model="i.editPrice" onClick="this.select();" />
+										</td>
+										<td style="padding:0px;margin:0px;">
+											<input class="form-control text-right inputSize" ng-disabled="m.db.disabled" ng-change="m.changeLossDataLossMatPickingLineQty(i.qty,i.lineNum)" onkeypress="return event.charCode >= 48 && event.charCode <= 57" ng-model="i.qty" onClick="this.select();" />
+										</td>
+										<td style="padding-right:10px;text-align:right" ng-bind="i.totalPrice"></td>
+										<td style="padding:0px;margin:0px;">
+											<textarea class="form-control textareaSize" ng-disabled="m.db.disabled" style="min-height:27px;height:27px;border: 2px solid #0080ff;" ng-model="i.remark"></textarea>
+										</td>
+									</tr>
+								</tbody>
+								<tfoot>
+									<tr>
+										<th colspan="5">รวมเป็นเงิน</th>
+										<th style="padding-right:10px;text-align:right" ng-bind="m.sumLoss"></th>
+										<th></th>
+									</tr>
+								</tfoot>
+							</table>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">ลงชื่อ</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="petitionerLoss"></select>
+								<div class="input-group-append">
+									<span class="input-group-text">ผู้บันทึกของเสีย</span>
+								</div>
+							</div>
+						</div>
+				
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickModeSaveLoss()" ng-show="m.db.show" ng-bind="m.btnName"></button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalReturn">
+		<div class="modal-dialog modal-xl mt-0">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">เอกสาร Return</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">วันที่ *</span>
+								</div>
+								<input ng-disabled="m.db.disabled" type="date" class="form-control" id="returnDate" />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:112.06px">กลุ่ม *</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="groupReturn"></select>
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">So</span>
+								</div>
+								<input ng-disabled="m.db.disabled" class="form-control" ng-model="m.data.so" />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:112.06px">Wo</span>
+								</div>
+								<input ng-disabled="m.db.disabled" class="form-control" ng-model="m.data.productionOrder" />
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">Part No *</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="productIdReturn"></select>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">Part Name</span>
+								</div>
+								<input ng-disabled="m.db.disabled" class="form-control" ng-model="m.returnPartName" onkeydown="return false" />
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">ลูกค้า</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="customerReturn"></select>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">จำนวน *</span>
+								</div>
+								<input class="form-control" style="text-align:right" ng-change="m.changeReturnQty(m.data.returnQty)" ng-model="m.data.returnQty" onkeypress="return event.charCode >= 48 && event.charCode <= 57" disabled />
+								<div class="input-group-append">
+									<span class="input-group-text" style="width:73.34px">ชุด</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">วันที่เปิด Po</span>
+								</div>
+								<input ng-disabled="m.db.disabled" type="date" class="form-control" id="datePOReturn" />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:112.06px">เลขที่ Po</span>
+								</div>
+								<input ng-disabled="m.db.disabled" class="form-control" ng-model="m.data.po" />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">Due เดิมวันที่</span>
+								</div>
+								<input ng-disabled="m.db.disabled" type="date" class="form-control" id="dateStartReturn" />
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:112.06px">Due ใหม่วันที่</span>
+								</div>
+								<input ng-disabled="m.db.disabled" type="date" class="form-control" id="dateEndReturn" />
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">ระบุสาเหตุที่ส่งคืน</span>
+								</div>
+								<textarea ng-disabled="m.db.disabled" class="form-control" style="min-height:38px;height:38px" ng-model="m.data.remark"></textarea>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">ลงชื่อ</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="signReturnReturn"></select>
+								<div class="input-group-append">
+									<span class="input-group-text" style="width:73.34px">ผู้ส่งคืน</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:142.17px">ลงชื่อ</span>
+								</div>
+								<select ng-disabled="m.db.disabled" class="form-control select2" id="signReceiveReturn"></select>
+								<div class="input-group-append">
+									<span class="input-group-text" style="width:73.34px">ผู้รับ</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickModeSaveReturn()" ng-show="m.db.show" ng-bind="m.btnName"></button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalSaveNg">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSaveNg()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalSaveLoss">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSaveLoss()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalSaveReturn">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSaveReturn()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalDeleteNgFixList">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">ลบข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการลบข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="m.deleteNgFixList()">ลบ</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalDeleteNgFineList">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">ลบข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการลบข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="m.deleteNgFineList()">ลบ</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalDeleteDataNgTask">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">ลบข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการลบข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" data-dismiss="modal" ng-click="m.deleteDataNgTask()">ลบ</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarningALL">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					{{m.modalMessageWarning}}
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarningSaveNg">
+		<div class="modal-dialog modal-md">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					{{m.modalMessageWarning}}
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSaveNg()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPassQa">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">ลงชื่อ</span>
+								</div>
+								<select class="form-control select2" id="passQa"></select>
+								<div class="input-group-append">
+									<span class="input-group-text">ผู้อนุมัติรายการ</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSavePassQa()">บันทึกข้อมูล</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+<script src="~/viewsScripts/OutSource_Problem_Forms_/QualityProblem.js"></script>
+    <script src="~/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="~/js/angular/ui-bootstrap.js"></script>
+	<script src="~/js/angular/ui-bootstrap-tpls.js"></script>
+	<script src="~/js/angular/underscore.js"></script>
+<script type="text/javascript"></script>
+}

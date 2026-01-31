@@ -1,0 +1,525 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .display-table {
+            display: table
+        }
+
+        .display-tableCell {
+            display: table-cell
+        }
+
+        .vertical-middle {
+            vertical-align: middle;
+        }
+
+        .text-left {
+            text-align: left;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <!--<div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>-->
+    <div>
+        <page size="INVOICE" style="font-size:12px;padding:0mm 22mm 0mm 14mm;" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="border-full" style="">
+                    <div class="" style="height: 17mm; width: 194mm;"></div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="height: 8.75mm; width: 154mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 40mm; ">
+
+                        </div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="height: 8.75mm; width: 154mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 40mm; ">
+
+                        </div>
+                    </div>
+                    <div class="" style="height: 5mm; width: 194mm;"></div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="border: 1px solid #000000; height: 11.5mm; width: 15mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11.5mm; width: 39mm">
+
+                        </div>
+                        <div class="display-tableCell" style="height: 11.5mm; width: 80mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11.5mm; width: 30mm; ">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11.5mm; width: 30mm; ">
+
+                        </div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="border: 1px solid #000000; height: 8.75mm; width: 15mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 110mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="height: 8.75mm; width: 69mm; "></div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="border: 1px solid #000000; height: 8.75mm; width: 15mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 110mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="height: 8.75mm; width: 69mm; "></div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell" style="border: 1px solid #000000; height: 8.75mm; width: 15mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 54mm">
+
+                        </div>
+                        <div class="display-tableCell" style="border: 1px solid #000000; height: 8.75mm; width: 30mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 8.75mm; width: 95mm; "></div>
+                    </div>
+                    <div class="" style="height: 12mm; width: 194mm;"></div>
+                    <div class="display-table">
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 10.5mm; width: 48.5mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 10.5mm; width: 48.5mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 10.5mm; width: 48.5mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 10.5mm; width: 48.5mm">
+
+                        </div>
+                    </div>
+                    <div class="" style="height: 13mm; width: 194mm;"></div>
+                    <div class="" style="border: 1px solid #000000; height: 105mm; width: 194mm;">
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 12.5mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 35mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 69mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 20mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 22.5mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 33mm">
+
+                        </div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 128mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 33mm">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 33mm">
+
+                        </div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell vertical-middle text-left" style="height: 11mm; width: 128mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="height: 11mm; width: 33mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 33mm">
+
+                        </div>
+                    </div>
+                    <div class="display-table">
+                        <div class="display-tableCell vertical-middle text-left" style="height: 11mm; width: 128mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="height: 11mm; width: 33mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 11mm; width: 33mm">
+
+                        </div>
+                    </div>
+                    <div class="" style="height: 17mm; width: 194mm;"></div>
+                    <div class="display-table">
+                        <div class="display-tableCell vertical-middle text-left" style="height: 3mm; width: 128mm"></div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 3mm; width: 33mm ">
+
+                        </div>
+                        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 3mm; width: 33mm">
+
+                        </div>
+                    </div>
+                    <!--<div style="width: 100px; height: 34px; border: 1px solid #000000; word-wrap: break-word; position:absolute ">asdaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaf</div>-->
+                    <!--<div class="" style="height: 64px; width: 726px;"></div>
+
+    <div class="display-table">
+        <div class="display-tableCell" style="height: 33px; width: 585px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 141px; ">
+            INVB
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell" style="height: 33px; width: 585px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 141px;">
+            INVB
+        </div>
+    </div>
+    <div class="" style="height: 20px; width: 726px;">
+
+        <div class="display-tableCell" style="height: 20px; width: 626px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height:20px; width: 100px;"></div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell" style="border: 1px solid #000000; height: 33px; width: 55px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 160px;">
+            INVB
+        </div>
+        <div class="display-tableCell" style="height: 33px; width:291px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 110px;">
+            INVB
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 110px;">
+            INVB
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell" style="border: 1px solid #000000; height: 33px; width: 55px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width:420px;">
+            INVB
+        </div>
+        <div class="display-tableCell" style="height: 33px; width: 251px;"></div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell" style="border: 1px solid #000000; height: 33px; width: 55px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width:420px;">
+            INVB
+        </div>
+        <div class="display-tableCell" style="height: 33px; width: 251px;"></div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell" style="border: 1px solid #000000; height: 33px; width: 55px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width:216px;">
+            INVB
+        </div>
+        <div class="display-tableCell" style="border: 1px solid #000000; height: 33px; width: 105px;"></div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 350px;">
+            INVB
+        </div>
+    </div>
+    <div class="" style="height: 40px; width: 726px;">
+
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height:40px; width: 100px;"></div>
+        <div class="display-tableCell" style="height: 40px; width: 626px;"></div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width:194px;">
+            INVB
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 194px;">
+            INVB
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width:194px;">
+            INVB
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 33px; width: 194px;">
+            INVB
+        </div>
+    </div>-->
+                    <!--
+
+
+
+    <div class="" style="border: 1px solid #000000; height: 50px; width: 726px;"></div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 226px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+    </div>
+    <div class="display-table" style="border: 1px solid #000000; height: 300px; width: 726px; "></div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 226px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px;">
+            INVB-11089-2023
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 526px; ">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 526px; ">
+
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 626px; ">
+
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 100px; ">
+            INVB-11089-2023
+        </div>
+    </div>
+    <div class="display-table">
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width:194px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 194px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width:194px;">
+            INVB-11089-2023
+        </div>
+        <div class="display-tableCell vertical-middle text-left" style="border: 1px solid #000000; height: 34px; width: 194px;">
+            INVB-11089-2023
+        </div>
+    </div>-->
+                </div>
+            </div>
+
+
+            <!--<div class="page">
+                <div class="border-full">
+                    <div style="border: 1px solid #000000;position:absolute;width:726px; height:1058.5px;">
+                      <div style="position: absolute; top: 65px; left: 630px; border: 1px solid #000000; width: 132px; height: 34px; vertical-align: middle; ">
+                          <div style="display: inline-block;">
+                              aaa
+                          </div>
+                      </div>
+                    </div>
+                </div>
+            </div>-->
+            <!--<div class="page">
+                <div class="border-full">
+                    <div style="position:absolute">
+                        <div style="border:1px solid #000000;position:absolute;width:132px;height:34px;top:65px;left:630px">เลขที่</div>
+                        <div style="border:1px solid #000000;position:absolute;width:132px;height:34px;top:99px;left:630px">วันที่</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:160px;left:66px">รหัส</div>
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:38px;top:153px;left:554px">BOI</div>
+                        <div style="border:1px solid #000000;position:absolute;width:80px;height:38px;top:153px;left:682px">หน้า 1/1</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:194px;left:66px">ชื่อ</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:228px;left:66px">ที่อยู่</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:262px;left:66px">สำนักงาน</div>
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:262px;left:394px">ภาษี</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:130px;height:34px;top:342px;left:10px">สำนักงาน</div>
+
+                        <div style="border:1px solid #000000;position:absolute;width:500px;height:34px;top:420px;left:10px">ลำดับที่</div>
+
+                    </div>
+                </div>
+            </div>-->
+            <!--<div class="page">
+                <div class="border-full">
+                    <div style="padding-top:2cm;">
+                        <div style="float:left;width:82%;">&nbsp;</div>
+                        <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceID"></div>
+                    </div>
+                    <div style="padding-top: 0.8cm;">
+                        <div style="float:left;width:82%">&nbsp;</div>
+                        <div style="float:left;width:18%;text-align:left" ng-bind="i.invoiceDate"></div>
+                    </div>
+                    <div style="padding-top: 1.1cm;">
+                        <div style="float:left;width:9%;height:32.31px;">&nbsp;</div>
+                        <div style="float:left;width:61%;text-align:left;height:32.31px;">
+                            <div style="height:32.31px;vertical-align:bottom;display:table-cell;" ng-bind="i.accountID"></div>
+                        </div>
+                        <div style="float:left;width:22%;text-align:center">
+                            <h2 style="margin:0px" ng-bind="i.billType">NON BOI</h2>
+                        </div>
+                        <div style="float:left;width:8%;text-align:left;height:32.31px;">
+                            <div style="height:32.31px;vertical-align:bottom;display:table-cell;font-size:12px" ng-bind="'หน้า ' + i.page + ' / ' + i.maxpage"></div>
+                        </div>
+                    </div>
+                    <div style="padding-top:1cm;">
+                        <div style="float:left;width:9%">&nbsp;</div>
+                        <div style="float:left;width:56%;text-align:left;word-wrap:break-word;" ng-bind="i.accountName"></div>
+                        <div style="float:left;width:35%;text-align:left;">&nbsp;</div>
+                    </div>
+                    <div style="padding-top:0.8cm;">
+                        <div style="float:left;width:9%;height:38px;">&nbsp;</div>
+                        <div style="float:left;width:56%;text-align:left;word-wrap:break-word;height:38px;" ng-bind="i.accountAddress"></div>
+                        <div style="float:left;width:35%;text-align:left;height:38px;">&nbsp;</div>
+                    </div>
+                    <div style="padding-top:1.0cm;">
+                        <div style="float:left;width:9%">&nbsp;</div>
+                        <div style="float:left;width:43%;text-align:left;" ng-bind="i.branchName"></div>
+                        <div style="float:left;width:48%;text-align:left;" ng-bind="i.taxNumber"></div>
+                    </div>
+                    <div style="padding-top:1.9cm;">
+                        <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                            <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.custPO"></div>
+                        </div>
+                        <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                            <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.outBound"></div>
+                        </div>
+                        <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                            <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.paymentTerms"></div>
+                        </div>
+                        <div style="float:left;width:25%;height:1cm;padding:0mm 5mm;word-wrap:break-word;">
+                            <div style="width:100vw;height:1cm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.dueDate"></div>
+                        </div>
+                    </div>
+                    <div style="padding-top:2.5cm;">
+                        <div style="float: left;width: 12mm; height: 0.55cm; word-wrap: break-word;"></div>
+                        <div style="float: left; width: 35mm; height: 0.55cm; word-wrap: break-word;font-size: 12px" ng-bind="i.showText"></div>
+                        <div style="float: left; width: 145mm; height: 0.55cm; word-wrap: break-word;"></div>
+                        <table style="width:100%;font-size:12px;height:9.76cm;">
+                            <tbody>
+                                <tr ng-repeat="l in i.invoiceItem">
+                                    <td style="width:12mm;padding:0px 5px;" ng-bind="l.index == '' ? '&nbsp;' : l.index"></td>
+                                    <td style="width:36mm;padding:0px 5px;text-align:left" ng-bind="l.productName == '' ? '&nbsp;' : l.productName"></td>
+                                    <td style="width:70mm;padding:0px 5px;text-align:left" ng-style="$index == 18 ? {'text-align':'right'} : {'text-align':'left'}" ng-bind="l.productDesc == '' ? '&nbsp;' : l.productDesc"></td>
+                                    <td style="width:21mm;padding:0px 5px;text-align:right" ng-bind="l.qty == '' ? '&nbsp;' : l.qty"></td>
+                                    <td style="width:23mm;padding:0px 5px;text-align:right" ng-bind="l.unitPrice == '' ? '&nbsp;' : l.unitPrice"></td>
+                                    <td style="width:33mm;padding:0px 5px;text-align:right" ng-bind="l.netPrice == '' ? '&nbsp;' : l.netPrice"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="height:3.2cm">
+                        <div style="float:left;height:1cm;width:118mm">
+                            <div style="height:1cm;width:118mm;vertical-align:middle;display:table-cell;text-align:center" ng-bind="i.sumTotalPrice_ThaiBahtText"></div>
+                        </div>
+                        <div style="float:left;height:1cm;width:44mm">&nbsp;</div>
+                        <div style="float:left;height:1cm;width:30mm;text-align:right">
+                            <div style="height:1cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumNetPrice"></div>
+                        </div>
+                        <div style="float:left;height:1.2cm;width:139mm">&nbsp;</div>
+                        <div style="float:left;height:1.2cm;width:20mm">
+                            <div style="height:1.2cm;width:20mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.vat"></div>
+                        </div>
+                        <div style="float:left;height:1.2cm;width:33mm;text-align:right">
+                            <div style="height:1.2cm;width:33mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTaxPrice"></div>
+                        </div>
+                        <div style="float:left;height:1.2cm;width:162mm">&nbsp;</div>
+                        <div style="float:left;height:1.2cm;width:30mm;text-align:right">
+                            <div style="height:1.2cm;width:30mm;vertical-align:middle;display:table-cell;text-align:right" ng-bind="i.sumTotalPrice"></div>
+                        </div>
+                    </div>
+                    <div style="padding-top:1.55cm;">
+                        <div style="float:left;width:70mm;text-align:left">&nbsp;</div>
+                        <div style="float:left;width:56mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                        <div style="float:left;width:40mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                        <div style="float:left;width:26mm;text-align:left" ng-bind="i.invoiceDate"></div>
+                    </div>
+                </div>
+            </div>-->
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var a1 = "ZA WIRE(30/0.08)SP3137U'830'H'NJ(G";
+                var a2 = "XMAP-02V-2-R (M8AM) (RRNA2874)-";
+                var a3 = "WP-BS546-0(H05VV-F 1.50 x 3C)(W)(T";
+                var a4 = "WIRE MARKER(BIG) No.T (L=15 mm.)-";
+                console.log(a1.length);//34
+                console.log(a2.length);//31
+                console.log(a3.length);//34
+                console.log(a4.length);//33
+
+                var h = $("div:contains('XMAP-02V-2-R (M8AM) (RRNA2874)-N')");
+                var width = h
+                console.log(width);
+
+                var name = [
+                    "ZA WIRE(30/0.08)SP3137U'830'H'NJ(Gray)",
+                    "XMAR-06VF-S (N)-N",
+                    "XMAP-02V-2-R (M8AM)-N",
+                    "XMAP-02V-2-R (M8AM) (RRNA2874)-N",
+                    "WPJR-02V-1-S (NN)(3B2HM72524)-B",
+                    "WP-BS546-0(H05VV-F 1.50 x 3C)(W)(TWW)-B",
+                    "WIT-30RRA-4-M-B",
+                    "WIRE MARKER(BIG) No.T (L=15 mm.)-N",
+                    "WIRE MARKER No.N-N",
+                    "WIRE MARKER No.N (ID 4.0)-N",
+                    "WIRE MARKER No.N (ID 3.6 L=15 mm.)-N"
+                ];
+                this.data = []
+                var b = {
+                    "detail": []
+                }
+                for (var i = 0; i < 10; i++) {
+                    var a = {
+                        "id": i,
+                        "name": name[i]
+                    }
+                    b.detail[i] = a;
+                }
+                self.data[0] = b;
+                console.log(self.data)
+                var sum = 0;
+
+                this.style = function (index) {
+                    var t = document.getElementsByName('tableName')
+                    sum += $($(t[0])[0].rows[index])[0].clientHeight
+                    console.log(sum);
+                }
+            }]);
+    </script>
+</body>
+</html>

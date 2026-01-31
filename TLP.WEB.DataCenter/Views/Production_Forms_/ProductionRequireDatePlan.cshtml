@@ -1,0 +1,329 @@
+﻿@{
+    ViewBag.Title = "Plan Require Date";
+    ViewBag.IDView = "DATA-CENTER-PD-0008";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_0008 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    .dt-buttons {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    .ptb {
+        padding: 1px 0.75rem;
+        margin-bottom: 3px
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table thead td, table thead th,
+    table tbody td, table tbody th,
+    table tfoot td, table tfoot th {
+        padding: 2px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: left;
+        padding-left: 4px
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card.card-outline-tabs .card-header .paginate_button a:hover {
+        border-top: 0px solid #dee2e6;
+    }
+
+    table.dataTable tbody td.dataPointer {
+        cursor: pointer;
+        text-align: right;
+        padding-right: 4px;
+        text-decoration: underline;
+    }
+
+    #table2 tbody td:nth-of-type(14) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table2 tbody td:nth-of-type(8),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(18),
+    #table2 tbody td:nth-of-type(19),
+    #table2 tbody td:nth-of-type(20),
+    #table2 tbody td:nth-of-type(21) {
+        text-align: right;
+        padding-right: 4px
+    }
+
+    .bootstrap-switch .bootstrap-switch-handle-on {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+
+    .bootstrap-switch .bootstrap-switch-container {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+
+    .bootstrap-switch {
+        border-bottom-left-radius: 0rem;
+        border-top-left-radius: 0rem;
+    }
+
+    .colRed {
+        background-color: #ffebec;
+        color: #b42215;
+    }
+
+    .colYellow {
+        background-color: #fff2cd;
+        color: #000000;
+    }
+
+    .colGeen {
+        background-color: #f9fbf6;
+    }
+
+    .colOrange {
+        background-color: #FCE4D6;
+    }
+
+    .colBlue {
+        background-color: #f2f7fb;
+    }
+
+    table.dataTable tbody tr.rowYellow {
+        background-color: #fff2cd;
+        color: #b42215;
+    }
+
+    table.dataTable tbody tr.rowRed {
+        background-color: #ffebec;
+    }
+
+    [class*=icheck-] > label {
+        padding-left: 23px !important;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Week</th>
+                                        <th>Due Date (Latest End)</th>
+                                        <th>Day</th>
+                                        <th>Account</th>
+                                        <th>SM Supply Not Finished</th>
+                                        <th>Total</th>
+                                        <th>LINE 1</th>
+                                        <th>LINE 2</th>
+                                        <th>LINE 3</th>
+                                        <th>LINE 4</th>
+                                        <th>LINE 5</th>
+                                        <th>LINE 6</th>
+                                        <th>LINE 7</th>
+                                        <th>LINE 8</th>
+                                        <th>ไม่ได้กำหนด LINE</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalShowData1">
+        <div class="modal-dialog modal-xl mt-0" style="width: 98%;max-width:none">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Detail</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <table id="table2" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Line</th>
+                                <th>Account</th>
+                                <th>Group</th>
+                                <th style="background-color: #c6e0b3">SM SEQ</th>
+                                <th style="background-color: #c6e0b3">Status Time</th>
+                                <th style="background-color: #c6e0b3">SM Order ID</th>
+                                <th style="background-color: #c6e0b3">SM Status</th>
+                                <th style="background-color: #c6e0b3">SM Full Fill</th>
+                                <th style="background-color: #f8cbac">OS Delivered</th>
+                                <th style="background-color: #f8cbac">OS Open</th>
+                                <th style="background-color: #b3c6e7">AS Order ID</th>
+                                <th style="background-color: #b3c6e7">AS Status</th>
+                                <th style="background-color: #b3c6e7">#</th>
+                                <th style="background-color: #b3c6e7">Product</th>
+                                <th style="background-color: #b3c6e7">Request End</th>
+                                <th style="background-color: #b3c6e7">Lasets End</th>
+                                <th style="background-color: #b3c6e7">Reff Key</th>
+                                <th style="background-color: #b3c6e7">Planed</th>
+                                <th style="background-color: #b3c6e7">AS Full Fill</th>
+                                <th style="background-color: #b3c6e7; color: #d70d25">AS Open</th>
+                                <th style="background-color: #b3c6e7; color: #d70d25">Plan (Hour)</th>
+                                <th>Product ID</th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/ProductionRequireDatePlan.js"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

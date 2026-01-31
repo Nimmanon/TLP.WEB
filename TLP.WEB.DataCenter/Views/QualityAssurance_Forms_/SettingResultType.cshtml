@@ -1,0 +1,275 @@
+﻿@{
+    ViewBag.Title = "Setting Result Type";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Setting Result Type";
+    ViewBag.IDView = "DATA-CENTER-QA-0101";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    tfoot {
+        display: table-row-group;
+    }
+
+        tfoot input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    #table1 tbody td:nth-of-type(1) {
+        text-align: left;
+        padding-left: 8px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th class="p18">Name</th>
+                                    <th class="p18">สถานะ</th>
+                                    <th>จำนวนเต็ม</th>
+                                    <th>ทศนิยม 4 ตำแหน่ง</th>
+                                    <th>ตัวอักษร</th>
+                                    <th>[List] จำนวนเต็ม</th>
+                                    <th>[List] ทศนิยม 4 ตำแหน่ง</th>
+                                    <th>[List] ตัวอักษร</th>
+                                    <th>#</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalNewEditData">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">ชนิดข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Name</span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.data.measuringResultTypeName">
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeInt" name="radiotype">
+                                <label for="typeInt" class="custom-control-label">จำนวนเต็ม</label>
+                            </div>
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeDecimal_4Digit" name="radiotype">
+                                <label for="typeDecimal_4Digit" class="custom-control-label">ทศนิยม 4 ตำแหน่ง</label>
+                            </div>
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeTextFree" name="radiotype">
+                                <label for="typeTextFree" class="custom-control-label">ตัวอักษร</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeInt_List" name="radiotype">
+                                <label for="typeInt_List" class="custom-control-label">[ List ] จำนวนเต็ม</label>
+                            </div>
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeDecimal_4Digit_List" name="radiotype">
+                                <label for="typeDecimal_4Digit_List" class="custom-control-label">[ List ] ทศนิยม 4 ตำแหน่ง</label>
+                            </div>
+                            <div class="custom-control custom-radio mt-2">
+                                <input class="custom-control-input" type="radio" id="typeTextFree_List" name="radiotype">
+                                <label for="typeTextFree_List" class="custom-control-label">[ List ] ตัวอักษร</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <div class="custom-control custom-checkbox">
+                                <input class="custom-control-input" type="Checkbox" id="active">
+                                <label for="active" class="custom-control-label">Active</label>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2" id="addList" style="display:none">
+                            <table id="table2" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>Value</th>
+                                        <th>#</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickModalSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+    <div class="modal fade" id="modalDeleteTable2">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">ลบข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการลบข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.clickDeleteData()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการบันทึกข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessageWarning">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">คำเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>{{m.modalMessageWarning}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/SettingResultType.js"></script>
+    <script type="text/javascript"></script>
+}

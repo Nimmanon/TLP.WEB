@@ -1,0 +1,274 @@
+﻿@{
+    ViewBag.Title = "Crimping";
+    ViewBag.IDView = "DATA-CENTER-CR-0001";
+    ViewBag.cr_mo = "menu-open";
+    ViewBag.cr_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-3 col-xl-3 d-flex justify-content-center">
+                            <div class="small-box bg-success mb-1" style="width: 200px; cursor: pointer;" ng-click="m.clickPostDataApi1(1)">
+                                <div class="inner text-center">
+                                    <h3 ng-bind="m.showData1.type1"></h3>
+                                    <p>Connect PLC</p>
+                                </div>
+                                <div class="small-box-footer">
+                                    More info <i class="fas fa-arrow-circle-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-3 col-xl-3 d-flex justify-content-center">
+                            <div class="small-box bg-secondary mb-1" style="width: 200px; cursor: pointer;" ng-click="m.clickPostDataApi1(2)">
+                                <div class="inner text-center">
+                                    <h3 ng-bind="m.showData1.type2"></h3>
+                                    <p>Not Connect PLC</p>
+                                </div>
+                                <div class="small-box-footer">
+                                    More info <i class="fas fa-arrow-circle-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-3 col-xl-3 d-flex justify-content-center">
+                            <div class="small-box bg-warning mb-1" style="width: 200px; cursor: pointer;" ng-click="m.clickPostDataApi1(3)">
+                                <div class="inner text-center">
+                                    <h3 ng-bind="m.showData1.type3"></h3>
+                                    <p>Loss 1 Hour</p>
+                                </div>
+                                <div class="small-box-footer">
+                                    More info <i class="fas fa-arrow-circle-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-6 col-md-6 col-lg-3 col-xl-3 d-flex justify-content-center">
+                            <div class="small-box bg-danger mb-1" style="width: 200px; cursor: pointer;" ng-click="m.clickPostDataApi1(4)">
+                                <div class="inner text-center">
+                                    <h3 ng-bind="m.showData1.type4"></h3>
+                                    <p>Out Of Service</p>
+                                </div>
+                                <div class="small-box-footer">
+                                    More info <i class="fas fa-arrow-circle-right"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-6 col-lg-6 col-xl-3" ng-repeat="i in m.showData2">
+            <div class="card mx-1">
+                <div class="card-body p-0" style="cursor: pointer;" ng-click="m.clickShowModal(i.machineId)">
+                    <div class="d-flex">
+                        <div class="w-50">
+                            <div class="text-center font-weight-bold" ng-style="m.cssStyle1(i.outOfService)" ng-bind="i.machineId"></div>
+                            <img class="w-100" ng-src={{m.getImage(i.machineName)}} onerror="this.src = ''" />
+                        </div>
+                        <div class="w-50" ng-style="m.cssStyle3(i.outOfService)">
+                            <div class="text-center font-weight-bold" ng-style="m.cssStyle2(i.outOfService)" ng-bind="i.machineName"></div>
+                            <div class="row">
+                                <div class="col-12 col-sm-5 col-md-12 col-lg-12">
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>STD/HR :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.stdPerHour,0)"></div>
+                                    </div>
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>หัวตัด :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.appSlot_MC,0)"></div>
+                                    </div>
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>หัวที่ 1 :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.appSlot_AF,0)"></div>
+                                    </div>
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>หัวที่ 2 :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.appSlot_AR,0)"></div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-sm-7 col-md-12 col-lg-12">
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>Plan Queue :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.planQueue,0)"></div>
+                                    </div>
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>Plan Quantity :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="m.editNumber(i.planQuantity,0)"></div>
+                                    </div>
+                                    <div class="font-weight-bold d-flex flex-wrap">
+                                        <div>Plan Time Minute :&nbsp;</div>
+                                        <div class="text-primary" ng-bind="i.planTime"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center pr-1">
+                                <div class="mr-1"><i class="fa-solid fa-sun"></i></div>
+                                <div class="w-100">
+                                    <div class="progress position-relative">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" ng-style="m.cssStyle4(i.detail.a_OEE)">
+                                            <span class="position-absolute w-100 text-dark font-weight-bold" ng-bind="m.editNumber(i.detail.a_OEE,1) + ' %'"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="d-flex align-items-center pr-1">
+                                <div class="mr-1"><i class="fa-solid fa-moon"></i></div>
+                                <div class="w-100">
+                                    <div class="progress position-relative">
+                                        <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" ng-style="m.cssStyle4(i.detail.b_OEE)">
+                                            <span class="position-absolute w-100 text-dark font-weight-bold" ng-bind="m.editNumber(i.detail.b_OEE,1) + ' %'"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalData1">
+        <div class="modal-dialog modal-xl mt-0">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Data</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 offset-xl-3 col-xl-6 col-xl-offset-3">
+                            <div class="d-flex">
+                                <div class="w-50">
+                                    <div class="text-center font-weight-bold" ng-style="m.cssStyle1(m.showData3.outOfService)" ng-bind="m.showData3.machineId"></div>
+                                    <img class="w-100" ng-src={{m.getImage(m.showData3.machineName)}} onerror="this.src = ''" />
+                                </div>
+                                <div class="w-50" ng-style="m.cssStyle3(m.showData3.outOfService)">
+                                    <div class="text-center font-weight-bold" ng-style="m.cssStyle2(m.showData3.outOfService)" ng-bind="m.showData3.machineName"></div>
+                                    <div class="row">
+                                        <div class="col-12 col-sm-5 col-md-12 col-lg-12">
+                                            <div class="font-weight-bold d-flex flex-wrap">
+                                                <div>STD/HR :&nbsp;</div>
+                                                <div class="text-primary" ng-bind="m.editNumber(m.showData3.stdPerHour,0)"></div>
+                                            </div>
+                                            <div class="font-weight-bold d-flex flex-wrap">
+                                                <div>หัวตัด :&nbsp;</div>
+                                                <div class="text-primary" ng-bind="m.editNumber(m.showData3.appSlot_MC,0)"></div>
+                                            </div>
+                                            <div class="font-weight-bold d-flex flex-wrap">
+                                                <div>หัวที่ 1 :&nbsp;</div>
+                                                <div class="text-primary" ng-bind="m.editNumber(m.showData3.appSlot_AF,0)"></div>
+                                            </div>
+                                            <div class="font-weight-bold d-flex flex-wrap">
+                                                <div>หัวที่ 2 :&nbsp;</div>
+                                                <div class="text-primary" ng-bind="m.editNumber(m.showData3.appSlot_AR,0)"></div>
+                                            </div>
+                                        </div>
+                                        @*<div class="col-12 col-sm-7 col-md-12 col-lg-12">
+                                                <div class="font-weight-bold d-flex flex-wrap">
+                                                    <div>Plan Queue :&nbsp;</div>
+                                                    <div class="text-primary" ng-bind="m.editNumber(m.showData3.planQueue,0)"></div>
+                                                </div>
+                                                <div class="font-weight-bold d-flex flex-wrap">
+                                                    <div>Plan Quantity :&nbsp;</div>
+                                                    <div class="text-primary" ng-bind="m.editNumber(m.showData3.planQuantity,0)"></div>
+                                                </div>
+                                                <div class="font-weight-bold d-flex flex-wrap">
+                                                    <div>Plan Time Minute :&nbsp;</div>
+                                                    <div class="text-primary" ng-bind="m.showData3.planTime"></div>
+                                                </div>
+                                            </div>*@
+                                    </div>
+                                    <div class="d-flex align-items-center pr-1">
+                                        <div class="mr-1"><i class="fa-solid fa-sun"></i></div>
+                                        <div class="w-100">
+                                            <div class="progress position-relative">
+                                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" ng-style="m.cssStyle4(m.showData3.detail.a_OEE)">
+                                                    <span class="position-absolute w-100 text-dark font-weight-bold" ng-bind="m.editNumber(m.showData3.detail.a_OEE,1) + ' %'"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="d-flex align-items-center pr-1">
+                                        <div class="mr-1"><i class="fa-solid fa-moon"></i></div>
+                                        <div class="w-100">
+                                            <div class="progress position-relative">
+                                                <div class="progress-bar" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" ng-style="m.cssStyle4(m.showData3.detail.b_OEE)">
+                                                    <span class="position-absolute w-100 text-dark font-weight-bold" ng-bind="m.editNumber(m.showData3.detail.b_OEE,1) + ' %'"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 offset-xl-3 col-xl-6 col-xl-offset-3 text-center">
+                            <button type="button" class="btn btn-primary m-1" name="btn1" ng-click="m.clickSunMoon(0)"><i class="fa-solid fa-sun"></i></button>
+                            <button type="button" class="btn btn-default m-1" name="btn1" ng-click="m.clickSunMoon(1)"><i class="fa-solid fa-moon"></i></button>
+                            <table class="w-100 table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th colspan="2">ปกติ</th>
+                                        <th colspan="2">OT</th>
+                                    </tr>
+                                    <tr>
+                                        <th>Target</th>
+                                        <th>Actual</th>
+                                        <th>Target</th>
+                                        <th>Actual</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td class="text-right" ng-bind="m.showData4.n_Target"></td>
+                                        <td class="text-right" ng-bind="m.showData4.n_Actual"></td>
+                                        <td class="text-right" ng-bind="m.showData4.ot_Target"></td>
+                                        <td class="text-right" ng-bind="m.showData4.ot_Actual"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-6">
+                            <div id="container1"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-6">
+                            <div id="container2"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-6">
+                            <div id="container3"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-6">
+                            <div id="container4"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                            <div id="container5"></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                            <div id="container6"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/Crimping.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

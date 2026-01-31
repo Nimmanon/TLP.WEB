@@ -1,0 +1,284 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div>
+        <page size="A4" style="font-size: 12px; padding:10mm 10mm 10mm 10mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="border-full">
+                    <div style="height:71px">
+                        <div style="text-align:left;float:left;width:15%">
+                            <img src="../Images/100-70.jpg" />
+                        </div>
+                        <div style="text-align:left;float:left;width:75%">
+                            <h4>
+                                THAI LUSTER PRODUCTS CO.,LTD.
+                            </h4>
+                        </div>
+                        <div style="text-align:right;float:left;width:10%">
+                            <h4 ng-bind="i.page + '/' + i.maxpage"></h4>
+                        </div>
+                        <div style="text-align:left;float:left;width:85%">
+                            Amata Nakorn Industrial Estate 700/151 Moo 1, T.Bankao, A.Panthong, Chonburi 20160
+                        </div>
+                        <div style="text-align:left;float:left;width:85%">
+                            Tel: (038)-21097-9 Fax: (038)-213133
+                        </div>
+                    </div>
+                    <div style="height:71px">
+                        <div style="float:left;width:100%">
+                            <h4>Bill Of Materials</h4>
+                        </div>
+                        <div style="float:left;width:33.33%">
+                            <div style="text-align:left;float:left;width:25%">Part No :</div>
+                            <div style="text-align:left;float:left;width:75%"><b ng-bind="i.productName"></b></div>
+                        </div>
+                        <div style="float: left; width: 66.67%">
+                            <div style="text-align:left;float:left;width:15%">Part Name :</div>
+                            <div style="text-align:left;float:left;width:85%"><b ng-bind="i.productDetail"></b></div>
+                        </div>
+                        <div style="float: left; width: 33.33%">
+                            <div style="text-align:left;float:left;width:35%">Drawing No :</div>
+                            <div style="text-align:left;float:left;width:65%"><b></b></div>
+                        </div>
+                        <div style="float: left; width: 33.33%">
+                            <div style="text-align:left;float:left;width:17%">Type :</div>
+                            <div style="text-align:left;float:left;width:83%"><b ng-bind="i.productId"></b></div>
+                        </div>
+                        <div style="float: left; width: 33.34%">
+                            <div style="text-align:left;float:left;width:15%">Cus :</div>
+                            <div style="text-align:left;float:left;width:85%"><b ng-bind="i.custID"></b></div>
+                        </div>
+                    </div>
+                    <div style="margin-top:5px;height:780px">
+                        <table style="width:100%;text-align:center">
+                            <thead style="border-bottom:1px solid black;border-top:1px solid black;">
+                                <tr>
+                                    <th style="text-align:center">No.</th>
+                                    <th style="text-align:center">Item</th>
+                                    <th style="text-align:center">Description</th>
+                                    <th style="text-align:center">Boi</th>
+                                    <th style="text-align:center">Group</th>
+                                    <th style="text-align:center">Qty</th>
+                                    <th style="text-align:center">Unit</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="l in i.listData">
+                                    <td style="text-align:center" ng-bind="l.no"></td>
+                                    <td style="text-align:center" ng-bind="l.productId"></td>
+                                    <td style="text-align:left" ng-bind="l.productName"></td>
+                                    <td style="text-align:center" ng-bind="l.boiCode"></td>
+                                    <td style="text-align:left" ng-bind="l.productType"></td>
+                                    <td style="text-align:right" ng-bind="l.qty"></td>
+                                    <td style="text-align:center" ng-bind="l.unit"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div style="border-top:1px solid black">
+                        <div style="margin-top: 10px">
+                            <div style="width:25%;float:left;">
+                                <div>Prepared By</div>
+                                <div style="height: 100px; border-bottom: 1px solid black; margin-left: 20px; margin-right: 20px"></div>
+                            </div>
+                            <div style="width:25%;float:left">
+                                <div>Checked By</div>
+                                <div style="height: 100px; border-bottom: 1px solid black; margin-left: 20px; margin-right: 20px"></div>
+                            </div>
+                            <div style="width:25%;float:left">
+                                <div>Re-Checked By</div>
+                                <div style="height: 100px; border-bottom: 1px solid black; margin-left: 20px; margin-right: 20px"></div>
+                            </div>
+                            <div style="width:25%;float:left">
+                                <div>Approved By</div>
+                                <div style="height: 100px; border-bottom: 1px solid black; margin-left: 20px; margin-right: 20px"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                var data = JSON.parse(id);
+                var maxLine = 42;
+                this.data = [];
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProductData/GetBomDetail/' + data.productId
+                    }).then(function successCallback(response) {
+                        var pass = true;
+                        var i = 0;
+                        var l = 0;
+                        var m = response.data.length;
+                        //var m = 50;
+                        do {
+                            var j = 0;
+                            self.data[i] = {
+                                'page': i + 1,
+                                'maxpage': 0,
+                                'productName': data.productName,
+                                'productDetail': data.productDetail,
+                                'productId': self.cutText(data.productId),
+                                'custID': data.custID,
+                                'listData': [],
+                            }
+
+                            do {
+                                self.data[i].listData[j] = {
+                                    'no': l + 1,
+                                    'productId': response.data[l].productId,
+                                    'productName': response.data[l].productName,
+                                    'boiCode': response.data[l].boiCode,
+                                    'productType': response.data[l].productType,
+                                    'qty': self.returnNumber(response.data[l].qty, 5),
+                                    'unit': response.data[l].unit,
+
+                                    //'no': l + 1,
+                                    //'productId': 'aaa',
+                                    //'productName': 'aaa',
+                                    //'boiCode': 'aaa',
+                                    //'productType': 'aaa',
+                                    //'qty': 'aaa',
+                                    //'unit': 'aaa',
+                                }
+                                j++;
+                                l++;
+                                if (l == m) {
+                                    break;
+                                }
+                            } while (j < maxLine);
+                            if (l >= m) {
+                                self.data[i].showData = true
+                                pass = false
+                            }
+                            i++;
+                        } while (pass)
+
+
+                        for (var i = 0; i < self.data.length; i++) {
+                            self.data[i].maxpage = self.data.length
+                        }
+
+                        document.getElementById("divLoading").style.display = "none";
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.cutText = function (n) {
+                    var r = ''
+                    switch (n.substr(-2)) {
+                        case '01':
+                            r = 'BOI';
+                            break;
+                        case '02':
+                            r = 'NON BOI';
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

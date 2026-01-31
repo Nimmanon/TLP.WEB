@@ -1,0 +1,662 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .b-1 {
+            border: 1px solid black;
+        }
+
+        .bt-0 {
+            border-top: 0px solid black;
+        }
+
+        .br-0 {
+            border-right: 0px solid black;
+        }
+
+        .bb-0 {
+            border-bottom: 0px solid black;
+        }
+
+        .bl-0 {
+            border-left: 0px solid black;
+        }
+
+        .bt-1 {
+            border-top: 1px solid black;
+        }
+
+        .br-1 {
+            border-right: 1px solid black;
+        }
+
+        .bb-1 {
+            border-bottom: 1px solid black;
+        }
+
+        .bl-1 {
+            border-left: 1px solid black;
+        }
+
+        .t {
+            display: table;
+        }
+
+        .tc {
+            display: table-cell;
+            vertical-align: middle;
+        }
+
+        .float-left {
+            float: left;
+        }
+
+        .bg-BW {
+            background-color: black !important;
+            color: white !important;
+        }
+
+        .bg-GW {
+            background-color: #8d8a8a !important;
+            color: white !important;
+        }
+
+        .bg-W {
+            color: white !important;
+        }
+
+        .align-left {
+            text-align: left;
+            padding-inline: 1mm;
+        }
+
+        .align-right {
+            text-align: right;
+            padding-inline: 1mm;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="loading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div style="display: none;" id="dataShow">
+        <page size="A4" class="page" style="font-size: 16px; padding:4mm 5mm 5mm 4mm" ng-repeat="i in m.data">
+            <div style="width:201mm;height:288mm">
+                <!--หัว-->
+                <div class="float-left b-1 t" style="font-size:36px;width:100%;height:50px">
+                    <u class="tc">เอกสารงาน NG แยกมาจากบ้าน</u>
+                </div>
+                <div class="float-left t" style="width:85%;height:69px">
+                    <div class="float-left b-1 tc bg-BW" style="width:15%;height:46px;font-size:30px;" ng-bind="i.groupId"></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:10%;height:23px;"><b>Item ID</b></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:32%;height:23px;" ng-bind="i.itemId"></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:11%;height:23px;"><b>Part No.</b></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:32%;height:23px;" ng-bind="i.itemName"></div>
+
+                    <div class="float-left b-1 bl-0 bt-0 tc align-left" style="width:10%;height:23px;"><b>PO</b></div>
+                    <div class="float-left b-1 bl-0 bt-0 tc align-left" style="width:25%;height:23px;" ng-bind="i.po"></div>
+                    <div class="float-left b-1 bl-0 bt-0 tc align-left" style="width:7%;height:23px;"><b>WO</b></div>
+                    <div class="float-left b-1 bl-0 bt-0 tc align-left" style="width:24%;height:23px;" ng-bind="i.productionOrder"></div>
+                    <div class="float-left b-1 bl-0 bt-0 tc align-left" style="width:9%;height:23px;"><b>จำนวน</b></div>
+                    <div class="float-left b-1 bl-0 bt-0 tc align-right" style="width:10%;height:23px;" ng-bind="i.orderQty"></div>
+                    <div class="float-left" style="width:100%;height:23px">
+                        <div class="float-left b-1 bt-0 tc align-left" style="width:25%;height:23px;"><b>เลขที่เอกสาร Ng</b></div>
+                        <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:25%;height:23px;" ng-bind="i.docIdNg"></div>
+                        <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:25%;height:23px;"><b>Quality Problem ID</b></div>
+                        <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:25%;height:23px;" ng-bind="i.docId"></div>
+                    </div>
+                </div>
+                <div class="float-left b-1 bt-0 bl-0 t" style="width:15%;height:69px;">
+                    <div class="bg-BW tc" style="font-size:36px;" ng-bind="i.fromLine"></div>
+                </div>
+                <div class="float-left t" style="width:100%;">
+                    <div class="float-left b-1 bt-0 tc align-left" style="width:21.25%;height:23px;"><b>Recieve ID</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:21.25%;height:23px;" ng-bind="i.reffRecieveDocId"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:11.85%;height:23px;"><b>Process ID</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:25%;height:23px;"><b ng-bind="i.reffProcessId"></b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:12%;height:23px;"><b>พบงาน Ng</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:8.65%;height:23px;" ng-bind="i.ngQty + ' ชุด'"></div>
+                </div>
+                <div class="float-left t" style="width:100%;">
+                    <div class="float-left b-1 bt-0 tc align-left" style="width:21.25%;height:23px;"><b>วันที่เปิดP/O</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:21.25%;height:23px;" ng-bind="i.createPurchaseDate"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:16.85%;height:23px;"><b>ค่าแรงต่อ ชม.</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:40.65%;height:23px;" ng-bind="i.priceOfOverHead_Hours  + ' บาท'"></div>
+                </div>
+                <div class="float-left b-1 bt-0 t" style="width:100%;height:69px;">
+                    <div class="float-left br-1 tc align-left" style="width:160.63px;height:69px;"><b>หมายเหตุ</b></div>
+                    <div class="float-left tc align-left" style="width:596px;height: 69px; word-wrap: break-word;" ng-bind="i.remark"></div>
+                </div>
+                <!--/หัว-->
+                <!--กลาง-->
+                <div class="float-left t" style="width:100%;height:667px;">
+                    <div ng-show="i.ngLines">
+                        <div class="float-left bg-GW b-1 bt-0" style="width:100%;height:23px"><b class="bg-W">NG</b></div>
+                        <div class="float-left t" style="width:100%;height:23px">
+                            <div class="float-left b-1 bt-0 tc" style="width:40%;height:23px;"><b>หัวข้อ NG</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:40%;height:23px;"><b>ส่งซ่อม</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px;"><b>จำนวน</b></div>
+                        </div>
+                        <div class="float-left" style="width:100%;height:23px" ng-repeat="l in i.qA_Problem_DocLine_NgLines">
+                            <div class="float-left b-1 bt-0 tc align-left" style="width:40%;height:23px;" ng-bind="l.qA_Problem_ListId"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:40%;height:23px;" ng-bind="l.fixIn"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:20%;height:23px;" ng-bind="l.detailNgQty"></div>
+                        </div>
+                    </div>
+                    <div ng-show="i.ngFines">
+                        <div class="float-left bg-GW b-1 bt-0" style="width:100%;height:23px"><b class="bg-W">วัตถุประสงค์</b></div>
+                        <div class="float-left t" style="width:100%;height:23px">
+                            <div class="float-left b-1 bt-0 tc" style="width:40%;height:23px;"><b>ประเภทปรับ</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px;"><b>ปรับราคาต่อหน่วย</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px;"><b>จำนวน</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px;"><b>รวม</b></div>
+                        </div>
+                        <div class="float-left t" style="width:100%;height:23px" ng-repeat="l in i.qA_Problem_DocLine_NgFines">
+                            <div class="float-left b-1 bt-0 tc align-left" style="width:40%;height:23px;" ng-bind="l.fineType"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:20%;height:23px;" ng-bind="l.fineUnitPrice"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:20%;height:23px;" ng-bind="l.fineQty"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:20%;height:23px;" ng-bind="l.total"></div>
+                        </div>
+                    </div>
+                    <div ng-show="i.ngTasks">
+                        <div class="float-left bg-GW b-1 bt-0" style="width:100%;height:23px"><b class="bg-W">Task</b></div>
+                        <div class="float-left t" style="width:100%;height:23px">
+                            <div class="float-left b-1 bt-0 tc" style="width:7%;height:23px;"><b>อันดับ</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:21%;height:23px;"><b>เวลาเริ่ม</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:21%;height:23px;"><b>เวลาจบ</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:14%;height:23px;"><b>รวมเวลา</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:14%;height:23px;"><b>จำนวน</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:23%;height:23px;"><b>ชื่อ</b></div>
+                        </div>
+                        <div class="float-left t" style="width:100%;height:23px" ng-repeat="l in i.qA_Problem_DocLine_NgTasks">
+                            <div class="float-left b-1 bt-0 tc" style="width:7%;height:23px;" ng-bind="l.id"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:21%;height:23px;" ng-bind="l.startTime"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:21%;height:23px;" ng-bind="l.endTime"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:14%;height:23px;" ng-bind="l.totalTime"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:14%;height:23px;" ng-bind="l.taskQty"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:23%;height:23px;" ng-bind="l.taskBy"></div>
+                        </div>
+                    </div>
+                    <div ng-show="i.ngLoss">
+                        <div class="float-left bg-GW b-1 bt-0" style="width:100%;height:23px"><b class="bg-W">เบิกย่อย</b></div>
+                        <div class="float-left t" style="width:100%;height:23px">
+                            <div class="float-left b-1 bt-0 tc" style="width:7%;height:23px;"><b>อันดับ</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:37%;height:23px;"><b>รายการที่เบิก</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:13%;height:23px;"><b>ราคา</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:10%;height:23px;"><b>จำนวน</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:15%;height:23px;"><b>จำนวนเงิน</b></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc" style="width:18%;height:23px;"><b>หมายเหตุ</b></div>
+                        </div>
+                        <div class="float-left t" style="width:100%;height:23px" ng-repeat="l in i.qA_Problem_DocLine_NgLoss">
+                            <div class="float-left b-1 bt-0 tc" style="width:7%;height:23px;" ng-bind="l.index"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:37%;height:23px;" ng-bind="l.matName"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:13%;height:23px;" ng-bind="l.editPrice"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:10%;height:23px;" ng-bind="l.qty"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:15%;height:23px;" ng-bind="l.totalPrice"></div>
+                            <div class="float-left b-1 bt-0 bl-0 tc align-left" style="width:18%;height:23px;" ng-bind="l.remark"></div>
+                        </div>
+                    </div>
+                </div>
+                <!--/กลาง-->
+                <!--ท้าย-->
+                <div class="float-left t" style="width:100%;height:23px">
+                    <div class="float-left b-1 tc align-left" style="width:17%;height:23px"><b>ค่าแรง</b></div>
+                    <div class="float-left b-1 bl-0 tc align-right" style="width:15%;height:23px" ng-bind="i.totalServicelCost"></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:21%;height:23px"><b>รวมค่า Mat สูญเสีย</b></div>
+                    <div class="float-left b-1 bl-0 tc align-right" style="width:15%;height:23px" ng-bind="i.totalMaterialCost"></div>
+                    <div class="float-left b-1 bl-0 tc align-left" style="width:16%;height:23px"><b>รวมค่าปรับ</b></div>
+                    <div class="float-left b-1 bl-0 tc align-right" style="width:16%;height:23px" ng-bind="i.totalfineCost"></div>
+                </div>
+                <div class="float-left t" style="width:100%;height:23px">
+                    <div class="float-left b-1 bt-0 tc align-right" style="width:84%;height:23px"><b>ค่าแรงรวมมูลค่าสูญเสียทั้งหมด</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc align-right" style="width:16%;height:23px"><b ng-bind="i.totalSummarize"></b></div>
+                </div>
+                <div class="float-left t" style="width:100%;height:115px">
+                    <div class="float-left b-1 bt-0 tc" style="width:20%;height:23px"><b>ผู้ซ่อมแซม (PD)</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px"><b>ผู้ตรวจสอบ (PD)</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px"><b>กลุ่มรับทราบ</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px"><b>ผู้ตรวจสอบ (QA)</b></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:23px"><b>ผู้อนุมัติ</b></div>
+
+                    <div class="float-left b-1 bt-0 tc" style="width:20%;height:92px"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:92px"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:92px"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:92px"></div>
+                    <div class="float-left b-1 bt-0 bl-0 tc" style="width:20%;height:92px"></div>
+
+
+                </div>
+                <div class="float-left" style="width:100%;height:26px;text-align:right;">
+                    หน้า {{i.page}} / {{i.maxpage}}
+                </div>
+                <!--/ท้าย-->
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="../js/angular/underscore.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                var data = JSON.parse(id);
+                var maxLines = 28;//s0e28
+                var getDataApi1 = [];
+                var getDataApi2 = [];
+                var getDataApi3 = [];
+                this.data = [];
+
+                this.getDataApi1 = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProblemNg/GetQA_Problem_Loss/' + data.id,
+                    }).then(function successCallback(response) {
+                        getDataApi1 = [];
+                        getDataApi1 = response.data
+                        self.getDataApi2();
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.getDataApi2 = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProblemNg/GetQA_Problem_Nglist'
+                    }).then(function successCallback(response) {
+                        getDataApi2 = [];
+                        getDataApi2 = response.data
+                        self.getDataApi3();
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.getDataApi3 = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/ProblemNg/GetQA_Problem_Ng/' + data.id,
+                    }).then(function successCallback(response) {
+                        getDataApi3 = [];
+                        getDataApi3 = response.data
+                        self.editDataShow();
+                        document.getElementById("dataShow").style.display = "block";
+                        document.getElementById("loading").style.display = "none";
+                        setTimeout(function () { window.print(); }, 2000);
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.editDataShow = function () {
+                    var sLines = 2;
+                    var n1 = self.data.length;
+                    var ns1 = 0;
+                    var ns2 = 0;
+                    var ns3 = 0;
+                    var ns4 = 0;
+                    var nss = 0;
+
+                    var ne1 = getDataApi3.qA_Problem_DocLine_NgLines.length;
+                    var ne2 = getDataApi3.qA_Problem_DocLine_NgFines.length
+                    var ne3 = getDataApi3.qA_Problem_DocLine_NgTasks.length;
+                    var ne4 = getDataApi1.length;
+                    var nsa = ne1 + ne2 + ne3 + ne4;
+
+                    self.data[n1] = {
+                        'groupId': getDataApi3.groupId,
+                        'itemId': getDataApi3.itemId,
+                        'itemName': getDataApi3.itemName,
+                        'po': getDataApi3.po,
+                        'productionOrder': getDataApi3.productionOrder,
+                        'docIdNg': getDataApi3.docId,
+                        'docId': data.DocId,
+                        'reffRecieveDocId': data.ReffRecieveDocId,
+                        'reffProcessId': data.ReffProcessId,
+                        'fromLine': getDataApi3.fromLine,
+                        'ngQty': returnNumber(getDataApi3.ngQty, 7),
+                        'priceOfOverHead_Hours': returnNumber(getDataApi3.priceOfOverHead_Hours, 7),
+                        'orderQty': returnNumber(getDataApi3.orderQty, 7),
+                        'createPurchaseDate': returnDate(getDataApi3.createPurchaseDate, 0),
+                        'remark': getDataApi3.remark,
+                        'totalServicelCost': '-',//self.returnNumber(response.data.totalServicelCost, 1) +  ' บาท',
+                        'totalMaterialCost': '-',//self.returnNumber(response.data.totalMaterialCost, 1) +  ' บาท',
+                        'totalfineCost': '-',//self.returnNumber(response.data.totalfineCost, 1) +  ' บาท',
+                        'totalSummarize': '-',//self.returnNumber(response.data.totalSummarize, 1) +  ' บาท',
+                        'page': 0,
+                        'maxpage': 0,
+                        'qA_Problem_DocLine_NgLines': [],
+                        'qA_Problem_DocLine_NgFines': [],
+                        'qA_Problem_DocLine_NgTasks': [],
+                        'qA_Problem_DocLine_NgLoss': [],
+                        'ngLines': false,
+                        'ngFines': false,
+                        'ngTasks': false,
+                        'ngLoss': false,
+                    }
+                    var a1 = true;
+                    var a2 = true;
+                    var a3 = true;
+                    var a4 = true;
+                    do {
+                        if (ns1 != ne1) {
+                            var l = self.data[n1].qA_Problem_DocLine_NgLines.length;
+                            self.data[n1].ngLines = true;
+                            self.data[n1].qA_Problem_DocLine_NgLines[l] = {
+                                'qA_Problem_ListId': self.returnData(getDataApi3.qA_Problem_DocLine_NgLines[ns1].qA_Problem_ListId, 't1-1'),
+                                'fixIn': self.returnData(getDataApi3.qA_Problem_DocLine_NgLines[ns1].fixIn, 't1-2'),
+                                'detailNgQty': returnNumber(getDataApi3.qA_Problem_DocLine_NgLines[ns1].detailNgQty, 7) + ' ชุด',
+                            }
+                            ns1++;
+                            nss++;
+                        } else {
+                            a1 = false;
+                        }
+                        if (nss < nsa) {
+                            sLines++;
+                            if (sLines > maxLines) {
+                                n1 = self.data.length
+                                sLines = 2;
+                                self.data[n1] = {
+                                    'groupId': getDataApi3.groupId,
+                                    'itemId': getDataApi3.itemId,
+                                    'itemName': getDataApi3.itemName,
+                                    'po': getDataApi3.po,
+                                    'productionOrder': getDataApi3.productionOrder,
+                                    'docIdNg': getDataApi3.docId,
+                                    'docId': data.DocId,
+                                    'reffRecieveDocId': data.ReffRecieveDocId,
+                                    'reffProcessId': data.ReffProcessId,
+                                    'fromLine': getDataApi3.fromLine,
+                                    'ngQty': returnNumber(getDataApi3.ngQty, 7),
+                                    'priceOfOverHead_Hours': returnNumber(getDataApi3.priceOfOverHead_Hours, 7),
+                                    'orderQty': returnNumber(getDataApi3.orderQty, 7),
+                                    'createPurchaseDate': returnDate(getDataApi3.createPurchaseDate, 0),
+                                    'remark': getDataApi3.remark,
+                                    'totalServicelCost': '-',//self.returnNumber(response.data.totalServicelCost, 1) +  ' บาท',
+                                    'totalMaterialCost': '-',//self.returnNumber(response.data.totalMaterialCost, 1) +  ' บาท',
+                                    'totalfineCost': '-',//self.returnNumber(response.data.totalfineCost, 1) +  ' บาท',
+                                    'totalSummarize': '-',//self.returnNumber(response.data.totalSummarize, 1) +  ' บาท',
+                                    'page': 0,
+                                    'maxpage': 0,
+                                    'qA_Problem_DocLine_NgLines': [],
+                                    'qA_Problem_DocLine_NgFines': [],
+                                    'qA_Problem_DocLine_NgTasks': [],
+                                    'qA_Problem_DocLine_NgLoss': [],
+                                    'ngLines': false,
+                                    'ngFines': false,
+                                    'ngTasks': false,
+                                    'ngLoss': false,
+                                }
+                            }
+                        }
+                    } while (a1);
+                    sLines++;
+                    do {
+                        if (ns2 < ne2) {
+                            var l = self.data[n1].qA_Problem_DocLine_NgFines.length;
+                            self.data[n1].ngFines = true;
+                            self.data[n1].qA_Problem_DocLine_NgFines[l] = {
+                                'fineType': self.returnData(getDataApi3.qA_Problem_DocLine_NgFines[ns2].fineType, 't2-1'),
+                                'fineUnitPrice': returnNumber(getDataApi3.qA_Problem_DocLine_NgFines[ns2].fineUnitPrice, 7) + ' บาท',
+                                'fineQty': returnNumber(getDataApi3.qA_Problem_DocLine_NgFines[ns2].fineQty, 0) + ' ชุด',
+                                'total': returnNumber(getDataApi3.qA_Problem_DocLine_NgFines[n].total, 7) + ' บาท',
+                            }
+                            ns2++;
+                            nss++;
+                        } else {
+                            a2 = false;
+                        }
+                        if (nss < nsa) {
+                            sLines++;
+                            if (sLines > maxLines) {
+                                n1 = self.data.length
+                                sLines = 2;
+                                self.data[n1] = {
+                                    'groupId': getDataApi3.groupId,
+                                    'itemId': getDataApi3.itemId,
+                                    'itemName': getDataApi3.itemName,
+                                    'po': getDataApi3.po,
+                                    'productionOrder': getDataApi3.productionOrder,
+                                    'docIdNg': getDataApi3.docId,
+                                    'docId': data.DocId,
+                                    'reffRecieveDocId': data.ReffRecieveDocId,
+                                    'reffProcessId': data.ReffProcessId,
+                                    'fromLine': getDataApi3.fromLine,
+                                    'ngQty': returnNumber(getDataApi3.ngQty, 7),
+                                    'priceOfOverHead_Hours': returnNumber(getDataApi3.priceOfOverHead_Hours, 7),
+                                    'orderQty': returnNumber(getDataApi3.orderQty, 7),
+                                    'createPurchaseDate': returnDate(getDataApi3.createPurchaseDate, 0),
+                                    'remark': getDataApi3.remark,
+                                    'totalServicelCost': '-',//self.returnNumber(response.data.totalServicelCost, 1) +  ' บาท',
+                                    'totalMaterialCost': '-',//self.returnNumber(response.data.totalMaterialCost, 1) +  ' บาท',
+                                    'totalfineCost': '-',//self.returnNumber(response.data.totalfineCost, 1) +  ' บาท',
+                                    'totalSummarize': '-',//self.returnNumber(response.data.totalSummarize, 1) +  ' บาท',
+                                    'page': 0,
+                                    'maxpage': 0,
+                                    'qA_Problem_DocLine_NgLines': [],
+                                    'qA_Problem_DocLine_NgFines': [],
+                                    'qA_Problem_DocLine_NgTasks': [],
+                                    'qA_Problem_DocLine_NgLoss': [],
+                                    'ngLines': false,
+                                    'ngFines': false,
+                                    'ngTasks': false,
+                                    'ngLoss': false,
+                                }
+                            }
+                        }
+                    } while (a2);
+                    sLines++;
+                    do {
+                        if (ns3 < ne3) {
+                            var l = self.data[n1].qA_Problem_DocLine_NgTasks.length;
+                            self.data[n1].ngTasks = true;
+                            self.data[n1].qA_Problem_DocLine_NgTasks[l] = {
+                                'id': ns3 + 1,
+                                'startTime': returnDate(getDataApi3.qA_Problem_DocLine_NgTasks[ns3].startTime, 4),
+                                'endTime': returnDate(getDataApi3.qA_Problem_DocLine_NgTasks[ns3].endTime, 4),
+                                'totalTime': returnNumber(getDataApi3.qA_Problem_DocLine_NgTasks[ns3].totalTime, 7) + ' นาที',
+                                'taskQty': returnNumber(getDataApi3.qA_Problem_DocLine_NgTasks[ns3].taskQty, 7) + ' ชุด',
+                                'taskBy': getDataApi3.qA_Problem_DocLine_NgTasks[ns3].taskBy,
+                            }
+                            ns3++;
+                            nss++;
+                        } else {
+                            a3 = false;
+                        }
+                        if (nss < nsa) {
+                            sLines++;
+                            if (sLines > maxLines) {
+                                n1 = self.data.length
+                                sLines = 2;
+                                self.data[n1] = {
+                                    'groupId': getDataApi3.groupId,
+                                    'itemId': getDataApi3.itemId,
+                                    'itemName': getDataApi3.itemName,
+                                    'po': getDataApi3.po,
+                                    'productionOrder': getDataApi3.productionOrder,
+                                    'docIdNg': getDataApi3.docId,
+                                    'docId': data.DocId,
+                                    'reffRecieveDocId': data.ReffRecieveDocId,
+                                    'reffProcessId': data.ReffProcessId,
+                                    'fromLine': getDataApi3.fromLine,
+                                    'ngQty': returnNumber(getDataApi3.ngQty, 7),
+                                    'priceOfOverHead_Hours': returnNumber(getDataApi3.priceOfOverHead_Hours, 7),
+                                    'orderQty': returnNumber(getDataApi3.orderQty, 7),
+                                    'createPurchaseDate': returnDate(getDataApi3.createPurchaseDate, 0),
+                                    'remark': getDataApi3.remark,
+                                    'totalServicelCost': '-',//self.returnNumber(response.data.totalServicelCost, 1) +  ' บาท',
+                                    'totalMaterialCost': '-',//self.returnNumber(response.data.totalMaterialCost, 1) +  ' บาท',
+                                    'totalfineCost': '-',//self.returnNumber(response.data.totalfineCost, 1) +  ' บาท',
+                                    'totalSummarize': '-',//self.returnNumber(response.data.totalSummarize, 1) +  ' บาท',
+                                    'page': 0,
+                                    'maxpage': 0,
+                                    'qA_Problem_DocLine_NgLines': [],
+                                    'qA_Problem_DocLine_NgFines': [],
+                                    'qA_Problem_DocLine_NgTasks': [],
+                                    'qA_Problem_DocLine_NgLoss': [],
+                                    'ngLines': false,
+                                    'ngFines': false,
+                                    'ngTasks': false,
+                                    'ngLoss': false,
+                                }
+                            }
+                        }
+                    } while (a3);
+                    sLines++;
+                    do {
+                        if (ns4 < ne4) {
+                            var l = self.data[n1].qA_Problem_DocLine_NgLoss.length;
+                            self.data[n1].ngLoss = true;
+                            self.data[n1].qA_Problem_DocLine_NgLoss[l] = {
+                                'index': ns4 + 1,
+                                'matName': getDataApi1[ns4].matName,
+                                'editPrice': returnNumber(getDataApi1[ns4].editPrice, 7) + ' บาท',
+                                'qty': returnNumber(getDataApi1[ns4].qty, 7),
+                                'totalPrice': returnNumber(getDataApi1[ns4].totalPrice, 7) + ' บาท',
+                                'remark': getDataApi1[ns4].remark,
+                            }
+                            ns4++;
+                            nss++;
+                        } else {
+                            a4 = false;
+                        }
+                        if (nss < nsa) {
+                            sLines++;
+                            if (sLines > maxLines) {
+                                n1 = self.data.length
+                                sLines = 2;
+                                self.data[n1] = {
+                                    'groupId': getDataApi3.groupId,
+                                    'itemId': getDataApi3.itemId,
+                                    'itemName': getDataApi3.itemName,
+                                    'po': getDataApi3.po,
+                                    'productionOrder': getDataApi3.productionOrder,
+                                    'docIdNg': getDataApi3.docId,
+                                    'docId': data.DocId,
+                                    'reffRecieveDocId': data.ReffRecieveDocId,
+                                    'reffProcessId': data.ReffProcessId,
+                                    'fromLine': getDataApi3.fromLine,
+                                    'ngQty': returnNumber(getDataApi3.ngQty, 7),
+                                    'priceOfOverHead_Hours': returnNumber(getDataApi3.priceOfOverHead_Hours, 7),
+                                    'orderQty': returnNumber(getDataApi3.orderQty, 7),
+                                    'createPurchaseDate': returnDate(getDataApi3.createPurchaseDate, 0),
+                                    'remark': getDataApi3.remark,
+                                    'totalServicelCost': '-',//self.returnNumber(response.data.totalServicelCost, 1) +  ' บาท',
+                                    'totalMaterialCost': '-',//self.returnNumber(response.data.totalMaterialCost, 1) +  ' บาท',
+                                    'totalfineCost': '-',//self.returnNumber(response.data.totalfineCost, 1) +  ' บาท',
+                                    'totalSummarize': '-',//self.returnNumber(response.data.totalSummarize, 1) +  ' บาท',
+                                    'page': 0,
+                                    'maxpage': 0,
+                                    'qA_Problem_DocLine_NgLines': [],
+                                    'qA_Problem_DocLine_NgFines': [],
+                                    'qA_Problem_DocLine_NgTasks': [],
+                                    'qA_Problem_DocLine_NgLoss': [],
+                                    'ngLines': false,
+                                    'ngFines': false,
+                                    'ngTasks': false,
+                                    'ngLoss': false,
+                                }
+                            }
+                        }
+                    } while (a4);
+                    for (var i = 0; i < self.data.length; i++) {
+                        self.data[i].page = i + 1;
+                        self.data[i].maxpage = self.data.length;
+                        if (i == (self.data.length - 1)) {
+                            self.data[i].totalServicelCost = returnNumber(getDataApi3.totalServicelCost, 1) + ' บาท';
+                            self.data[i].totalMaterialCost = returnNumber(getDataApi3.totalMaterialCost, 1) + ' บาท';
+                            self.data[i].totalfineCost = returnNumber(getDataApi3.totalfineCost, 1) + ' บาท';
+                            self.data[i].totalSummarize = returnNumber(getDataApi3.totalSummarize, 1) + ' บาท';
+                        }
+                    }
+                }
+
+                this.returnData = function (d, t) {
+                    r = '';
+                    switch (t) {
+                        case 't1-1':
+                            var n = _.where(getDataApi2, { id: d });
+                            r = n[0].problemName;
+                            break;
+                        case 't1-2':
+                            switch (d) {
+                                case 1:
+                                    r = 'ซ่อมในไลน์'
+                                    break;
+                                case 2:
+                                    r = 'คืนกลุ่ม'
+                                    break;
+                            }
+                            break;
+                        case 't2-1':
+                            switch (d) {
+                                case 1:
+                                    r = 'เบี้ยปรับ'
+                                    break;
+                                case 2:
+                                    r = 'ส่วนลดเบี้ยปรับ'
+                                    break;
+                                case 3:
+                                    r = 'หยอดกาว'
+                                    break;
+                                case 4:
+                                    r = 'แคะ Housing'
+                                    break;
+                                case 5:
+                                    r = 'งานเปียกน้ำ'
+                                    break;
+                                case 6:
+                                    r = 'มีเส้นผมติดกับชิ้นงาน'
+                                    break;
+                                case 7:
+                                    r = 'มีสิ่งแปลกปลอม และอื่นๆ ติดมากับชิ้นงาน'
+                                    break;
+                            }
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getDataApi1();
+            }]);
+    </script>
+</body>
+</html>

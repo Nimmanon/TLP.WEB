@@ -1,0 +1,242 @@
+﻿@{
+    ViewBag.Title = "Import Excel";
+    ViewBag.IDView = "DATA-CENTER-PN-0101";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_1 = "menu-open";
+    ViewBag.pn_a_1 = "active";
+    ViewBag.pn_0101 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 12px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                        <div class="input-group">
+                            <div class="custom-file mr-2">
+                                <input type="file" class="custom-file-input" id="inputFile" accept=".xlsx">
+                                <label class="custom-file-label" for="customFile" id="labelFile">กรุณาเลือกไฟล์</label>
+                            </div>
+                            <a type="button" class="btn btn-primary" href="~/Excel/Tag_Template.xlsx" download>Template</a>
+                        </div>
+                    </div>
+                    <div class="offset-9 offset-sm-9 offset-md-9 offset-lg-9 offset-xl-9"></div>
+                    <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-2">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Remark</span>
+                            </div>
+                            <input type="text" class="form-control" placeholder="Remark" ng-model="m.data.remark">
+                        </div>
+                    </div>
+                    <div class="offset-9 offset-sm-9 offset-md-9 offset-lg-9 offset-xl-9 mt-2"></div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Id</th>
+                                    <th>Status</th>
+                                    <th>Customer</th>
+                                    <th>Prod YYYYMM</th>
+                                    <th>Prod Order ID</th>
+                                    <th>Sale Order ID</th>
+                                    <th>Cust Order</th>
+                                    <th>Cust Product ID</th>
+                                    <th>Cust Product Detail</th>
+                                    <th>Sap Product ID</th>
+                                    <th>Sap Product Description</th>
+                                    <th>Product Type</th>
+                                    <th>Customer Seq</th>
+                                    <th>Line</th>
+                                    <th>Shop</th>
+                                    <th>Unique Remark</th>
+                                    <th>Lot Qty</th>
+                                    <th>Request Qty</th>
+                                    <th>Unit Pack</th>
+                                    <th>Full Pack</th>
+                                    <th>Remain Pack</th>
+                                    <th>Sum Pack</th>
+                                    <th>Due Date</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNotRemark">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>กรุณาระบุ Remark</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="modal fade" id="modalWarningMessage">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p ng-repeat="x in m.warningMessage" ng-bind="x"></p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+@*    <div class="modal fade" id="modalSuccess">
+        <div class="modal-dialog">
+            <div class="modal-content bg-success">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึก</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>บันทึกข้อมูลเสร็จแล้ว</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@*    <div class="modal fade" id="modalError">
+        <div class="modal-dialog">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">พบปัญหา</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>{{m.body}}</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+@*    <div class="modal fade" id="modalErrorf">
+        <div class="modal-dialog">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">พบปัญหา</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <p>เลือกไฟล์หรือข้อมูลไฟล์ไม่ถูกต้อง</p>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white;color:black">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-dismiss="modal">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>*@
+
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/ImportExcel.js"></script>
+    <script src="~/js/xlsx/jszip.js"></script>
+    <script src="~/js/xlsx/xlsx.js"></script>
+    <script type="text/javascript"></script>
+}

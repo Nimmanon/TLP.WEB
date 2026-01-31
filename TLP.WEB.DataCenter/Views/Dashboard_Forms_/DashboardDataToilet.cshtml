@@ -1,0 +1,179 @@
+﻿@{
+    ViewBag.Title = "Dashboard Data Toilet";
+    ViewBag.IDView = "DATA-CENTER-DB-0001";
+    ViewBag.db_mo = "menu-open";
+    ViewBag.db_a = "active";
+    ViewBag.db_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .progress {
+        position: relative;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+    table.dataTable thead th, table.dataTable tbody td {
+        vertical-align: middle
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4 mb-1">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:70px">แผนก</span>
+                            </div>
+                            <select class="form-control" ng-model="m.selectItem" ng-options="item as item.text for item in m.items">
+                            </select>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4 mb-1">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:70px">วันที่</span>
+                            </div>
+                            <input type="text" class="form-control float-right" id="dateTimeToilet">
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mb-1">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:70px">%</span>
+                            </div>
+                            <input type="text" class="form-control" value="5" id="percent">
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-1">
+                        <div class="input-group">
+                            <button type="button" class="btn btn-primary" ng-click="m.getDataDashboardDataToilet()">Go</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div id="container1" style="margin: 0 auto "></div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div id="container2" style="margin: 0 auto "></div>
+                    </div>
+                    <div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4">
+                        <div id="container3" style="margin: 0 auto "></div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>รหัส</th>
+                                    <th>ชื่อพนักงาน</th>
+                                    <th>แผนก</th>
+                                    <th>หน่วย</th>
+                                    <th>เวลาทำงานทั้งหมด(ชั่วโมง)</th>
+                                    <th>คิดเป็น %</th>
+                                    <th>เวลาเข้าห้องน้ำ(ชั่วโมง)</th>
+                                    <th>E/U/P</th>
+                                    <th>ใช้งานเป็น %</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-xl">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content  bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">รหัสพนักงาน {{m.modalUserToilet.Id}} ชื่อพนักงาน {{m.modalUserToilet.Name}}</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                            <div id="container4" style="margin: 0 auto "></div>
+                        </div>
+                        <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                            <div id="container5" style="margin: 0 auto "></div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <td>ห้องน้ำที่ใช้งาน</td>
+                                        <td>เวลาเข้า</td>
+                                        <td>เวลาออก</td>
+                                        <td>เข้าเวลาทำงาน(นาที)</td>
+                                        <td>เข้าเวลาพัก(นาที)</td>
+                                        <td>#</td>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modal-Error">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>{{m.modalMessage}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Dashboard_Forms_/DashboardDataToilet.js"></script>
+    <script type="text/javascript"></script>
+}
+
+

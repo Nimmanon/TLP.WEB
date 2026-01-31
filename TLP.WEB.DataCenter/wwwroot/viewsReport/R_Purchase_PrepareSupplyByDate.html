@@ -1,0 +1,265 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .dsiFlex {
+            display: flex;
+            flex-wrap: wrap;
+            margin-top: 2mm;
+        }
+
+        .posRelative {
+            position: relative;
+        }
+
+        table, td, th {
+            border: 0.25mm solid black;
+            padding: 0.5mm;
+        }
+
+        table, th {
+            text-align: center;
+        }
+
+        table, td {
+            border-top: 0mm dashed black;
+            border-bottom: 0mm dashed black;
+        }
+
+            table tbody {
+                border-bottom: 0.25mm solid black;
+            }
+
+        .b-bottom {
+            border-bottom: 0.25mm dashed black;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div id="divShow" style="display:none">
+        <!--loop Data-->
+        <page size="A4" style="font-size:12px;padding:10mm 15mm 10mm 15mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:45mm;text-align:left"><p style="font-weight:bold;font-size:14px">ใบจัด Material ประกอบ</p></div>
+                    <div class="posRelative" style="width:115mm;text-align:left" ng-bind="'Request Start Date : ' + i.requestStartDateTime"></div>
+                    <div class="posRelative" style="width:20mm;text-align:right" ng-bind="i.page +' of ' + i.maxpage"></div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:45mm;">
+                        <div style="font-size:8px;text-align:right">ใช้ยิงในกระบวนการจัด Mat --></div>
+                        <div style="text-align:left;margin-top:2mm;" ng-bind="'Production Order ID : ' + i.productionOrderID"></div>
+                    </div>
+                    <div class="posRelative" style="width:85mm;text-align:left">
+                        <io-barcode code="{{ i.barCode }}" type="{{ m.type }}" options="r.options" style="height: 10mm;"></io-barcode>
+                    </div>
+                    <div class="posRelative" style="width:50mm;text-align:right">
+                        <h1 style="margin:0px" ng-bind="i.groupOS"></h1>
+                    </div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:20mm;text-align:left">Customer :</div>
+                    <div class="posRelative" style="width:40mm;text-align:left" ng-bind="i.customer"></div>
+                    <div class="posRelative" style="width:25mm;text-align:left">Relation ID :</div>
+                    <div class="posRelative" style="width:40mm;text-align:left" ng-bind="i.keyRelation"></div>
+                    <div class="posRelative" style="width:12mm;text-align:left">Planed :</div>
+                    <div class="posRelative" style="width:43mm;text-align:left" ng-bind="i.planedQty + ' Qty'"></div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:20mm;text-align:left">Product ID :</div>
+                    <div class="posRelative" style="width:40mm;text-align:left" ng-bind="i.productID"></div>
+                    <div class="posRelative" style="width:27mm;text-align:left">Product Name :</div>
+                    <div class="posRelative" style="width:93mm;text-align:left" ng-bind="i.productName"></div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:180mm;text-align:left;height:207mm">
+                        <table style="width: 100%; font-size: 10px; ">
+                            <thead>
+                                <tr>
+                                    <th>Row</th>
+                                    <th>Category</th>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Planned</th>
+                                    <th>Prepare</th>
+                                    <th>Packing</th>
+                                    <th>Uom</th>
+                                    <th>PP</th>
+                                    <th>AS</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr ng-repeat="l in i.matSupply" ng-class="l.line == true ? 'b-bottom' :''">
+                                    <td ng-bind="l.index == '' ? '&nbsp;' : l.index"></td>
+                                    <td style="text-align:left;padding-left:1mm" ng-bind="l.inputProductCategoryName == '' ? '&nbsp;' : l.inputProductCategoryName"></td>
+                                    <td style="text-align:left;padding-left:1mm" ng-bind="l.inputProduct == '' ? '&nbsp;' : l.inputProduct"></td>
+                                    <td style="text-align:left;padding-left:1mm" ng-bind="l.inputProductName == '' ? '&nbsp;' : l.inputProductName" ng-style="l.index != '' ? '' : {'font-weight':'bold'}"></td>
+                                    <td style="text-align:right;padding-right:1mm" ng-bind="l.plannedQty == '' ? '&nbsp;' : l.plannedQty"></td>
+                                    <td style="text-align:right;padding-right:1mm"><b ng-bind="l.preparePacking == '' ? '&nbsp;' : l.preparePacking"></b></td>
+                                    <td style="text-align:right;padding-right:1mm"><b ng-bind="l.packing == '' ? '&nbsp;' : l.packing"></b></td>
+                                    <td ng-bind="l.plannedUom == '' ? '&nbsp;' : l.plannedUom"></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="dsiFlex" style="margin-top:10mm">
+                    <div class="posRelative" style="width:36mm;text-align:center">(______________)</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">(______________)</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">(______________)</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">(______________)</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">(______________)</div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:36mm;text-align:center">____/____/_______</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">____/____/_______</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">____/____/_______</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">____/____/_______</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">____/____/_______</div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:36mm;text-align:center">QA ตรวจสอบ</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">PP จับชุด</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">MAT ครบ</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">ผู้ออกเอกสาร</div>
+                    <div class="posRelative" style="width:36mm;text-align:center">ผู้รับงาน</div>
+                </div>
+                <div class="dsiFlex">
+                    <div class="posRelative" style="width:45mm;text-align:left;height:50px;display:flex;align-items:flex-end;"><div ng-bind="i.dateTime"></div></div>
+                    <div class="posRelative" style="width:120mm;text-align:right;height:50px;font-size:8px;display:flex;align-items:flex-end;justify-content:flex-end;"><div>ใช้ยิงในกระบวนการตัด Supply --></div></div>
+                    <div class="posRelative" style="width:15mm;text-align:right">
+                        <qr text="i.qr" correction-level="L" type-number="0" size="50" image="true"></qr>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                var max = 46;
+                this.type = 'CODE128B'
+                this.data = [];
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/PrepareSupply/GetSupplySumProductionOrder_ByDate/' + id,
+                    }).then(function successCallback(response) {
+                        var r = 0
+                        for (var y = 0; y < response.data.length; y++) {
+                            var dataList = [];
+                            for (var i = 0; i < response.data[y].matSupply.length; i++) {
+                                dataList[dataList.length] = {
+                                    'index': i + 1,
+                                    'inputProductCategoryName': response.data[y].matSupply[i].inputProductCategoryName,
+                                    'inputProduct': response.data[y].matSupply[i].inputProduct,
+                                    'inputProductName': response.data[y].matSupply[i].inputProductName,
+                                    'plannedQty': response.data[y].matSupply[i].plannedQty,
+                                    'preparePacking': '',
+                                    'packing': '',
+                                    'plannedUom': response.data[y].matSupply[i].plannedUom,
+                                    'line': response.data[y].matSupply[i].tagPacking.length == 0 ? true : false,
+                                }
+                                for (var l = 0; l < response.data[y].matSupply[i].tagPacking.length; l++) {
+                                    dataList[dataList.length] = {
+                                        'index': '',
+                                        'inputProductCategoryName': '',
+                                        'inputProduct': '',
+                                        'inputProductName': '- ' + response.data[y].matSupply[i].tagPacking[l].toShelf,
+                                        'plannedQty': '',
+                                        'preparePacking': response.data[y].matSupply[i].tagPacking[l].preparePacking,
+                                        'packing': response.data[y].matSupply[i].tagPacking[l].packing,
+                                        'plannedUom': '',
+                                        'line': l == (response.data[y].matSupply[i].tagPacking.length - 1) ? true : false,
+                                    }
+                                }
+                            }
+                            var pass = true;
+                            var n = dataList.length;
+                            var m = 0;
+                            var page = 1;
+                            do {
+                                self.data[r] = {
+                                    'page': page,
+                                    'maxpage': 1,
+                                    'requestStartDateTime': returnDate(response.data[0].requestStartDateTime, 4),
+                                    'productionOrderID': response.data[y].productionOrderID,
+                                    'barCode': response.data[y].barCode,
+                                    'customer': response.data[y].customer,
+                                    'keyRelation': response.data[y].keyRelation,
+                                    'planedQty': response.data[y].planedQty,
+                                    'productID': response.data[y].productID,
+                                    'productName': response.data[0].productName,
+                                    'qr': response.data[y].qr.toString(),
+                                    'groupOS': response.data[y].groupOS,
+                                    'dateTime': returnDate(new Date(), 4),
+                                    'matSupply': [],
+                                }
+                                var j = 0;
+                                do {
+                                    if (m < n) {
+                                        self.data[r].matSupply[j] = dataList[m];
+                                    }
+                                    m++;
+                                    j++;
+                                } while (j < max)
+                                r++;
+                                page++;
+                                if (m >= n) {
+                                    pass = false;
+                                }
+                            } while (pass);
+                            if ((page-1) != 1) {
+                                var l = r - page;
+                                for (var o = l; o < r; o++) {
+                                    self.data[o].maxpage = page -1;
+                                }
+                            }
+                        }
+                        document.getElementById("divLoading").style.display = "none";
+                        document.getElementById("divShow").style.display = "block";
+                    }, function (response) {
+                        console.log(response)
+                    });
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

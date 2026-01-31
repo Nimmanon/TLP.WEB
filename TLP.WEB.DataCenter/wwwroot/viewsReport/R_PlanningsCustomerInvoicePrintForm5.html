@@ -1,0 +1,429 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        .dsiFlex {
+            display: flex;
+            flex-wrap: wrap;
+        }
+
+        .posRelative {
+            position: relative;
+        }
+
+        table, td, th {
+            border: 0.25mm solid black;
+            padding: 0.5mm;
+        }
+
+        table, th {
+            text-align: center;
+        }
+
+        table, td {
+            border-top: 0mm solid black;
+            border-bottom: 0mm solid black;
+        }
+
+        table, tfoot th {
+            font-weight: UNSET;
+        }
+
+        .bf {
+            border: 0.5mm solid black;
+        }
+
+        .bnl {
+            border: 0.5mm solid black;
+            border-left: 0mm solid black;
+        }
+
+        .bnt {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+        }
+
+        .bnb {
+            border: 0.5mm solid black;
+            border-bottom: 0mm solid black;
+        }
+
+        .bnr {
+            border: 0.5mm solid black;
+            border-right: 0mm solid black;
+        }
+
+        .bntl {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-left: 0mm solid black;
+        }
+
+        .bntb {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-bottom: 0mm solid black;
+        }
+
+        .bntrb {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-right: 0mm solid black;
+            border-bottom: 0mm solid black;
+        }
+
+        .bntbl {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-left: 0mm solid black;
+            border-bottom: 0mm solid black;
+        }
+
+        .bntr {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-right: 0mm solid black;
+        }
+
+        .bntl {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-left: 0mm solid black;
+        }
+
+        .bntbl {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-bottom: 0mm solid black;
+            border-left: 0mm solid black;
+        }
+
+        .bntrl {
+            border: 0.5mm solid black;
+            border-top: 0mm solid black;
+            border-right: 0mm solid black;
+            border-left: 0mm solid black;
+        }
+
+        .bnf {
+            border: 0mm solid black;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div id="divShow" style="display:none">
+        <page size="A4" style="font-size:12px;padding:7mm 5mm 0mm 4mm" ng-repeat="i in m.data">
+            <div class="page">
+                <div class="border-full">
+                    <div class="dsiFlex">
+                        <div class="posRelative" style="width: 31mm;">
+                            <img src="../Images/100-70.jpg" style="width:100%" />
+                        </div>
+                        <div class="posRelative" style="width: 107mm;text-align:left">
+                            <p style="margin-bottom: 1mm;"><b>THAI LUSTER PRODUCTS CO.,LTD.</b></p>
+                            <p style="margin-bottom: 1mm;">Amata City Chonburi Industrial Estate 700/151 Moo1,T.Bankao</p>
+                            <p style="margin-bottom: 1mm;">A.Panthong, Chonburi 20160</p>
+                            <p style="margin-bottom: 1mm;"><b>TEL :</b> (038) 213097 - 9 <b>FAX :</b> (038) 213133</p>
+                            <p style="margin-bottom: 1mm;"><b>Haed Office &nbsp;&nbsp;&nbsp; Tax Registration 0115534002491</b></p>
+                        </div>
+                        <div class="posRelative" style="width: 63mm;">
+                            <div class="bf" style="font-size: 18px; padding: 0.5mm; background-color: #c6f6ff !important">
+                                <b>TAX INVOICE / INVOICE</b>
+                            </div>
+                            <div style="text-align:right" ng-bind="i.page + ' of ' + i.maxpage "></div>
+                            <div class="dsiFlex" style="text-align:left">
+                                <div class="posRelative bf" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 26mm; "><b>INVOICE NO.</b></div>
+                                <div class="posRelative bnl" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 37mm; text-align:center"><b ng-bind="i.invoiceID"></b></div>
+                                <div class="posRelative bnt" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 26mm; "><b>DATE</b></div>
+                                <div class="posRelative bntl" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 37mm; text-align: center"><b ng-bind="i.invoiceDate"></b></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dsiFlex" style="text-align:left">
+                        <div class="posRelative" style="width: 30mm;"><b>TAX REGISTRATION</b></div>
+                        <div class="posRelative" style="width: 45mm;" ng-bind="i.taxNumber"></div>
+                        <div class="posRelative" style="width: 28mm;"><b>CUSTOMER CODE</b></div>
+                        <div class="posRelative" style="width: 98mm;" ng-bind="i.accountID"></div>
+                    </div>
+
+                    <div class="dsiFlex" style="margin-top:2mm">
+                        <div class="posRelative bf" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 100.5mm;"><b>SOLD TO</b></div>
+                        <div class="posRelative bnl" style="padding: 0.5mm; background-color: #c6f6ff !important; width: 100.5mm; "><b>SHIP TO</b></div>
+                        <div class="posRelative bnt" style="padding: 0.5mm; width: 100.5mm; word-wrap: break-word; text-align: left; height: 41mm">
+                            <div style="margin-bottom:1mm" ng-bind="i.accountName"></div>
+                            <div style="margin-bottom:1mm" ng-bind="i.accountAddress"></div>
+                            <!--<div ng-bind="i.invoiceID"></div>-->
+                            <div ng-show="i.accountID == 'C10029' ? true : false">Delivery Terms: DDP สำนักงานใหญ่</div>
+                            <div ng-show="(i.accountID == 'C10039' || i.accountID == 'C10002' || i.accountID == 'C10008') ? true : false">สำนักงานใหญ่</div>
+
+                        </div>
+                        <div class="posRelative bntl" style="padding: 0.5mm; width: 100.5mm; word-wrap: break-word; text-align: left; height: 41mm ">
+                            <div style="margin-bottom:1mm" ng-bind="i.accountName"></div>
+                            <div style="margin-bottom:1mm" ng-bind="i.shipTO"></div>
+                            <!--<div ng-bind="i.invoiceID"></div>-->
+                            <div ng-show="i.accountID == 'C10029' ? true : false">Delivery Terms: DDP สำนักงานใหญ่</div>
+                            <div ng-show="(i.accountID == 'C10039' || i.accountID == 'C10002' || i.accountID == 'C10008')? true : false">สำนักงานใหญ่</div>
+                        </div>
+                    </div>
+
+                    <div class="dsiFlex" ng-show="i.menuShow">
+                        <div class="posRelative bnt" style="width: 10mm; text-align: center; padding: 0.5mm; background-color: #c6f6ff !important;"><b>ITEM</b></div>
+                        <div class="posRelative bntl" style="width: 48mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>PART NO.</b></div>
+                        <div class="posRelative bntl" style="width: 36mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>P/O NO.</b></div>
+                        <div class="posRelative bntl" style="width: 29mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>REF NO.</b></div>
+                        <div class="posRelative bntl" style="width: 14mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>MODEL</b></div>
+                        <div class="posRelative bntl" style="width: 18mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>QTY (Set)</b></div>
+                        <div class="posRelative bntl" style="width: 24mm;text-align:center;padding:0.5mm;background-color: #c6f6ff !important;"><b>UNIT PRICE (B)</b></div>
+                        <div class="posRelative bntl" style="width: 22mm; text-align: center; padding: 0.5mm; background-color: #c6f6ff !important;"><b>AMOUNT(B)</b></div>
+                    </div>
+
+                    <div class="dsiFlex" ng-repeat="l in i.invoiceItem">
+                        <div class="dsiFlex" ng-show="l.showTextShow">
+                            <div class="posRelative bntb" style="width: 201mm;text-align:center;padding:0.5mm">
+                                <div ng-bind="l.showText"></div>
+                            </div>
+                        </div>
+                        <div class="dsiFlex" ng-hide="l.showTextShow" style="width: 201mm;">
+                            <div class="posRelative" style="width: 10mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntr' : 'bntrb'">
+                                <div ng-bind="l.index == '' ? '&nbsp;' : l.index"></div>
+                            </div>
+                            <div class="posRelative" style="width: 48mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div style="text-align:left;padding-left:2mm" ng-bind="l.productName == '' ? '&nbsp;' : l.productName"></div>
+                            </div>
+                            <div class="posRelative" style="width: 36mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div style="text-align:left;padding-left:2mm" ng-bind="l.custPO == '' ? '&nbsp;' : l.custPO"></div>
+                            </div>
+                            <div class="posRelative" style="width: 29mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div style="text-align:left;padding-left:2mm" ng-bind="l.orderItem == '' ? '&nbsp;' : l.orderItem"></div>
+                            </div>
+                            <div class="posRelative" style="width: 14mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div>&nbsp;</div>
+                            </div>
+                            <div class="posRelative" style="width: 18mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div style="text-align:right;padding-right:2mm" ng-bind="l.qty == '' ? '&nbsp;' : l.qty"></div>
+                            </div>
+                            <div class="posRelative" style="width: 24mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntrl' : 'bnf'">
+                                <div style="text-align:right;padding-right:2mm" ng-bind="l.unitPrice == '' ? '&nbsp;' : l.unitPrice"></div>
+                            </div>
+                            <div class="posRelative " style="width: 22mm;text-align:center;padding:0.5mm" ng-class="$index == (i.invoiceItem.length-1) ? 'bntl' : 'bntbl'">
+                                <div style="text-align:right;padding-right:2mm" ng-bind="l.totalPrice == '' ? '&nbsp;' : l.totalPrice"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dsiFlex" ng-show="i.endShow">
+                        <div class="posRelative bnt" style="width: 139mm; text-align: center; padding: 0.5mm; text-align: left; vertical-align: top;" ng-bind="i.remark"></div>
+                        <div class="dsiFlex" style="width: 62mm;">
+                            <div class="posRelative bntl" style="width: 40mm; text-align: left; padding: 0.5mm"><b>TOTAL</b></div>
+                            <div class="posRelative bntl" style="width: 22mm; text-align: right; padding: 0.5mm 2mm 0.5mm 0.5mm;" ng-bind="i.sumNetPrice"></div>
+                            <div class="posRelative bntl" style="width: 40mm; text-align: left; padding: 0.5mm"><b ng-bind="'VAT ' + i.vat"></b></div>
+                            <div class="posRelative bntl" style="width: 22mm; text-align: right; padding: 0.5mm 2mm 0.5mm 0.5mm;" ng-bind="i.sumTaxPrice"></div>
+                        </div>
+                        <div class="posRelative bnt" style="width: 139mm; text-align: left; padding: 0.5mm 0.5mm 0.5mm 2mm; background-color: #c6f6ff !important; "><b ng-bind="i.sumTotalPrice_ThaiBahtText"></b></div>
+                        <div class="posRelative bntl" style="width: 40mm; text-align: left; padding: 0.5mm"><b>GRAND TOTAL</b></div>
+                        <div class="posRelative bntl" style="width: 22mm; text-align: right; padding: 0.5mm 2mm 0.5mm 0.5mm; " ng-bind="i.sumTotalPrice"></div>
+                    </div>
+
+                    <div class="dsiFlex" ng-show="i.endShow">
+                        <div class="posRelative bntb" style="padding: 2mm 18mm 0.5mm 0.5mm; width: 201mm;text-align:right;"><b>THAI LUSTER PRODUCTS CO.,LTD.</b></div>
+                        <div class="posRelative bntrb" style="padding: 0.5mm 5mm 0.5mm 0.5mm; width: 31mm;text-align:right;"><b>Receiver</b></div>
+                        <div class="posRelative bntbl" style="padding: 0.5mm 0.5mm 0.5mm 0.5mm; width: 170mm;text-align:left;">: .....................................</div>
+                        <div class="posRelative bntrb" style="padding: 0.5mm 10.5mm 0.5mm 0.5mm; width: 31mm;text-align:right;"><b>Date</b></div>
+                        <div class="posRelative bntbl" style="padding: 0.5mm 0.5mm 0.5mm 0.5mm; width: 170mm; text-align: left;">: .....................................</div>
+                        <div class="posRelative bntb" style="padding: 2mm 27mm 0.5mm 0.5mm; width: 201mm;text-align:right;">............................................</div>
+                        <div class="posRelative bntb" style="padding: 0mm 30mm 0mm 0mm; width: 201mm;text-align:right;"><b>AUTHORIZED BY</b></div>
+                        <div class="posRelative bntrb" style="padding: 0.5mm 0.5mm 0.5mm 0.5mm; width: 31mm;text-align:right;"><b>Delivery By</b></div>
+                        <div class="posRelative bntbl" style="padding: 0.5mm 0.5mm 0.5mm 0.5mm; width: 170mm; text-align: left;">: .....................................</div>
+                        <div class="posRelative bntr" style="padding: 0.5mm 10.5mm 0.5mm 0.5mm; width: 31mm;text-align:right;"><b>Date</b></div>
+                        <div class="posRelative bntl" style="padding: 0.5mm 0.5mm 0.5mm 0.5mm; width: 170mm; text-align: left;">: .....................................</div>
+                    </div>
+                </div>
+            </div>
+        </page>
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                window.addEventListener('contextmenu', e => e.preventDefault())
+
+                this.ctrlShiftKey = function (e, keyCode) {
+                    return e.ctrlKey && e.shiftKey && e.keyCode === keyCode.charCodeAt(0);
+                }
+
+                window.addEventListener('keydown', e => {
+                    if (e.keyCode === 123 ||
+                        self.ctrlShiftKey(e, 'I') ||
+                        self.ctrlShiftKey(e, 'J') ||
+                        self.ctrlShiftKey(e, 'C') ||
+                        (e.ctrlKey && e.keyCode === 'U'.charCodeAt(0))
+                    )
+                        e.preventDefault()
+                })
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = Base64.decode(string);
+                this.data = [];
+                var page37 = 37;//38
+                var page26 = 26;//27
+                var pageEnd = '';
+
+                this.getData = function () {
+                    $http({
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/CustomerInvoice_SAP/Get_CustomerInvoice_ByLineItem_ReportGroup_FreeZone',
+                        data: id,
+                    }).then(function successCallback(response) {
+                        var i = 0;
+                        var pass = true;
+                        var n = response.data[0].invoiceItem.length;//จำนวน Data
+                        //var n = 27;//10, 26 ,27, 37,38
+                        var m = 0;
+                        var endShow = false;
+                        do {
+                            self.data[i] = {
+                                'page': i + 1,
+                                'maxpage': 0,
+                                'invoiceID': response.data[0].invoiceID,
+                                'invoiceDate': returnDate(response.data[0].invoiceDate, 7),
+                                'taxNumber': response.data[0].taxNumber,
+                                'accountID': response.data[0].accountID,
+                                'accountName': response.data[0].accountName,
+                                'accountAddress': response.data[0].accountAddress,
+                                'shipTO': response.data[0].shipTO,
+                                'sumNetPrice': '-',
+                                'sumTaxPrice': '-',
+                                'vat': response.data[0].vat,
+                                'sumTotalPrice': '-',
+                                'sumTotalPrice_ThaiBahtText': '-',
+                                'remark': '',
+                                'endShow': false,
+                                'menuShow': true,
+                                'accountID': response.data[0].accountID,
+                                'invoiceItem': [],
+                            }
+                            var j = 0;
+                            if (((i * (page37 + 1)) + (j + (page26 + 1))) > n) {
+                                pageEnd = page26;
+                                self.data[i].endShow = true;
+                                endShow = true;
+                            } else {
+                                pageEnd = page37;
+                            }
+                            do {
+                                if (m >= n) {
+                                    self.data[i].invoiceItem[j] = {
+                                        'index': '',
+                                        'productName': '',
+                                        'custPO': '',
+                                        'orderItem': '',
+                                        'model': '',
+                                        'qty': '',
+                                        'unitPrice': '',
+                                        'totalPrice': '',
+                                        'showText': '',
+                                        'showTextShow': false
+                                    }
+                                } else {
+                                    self.data[i].invoiceItem[j] = {
+                                        'index': m + 1,
+                                        'productName': response.data[0].invoiceItem[m].productName.substr(0, (response.data[0].invoiceItem[m].productName.length - 2)),
+                                        'custPO': response.data[0].invoiceItem[m].custPO,
+                                        'orderItem': response.data[0].invoiceItem[m].orderItem,
+                                        'model': '',
+                                        'qty': returnNumber(response.data[0].invoiceItem[m].qty, 7),
+                                        'unitPrice': returnNumber(response.data[0].invoiceItem[m].unitPrice, 1),
+                                        'totalPrice': returnNumber(response.data[0].invoiceItem[m].totalPrice, 1),
+                                        'showText': response.data[0].showText,
+                                        'showTextShow': false
+                                    }
+                                }
+                                if ((j + m) != 0) {
+                                    m++;
+                                }
+                                j++;
+                            } while (j <= pageEnd)
+                            if (m >= n) {
+                                pass = false;
+                            }
+                            i++;
+                        } while (pass);
+
+                        if (endShow == false) {
+                            self.data[self.data.length] = {
+                                'page': self.data.length + 1,
+                                'maxpage': 0,
+                                'invoiceID': response.data[0].invoiceID,
+                                'invoiceDate': returnDate(response.data[0].invoiceDate, 7),
+                                'taxNumber': response.data[0].taxNumber,
+                                'accountID': response.data[0].accountID,
+                                'accountName': response.data[0].accountName,
+                                'accountAddress': response.data[0].accountAddress,
+                                'shipTO': response.data[0].shipTO,
+                                'sumNetPrice': '-',
+                                'sumTaxPrice': '-',
+                                'vat': response.data[0].vat,
+                                'sumTotalPrice': '-',
+                                'sumTotalPrice_ThaiBahtText': '-',
+                                'remark': '',
+                                'endShow': true,
+                                'menuShow': false,
+                                'accountID': response.data[0].accountID,
+                                'invoiceItem': [],
+                            }
+                        }
+
+                        self.data[0].invoiceItem[0].showTextShow = true;
+                        self.data[self.data.length - 1].sumNetPrice = returnNumber(response.data[0].sumNetPrice, 1);
+                        self.data[self.data.length - 1].sumTaxPrice = returnNumber(response.data[0].sumTaxPrice, 1);
+                        self.data[self.data.length - 1].sumTotalPrice = returnNumber(response.data[0].sumTotalPrice,1);
+                        self.data[self.data.length - 1].sumTotalPrice_ThaiBahtText = '(' + response.data[0].sumTotalPrice_ThaiBahtText + ')';
+                        self.data[self.data.length - 1].remark = 'REMARK : Quantity 1 Pcs = 1 Set, Return Package.';
+
+
+                        for (var i = 0; i < self.data.length; i++) {
+                            self.data[i].maxpage = self.data.length;
+                        }
+
+                        document.getElementById("divLoading").style.display = "none";
+                        document.getElementById("divShow").style.display = "block";
+                        /*setTimeout(function () { window.print(); }, 1000);*/
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

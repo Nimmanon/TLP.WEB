@@ -1,0 +1,1840 @@
+﻿<!DOCTYPE html>
+@using System;
+@using System.Net.Http;
+@using System.Text;
+@using System.Threading.Tasks;
+@using System.IdentityModel.Tokens.Jwt;
+@using Microsoft.AspNetCore.Mvc;
+
+@functions{
+    public class PageID
+    {
+        /*BC*/
+        public bool BC0000, BC0001, BC0002, BC0003 = false;/*0003*/
+        /*DP*/
+        public bool DP0000 = true;
+        public bool DP0001, DP0002, DP0003, DP0004, DP0005, DP0006, DP0007, DP0008 = false;/*0008*/
+        /*HR*/
+        public bool DH0000, DH0001, DH0002, DH0003, DH0004 = false;/*0004*/
+        /*DB*/
+        public bool DB0000 = true;
+        public bool DB0001, DB0002, DB0003, DB0004, DB0005 = false;/*0005*/
+        /*IN*/
+        public bool IN0000, IN0001 = false;/*0001*/
+        /*CR*/
+        public bool CR0000, CR0001 = false;/*0001*/
+        /*AC*/
+        public bool AC0000, AC0001 = false;/*0001*/
+        public bool AC0100, AC0101, AC0102, AC0103 = false;/*0103*/
+        public bool AC0200, AC0201, AC0202 = false;/*0202*/
+        /*PC*/
+        public bool PC0000, PC0001, PC0002, PC0003 = false;/*0003*/
+        public bool PC0100, PC0101, PC0102, PC0103 = false;/*0103*/
+        public bool PC0200, PC0201, PC0202 = false;/*0202*/
+        public bool PC0300, PC0301, PC0302 = false;/*0302*/
+        public bool PC0400, PC0401, PC0402, PC0403 = false;/*0403 ซ่อน*/
+        public bool PC0500, PC0501, PC0502, PC0503 = false;/*0502*/
+        public bool PC0600, PC0601, PC0602 = false;/*0602*/
+        /*MK*/
+        public bool MK0000, MK0001, MK0002, MK0003 = false;/*0003*/
+        /*PD*/
+        public bool PD0000, PD0001, PD0002, PD0003, PD0004, /*PD0005,*/ PD0006, PD0007, PD0008 = false;/*0008*/
+        public bool PD0100, PD0101, PD0102, PD0103 = false;/*0103*/
+        public bool PD0200, PD0201, PD0202 = false;/*0202*/
+        public bool PD0300, PD0301, PD0302, PD0303 = false;/*0303*/
+        public bool PD0400, PD0401, PD0402 = false;/*0402*/
+        public bool PD0500, PD0501, PD0502, PD0503 = false;/*0503*/
+        public bool PD0600, PD0601, PD0602 = false;/*0602*/
+        public bool PD0700, PD0701, PD0702 = false;/*0702*/
+        public bool PD0800, PD0801, PD0802, PD0803  = false;/*0803*/
+        /*QA*/
+        public bool QA0000, QA0001, QA0002, QA0003, QA0004  = false;/*0004*/
+        public bool QA0100, QA0101, QA0102, QA0103, QA0104, QA0105, QA0106= false;/*0106*/
+        public bool QA0200, QA0201, QA0202 = false;/*0202*/
+        /*PN*/
+        public bool PN0000, PN0001, PN0002, PN0003, PN0004 = false;/*0004*/
+        public bool PN0100, PN0101, PN0102, PN0103, PN0104 = false;/*0105*/
+        public bool PN0200, PN0201, PN0202 = false;/*0202*/
+        public bool PN0300, PN0301, PN0302, PN0303 = false;/*0303*/
+        public bool PN0400, PN0401, PN0402 = false;/*0404*/
+        public bool PN0500, PN0501, PN0502, PN0503, PN0504, PN0505, PN0506, PN0507 = false;/*0506*/
+        /*HR*/
+        public bool HR0000, HR0001 = false;/*0001*/
+        /*IT*/
+        public bool IT = true;
+        /*OS*/
+        public bool OS0000, OS0001, OS0002, OS0003, OS0004, OS0005 = false;/*0005*/
+        public bool OS0100, OS0101 = false;/*0101*/
+        /*OP*/
+        public bool OP0000, OP0001, OP0002, OP0003 = false;/*0003*/
+        /*OO*/
+        public bool OO0000, OO0001, OO0002, OO0003, OO0004, OO0005, OO0006 = false;/*0006*/
+        /*PM*/
+        public bool PM0000, PM0001, PM0002, PM0003, PM0004, PM0005, PM0006 = false;/*0006*/
+    }
+}
+
+@{
+    ViewBag.pageID = new PageID();
+    if (false)
+    {
+        var request = ViewContext.HttpContext.Request.Cookies["tlp"];
+
+        if (request != null)
+        {
+            var handler = new JwtSecurityTokenHandler();
+            var jwtSecurityToken = handler.ReadJwtToken(request);
+            var a = jwtSecurityToken.Claims.ToList();
+
+            ViewBag.id = a[0].Value;
+            ViewBag.name = a[1].Value;
+
+            if (a[2].Value == "Admin-For-All")
+            {
+                foreach (var v in ViewBag.pageID.GetType().GetFields())
+                {
+                    v.SetValue(ViewBag.pageID, true);
+                }
+            }
+            else
+            {
+                for (var i = 2; i < (a.Count - 1); i++)
+                {
+                    string[] str1 = a[i].Value.Split("-".ToCharArray());
+                    foreach (var v in ViewBag.pageID.GetType().GetFields())
+                    {
+                        if ((str1[2] + str1[3]) == v.Name)
+                        {
+                            v.SetValue(str1[2] + "0000", true);
+                            v.SetValue(str1[2] + str1[3].Substring(0, 1) + "00", true);
+                            v.SetValue(ViewBag.pageID, true);
+                            break;
+                        }
+                    }
+                }
+                var id = ViewBag.IDView;
+                if (id != null)
+                {
+                    if (!ifListPassReturn(id))
+                    {
+                        string url = Url.Action("Index", "InformationTechnology");
+                        ViewContext.HttpContext.Response.Redirect(url);
+                    }
+                }
+            }
+        }
+        else
+        {
+            string url = Url.Action("Login", "InformationTechnology");
+            ViewContext.HttpContext.Response.Redirect(url);
+        }
+    }
+    else
+    {
+        foreach (var v in ViewBag.pageID.GetType().GetFields())
+        {
+            v.SetValue(ViewBag.pageID, true);
+        }
+    }
+
+    bool ifListPassReturn(string n)
+    {
+        string[] str1 = n.Split("-".ToCharArray());
+
+        bool r = ViewBag.pageID.GetType().GetProperty(str1[2] + str1[3]).GetValue(ViewBag.pageID, null);
+
+        return r;
+    }
+}
+
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/fontawesome.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/brands.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/solid.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/v5-font-face.min.css">
+    <link rel="stylesheet" href="~/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="~/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="~/css/adminLTE/ionicons.min.css">
+    <link rel="stylesheet" href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css" />
+    <link rel="stylesheet" href="~/plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="~/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <link rel="stylesheet" href="~/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="~/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="~/css/dataTable/jquery.dataTables.min.css" />
+    <link rel="stylesheet" href="~/plugins/overlayScrollbars/css/OverlayScrollbars.min.css">
+    <link href="~/plugins/toastr/toastr.min.css" rel="stylesheet" />
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker3.min.css">
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <style>
+        .topnav-centered h3 {
+            float: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .nav-sidebar .nav-header:not(:first-of-type) {
+            padding: .5rem;
+        }
+
+        .nav-pills .nav-link {
+            border-radius: 0rem;
+        }
+
+        [class*=sidebar-dark-] .nav-treeview > .nav-item > .nav-link:hover {
+            background-color: rgb(23 162 184);
+            color: #fff;
+        }
+    </style>
+</head>
+
+<body class="hold-transition layout-fixed @ViewBag.offMenu" ng-app="myApp">
+    <div class="wrapper">
+        <nav class="main-header navbar navbar-expand navbar-white navbar-light">
+            <ul class="navbar-nav">
+                <li class="nav-item">
+                    <a class="nav-link" data-widget="pushmenu" href="#" role="button"><i class="fas fa-bars"></i></a>
+                </li>
+                <li class="nav-item d-none d-sm-inline-block">
+                    <div style="float:left">
+                        <a asp-controller="QualityAssurance_Forms_" asp-action="InspectionMenu" style="color: rgba(0,0,0,.5);padding-right: 0rem;padding-left: 0rem;" class="nav-link">@ViewBag.MenuHead</a>
+                    </div>
+                    <div style="float:left">
+                        <a asp-controller="QualityAssurance_Forms_" asp-action="SampleMenu" style="color: rgba(0,0,0,.5);padding-right: 0rem;padding-left: 0rem;" class="nav-link">@ViewBag.MenuSampleHead</a>
+                    </div>
+                    <div style="float:left">
+                        <a style="color: rgba(0,0,0,.5);padding-right: 0rem;padding-left: 0.3rem;" class="nav-link">@ViewBag.MenuBody</a>
+                    </div>
+                </li>
+            </ul>
+            <div class="topnav-centered">
+                <h3 class="active">@ViewBag.Title@ViewBag.Group</h3>
+            </div>
+            @*<ul class="navbar-nav ml-auto">
+                    <li class="nav-item dropdown">
+                        <a class="nav-link" data-toggle="dropdown" href="#">
+                            <i class="fa-solid fa-user"></i>
+                        </a>
+                        <div class="dropdown-menu dropdown-menu-sm dropdown-menu-right text-center">
+                            <button type="button" class="btn btn-default m-1" id="logout"><i class="fa-solid fa-arrow-right-from-bracket"></i> ออกจากระบบ</button>
+                        </div>
+                    </li>
+                </ul>*@
+        </nav>@*light dark*@
+        <aside class="main-sidebar elevation-4" id="mainShow">
+            <a asp-area="" asp-controller="InformationTechnology" asp-action="Index" class="brand-link elevation-4">
+                <img src="~/Images/logo.png"
+                     alt="AdminLTE Logo"
+                     class="brand-image img-circle elevation-3"
+                     style="opacity: .8">
+                <span class="brand-text font-weight-light">Data Center</span>
+            </a>
+            <div class="sidebar">
+                <nav class="mt-2">
+                    <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview" role="menu" data-accordion="false">
+                        <li class="nav-header user-panel">@ViewBag.name</li>
+
+                        @*<li class="nav-header">QUICK ACCESS</li>
+                            <li class="nav-item has-treeview">
+                                <a asp-area="" asp-controller="InformationTechnology" asp-action="Menu" class="nav-link @ViewBag.hma1">
+                                    <i class="fas fa-thumbtack"></i>
+                                    <p>Menu</p> true;
+                                </a>           false;
+                            </li>*@
+
+
+                        <li class="nav-header">REPORT</li>
+
+                        @*----- BudgetContro/bc -----*@
+                        @if (ViewBag.pageID.BC0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.bc_mo">
+                                <a href="#" class="nav-link @ViewBag.bc_a">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>
+                                        Budget Control
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.BC0001)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="BudgetSalesCostReport" class="nav-link p-1 @ViewBag.bc_0001">
+                                                <p>ประมาณการต้นทุนขาย</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.BC0002)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="SalesCostReport" class="nav-link p-1 @ViewBag.bc_0002">
+                                                <p>ต้นทุนขายแยกลูกค้า</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.BC0003)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="Accounting" class="nav-link p-1 @ViewBag.bc_0003">
+                                                <p>Accounting</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Dashboard Production/dp -----*@
+                        <li class="nav-item has-treeview hth @ViewBag.dp_mo">
+                            <a href="#" class="nav-link @ViewBag.dp_a">
+                                <i class="fas fa-chart-line"></i>
+                                <p>
+                                    Dashboard Production
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                <li class="nav-item">
+                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionCrimping" target="_blank" class="nav-link p-1">
+                                        <p>Production Crimping</p>
+                                    </a>
+                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionWorkingTransByLine" target="_blank" class="nav-link p-1">
+                                        <p style="font-size: 14px;">Production Working Trans By Line</p>
+                                    </a>
+
+                                    @if (ViewBag.pageID.DP0001)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmMatAndTime" class="nav-link p-1 @ViewBag.dp_0001">
+                                            <p style="font-size: 14px;">Production Confirm Mat And Time</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0002)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmMatAndOrderID" class="nav-link p-1 @ViewBag.dp_0002">
+                                            <p style="font-size: 13px;">Production Confirm Mat And Order ID</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0003)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmByTime" class="nav-link p-1 @ViewBag.dp_0003">
+                                            <p>Production Confirm By Time</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0004)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmByCust" class="nav-link p-1 @ViewBag.dp_0004">
+                                            <p>Production Confirm By Cust</p>
+                                        </a>
+                                    }
+                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmByLine" target="_blank" class="nav-link p-1">
+                                        <p>Production Confirm By Line</p>
+                                    </a>
+                                    @if (ViewBag.pageID.DP0005)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionShopFloorError" class="nav-link p-1 @ViewBag.dp_0005">
+                                            <p>Production Shop Floor Error</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0006)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionWorkingTime" class="nav-link p-1 @ViewBag.dp_0006">
+                                            <p>Production Working Time</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0007)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionAgeing" class="nav-link p-1 @ViewBag.dp_0007">
+                                            <p>Production Ageing</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DP0008)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionAssembly" class="nav-link p-1 @ViewBag.dp_0008">
+                                            <p>Production Assembly</p>
+                                        </a>
+                                    }
+                                </li>
+                            </ul>
+                        </li>
+
+                        @*----- Dashboard HR/dh -----*@
+                        @if (ViewBag.pageID.DH0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.dh_mo">
+                                <a href="#" class="nav-link @ViewBag.dh_a">
+                                    <i class="fas fa-chart-line"></i>
+                                    <p>
+                                        Dashboard HR
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.DH0001)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="AttendanceByMonth" class="nav-link p-1 @ViewBag.dh_0001">
+                                                <p>Attendance By Month</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.DH0002)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="AttendanceByDepartment" class="nav-link p-1 @ViewBag.dh_0002">
+                                                <p>Attendance By Department</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.DH0003)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="AttendanceByDepartmentExtend" class="nav-link p-1 @ViewBag.dh_0003">
+                                                <p style="font-size: 14px;">Attendance By Department Extend</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.DH0004)
+                                        {
+                                            <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="AttendanceByEmployee" class="nav-link p-1 @ViewBag.dh_0004">
+                                                <p>Attendance By Employee Type</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Dashboard/db -----*@
+                        <li class="nav-item has-treeview hth @ViewBag.db_mo">
+                            <a href="#" class="nav-link @ViewBag.db_a">
+                                <i class="fas fa-chart-line"></i>
+                                <p>
+                                    Dashboard
+                                    <i class="right fas fa-angle-left"></i>
+                                </p>
+                            </a>
+                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                <li class="nav-item">
+                                    @if (ViewBag.pageID.DB0001)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="DashboardDataToilet" class="nav-link p-1 @ViewBag.db_0001">
+                                            <p>Dashboard Toilet</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DB0002)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="PurchaseOrderAgeing" class="nav-link p-1 @ViewBag.db_0002">
+                                            <p>Purchase Order Ageing</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DB0003)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="SalesOrderAgeing" class="nav-link p-1 @ViewBag.db_0003">
+                                            <p>Sales Order Ageing</p>
+                                        </a>
+                                    }
+                                    @if (ViewBag.pageID.DB0004)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="SummarySalesInvoice" class="nav-link p-1 @ViewBag.db_0004">
+                                            <p>Summary Sales Invoice</p>
+                                        </a>
+                                    }
+                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="MachineData" target="_blank" class="nav-link p-1">
+                                        <p>Machine Data</p>
+                                    </a>
+                                    @if (ViewBag.pageID.DB0005)
+                                    {
+                                        <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="MachineDataByDate" class="nav-link p-1 @ViewBag.db_0005">
+                                            <p>Machine Data By Date</p>
+                                        </a>
+                                    }
+                                </li>
+                            </ul>
+                        </li>
+
+                        @*----- Inventory/IN -----*@
+                        @if (ViewBag.pageID.IN0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.in_mo">
+                                @if (ViewBag.pageID.IN0001)
+                                {
+                                    <a asp-controller="Dashboard_Forms_" asp-action="Inventory" class="nav-link @ViewBag.in_0001">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Inventory</p>
+                                    </a>
+                                }
+                            </li>
+                        }
+
+                        @*----- Crimping/CR -----*@
+                        @if (ViewBag.pageID.CR0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.cr_mo">
+                                @if (ViewBag.pageID.CR0001)
+                                {
+                                    <a asp-controller="Dashboard_Forms_" asp-action="Crimping" class="nav-link @ViewBag.cr_0001">
+                                        <i class="fas fa-chart-line"></i>
+                                        <p>Crimping</p>
+                                    </a>
+                                }
+                            </li>
+                        }
+
+                        <li class="nav-header">DEPARTMENT</li>
+
+                        @*----- Account/ac -----*@
+                        @if (ViewBag.pageID.AC0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.ac_mo">
+                                <a href="#" class="nav-link @ViewBag.ac_a">
+                                    <i class="fas fa-file-invoice-dollar"></i>
+                                    <p>
+                                        Account
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    @if (ViewBag.pageID.AC0100)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.ac_mo_1">
+                                            <a href="#" class="nav-link p-1 @ViewBag.ac_a_1">
+                                                <p>
+                                                    ใบวางบิล
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.AC0101)
+                                                    {
+                                                        <a asp-area="" asp-controller="Account_Forms_" asp-action="Invoice" class="nav-link p-1 @ViewBag.ac_0101">
+                                                            <p>Invoice คงค้าง</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.AC0102)
+                                                    {
+                                                        <a asp-area="" asp-controller="Account_Forms_" asp-action="DocBilling" class="nav-link p-1 @ViewBag.ac_0102">
+                                                            <p>เอกสารใบวางบิล</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.AC0103)
+                                                    {
+                                                        <a asp-area="" asp-controller="Account_Forms_" asp-action="Receipt" class="nav-link p-1 @ViewBag.ac_0103">
+                                                            <p>ใบเสร็จรับเงิน</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.AC0001)
+                                        {
+                                            <a asp-area="" asp-controller="Account_Forms_" asp-action="CustomerInvoicePrintWithOutCust" class="nav-link p-1 @ViewBag.ac_0001">
+                                                <p>Other Invoice (แยกรายการ)</p>
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (ViewBag.pageID.AC0200)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.ac_mo_2">
+                                            <a href="#" class="nav-link p-1 @ViewBag.ac_a_2">
+                                                <p>
+                                                    Inventory Physical Count
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.AC0201)
+                                                    {
+                                                        <a asp-area="" asp-controller="Account_Forms_" asp-action="ImportPeriod" class="nav-link p-1 @ViewBag.ac_0201">
+                                                            <p>Import Period</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.AC0202)
+                                                    {
+                                                        <a asp-area="" asp-controller="Account_Forms_" asp-action="ManagePeriod" class="nav-link p-1 @ViewBag.ac_0202">
+                                                            <p>Manage Period</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Purchase/pc -----*@
+                        @if (ViewBag.pageID.PC0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.pc_mo">
+                                <a href="#" class="nav-link @ViewBag.pc_a">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <p>
+                                        Purchase
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PC0001)
+                                        {
+                                            <a asp-area="" asp-controller="Purchase_Forms_" asp-action="GenerateNewMaterialId" class="nav-link p-1 @ViewBag.pc_0001">
+                                                <p>Generate New Material Id</p>
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (ViewBag.pageID.PC0100)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_1">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_1">
+                                                <p>
+                                                    Prepare Supply
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PC0101)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="PreparePackingInprocess" class="nav-link p-1 @ViewBag.pc_0101">
+                                                            <p>Prepare Packing (Inprocess)</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0102)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="PrepareSupplyByDate" class="nav-link p-1 @ViewBag.pc_0102">
+                                                            <p>Prepare Supply By Date</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0103)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="PrepareCheckStatus" class="nav-link p-1 @ViewBag.pc_0103">
+                                                            <p>Prepare Check Status</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PC0200)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_2">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_2">
+                                                <p>
+                                                    Confirm Sap Po
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PC0201)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmAdjustPo" class="nav-link p-1 @ViewBag.pc_0201">
+                                                            <p>Confirm Adjust Po</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0202)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="OpenTaskControl" class="nav-link p-1 @ViewBag.pc_0202">
+                                                            <p>Open Task Control</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PC0300)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_3">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_3">
+                                                <p>
+                                                    Supply By Date
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PC0301)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="SummarySupplyByDate" class="nav-link p-1 @ViewBag.pc_0301">
+                                                            <p>Summary Supply By Date</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0302)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmSupplyByDate" class="nav-link p-1 @ViewBag.pc_0302">
+                                                            <p>Confirm Supply By Date</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PC0002)
+                                        {
+                                            <a asp-area="" asp-controller="Purchase_Forms_" asp-action="InboundDataByDate" class="nav-link p-1 @ViewBag.pc_0002">
+                                                <p>Inbound Data By Date</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PC0003)
+                                        {
+                                            <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConsiderationOS" class="nav-link p-1 @ViewBag.pc_0003">
+                                                <p>Consideration OS</p>
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (false)/*PC0400*/
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_4">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_4">
+                                                <p>
+                                                    Purchase Order Confirm
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    <a asp-area="" asp-controller="Purchase_Forms_" asp-action="DeliveryConfirm" class="nav-link p-1 @ViewBag.pc_0401">
+                                                        <p>Delivery Confirm</p>
+                                                    </a>
+                                                    <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmRemain" class="nav-link p-1 @ViewBag.pc_0402">
+                                                        <p>Confirm Remain</p>
+                                                    </a>
+                                                    <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmHistory" class="nav-link p-1 @ViewBag.pc_0403">
+                                                        <p>Confirm History</p>
+                                                    </a>
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PC0500)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_5">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_5" style="font-size: 15px;">
+                                                <p>
+                                                    การประเมิน Balance Material
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @*@if (ViewBag.pageID.PC0501)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="BalanceMaterial" class="nav-link p-1 @ViewBag.pc_0501">
+                                                            <p>Balance Material V1</p>
+                                                        </a>
+                                                    }*@
+                                                    @if (ViewBag.pageID.PC0503)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="BalanceMaterial2" class="nav-link p-1 @ViewBag.pc_0503">
+                                                            <p>Balance Material</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0502)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmReceiving" class="nav-link p-1 @ViewBag.pc_0502">
+                                                            <p>Confirm การรับวัตถุดิบ</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PC0600)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pc_mo_6">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pc_a_6">
+                                                <p>
+                                                    Auto Make OS
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PC0601)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="TemplateStockOS" class="nav-link p-1 @ViewBag.pc_0601">
+                                                            <p>Template Stock OS [Data]</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PC0602)
+                                                    {
+                                                        <a asp-area="" asp-controller="Purchase_Forms_" asp-action="ConfirmTemplateStockOS" class="nav-link p-1 @ViewBag.pc_0602">
+                                                            <p>Confirm Template Stock OS [Func]</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Marketing/mk -----*@
+                        @if (ViewBag.pageID.MK0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.mk_mo">
+                                <a href="#" class="nav-link @ViewBag.mk_a">
+                                    <i class="fas fa-comments-dollar"></i>
+                                    <p>
+                                        Marketing
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.MK0001)
+                                        {
+                                            <a asp-area="" asp-controller="Marketing_Forms_" asp-action="GenerateNewFinishGood" class="nav-link p-1 @ViewBag.mk_0001">
+                                                <p>Generate New Finish Good</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.MK0002)
+                                        {
+                                            <a asp-area="" asp-controller="Marketing_Forms_" asp-action="ProductCostEstimates" class="nav-link p-1 @ViewBag.mk_0002">
+                                                <p>Product Cost Estimates</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.MK0003)
+                                        {
+                                            <a asp-area="" asp-controller="Marketing_Forms_" asp-action="ProductBomDetail" class="nav-link p-1 @ViewBag.mk_0003">
+                                                <p>Product Bom Detail</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PC0501)
+                                        {
+                                            <a asp-area="" asp-controller="Purchase_Forms_" asp-action="BalanceMaterial2" class="nav-link p-1">
+                                                <p>Balance Material</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Production/pd -----*@
+                        @if (ViewBag.pageID.PD0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.pd_mo">
+                                <a href="#" class="nav-link @ViewBag.pd_a">
+                                    <i class="fas fa-boxes"></i>
+                                    <p>
+                                        Production
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    @if (ViewBag.pageID.PD0100)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_1">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_1">
+                                                <p>
+                                                    Route Card
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0101)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="CreateRouteCard" class="nav-link p-1 @ViewBag.pd_0101">
+                                                            <p>Create Route Card</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0102)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ConfirmRouteCard" class="nav-link p-1 @ViewBag.pd_0102">
+                                                            <p>Confirm Route Card</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0103)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ConfirmHistory" class="nav-link p-1 @ViewBag.pd_0103">
+                                                            <p>Confirm History</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PD0001)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="ProcessTracking" class="nav-link p-1 @ViewBag.pd_0001">
+                                                <p>Process Tracking</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PD0008)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="ProductionRequireDatePlan" class="nav-link p-1 @ViewBag.pd_0008">
+                                                <p>Plan Require Date</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PD0003)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="StockOverview" class="nav-link p-1 @ViewBag.pd_0003">
+                                                <p>Stock Overview WH03</p>
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (ViewBag.pageID.PD0700)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_7">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_7">
+                                                <p>
+                                                    Production Confirmation
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0701)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ProductionConfirmByOrderId" class="nav-link p-1 @ViewBag.pd_0701">
+                                                            <p>Production Confirmation By Order Id</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0702)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ProductionConfirmByOrderList" class="nav-link p-1 @ViewBag.pd_0702">
+                                                            <p>Production Confirmation By Order List</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PD0500)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_5">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_5">
+                                                <p>
+                                                    Work Time Daily
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0501)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="EmployeeWorkingTimeDaily" class="nav-link p-1 @ViewBag.pd_0501">
+                                                            <p>By Employee With Line (AS)</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0503)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ByEmployeeWithResource" class="nav-link p-1 @ViewBag.pd_0503">
+                                                            <p>By Employee With Resource</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0502)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ResourceWorkingTimeDaily" class="nav-link p-1 @ViewBag.pd_0502">
+                                                            <p>By Resource</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PD0200)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_2">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_2">
+                                                <p>
+                                                    Prepare Supply
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0201)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="StockPrepareProduction" class="nav-link p-1 @ViewBag.pd_0201">
+                                                            <p>Stock Prepare Production</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0202)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="PrepareCheckStatus" class="nav-link p-1 @ViewBag.pd_0202">
+                                                            <p>Prepare Check Status</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PD0004)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="CrimpingTempStock" class="nav-link p-1 @ViewBag.pd_0004">
+                                                <p>Crimping Temp Stock</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PD0006)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="ProductionSupplyReplace" class="nav-link p-1 @ViewBag.pd_0006">
+                                                <p>Production Supply Replace</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PD0007)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="BomCalInputQuantity" class="nav-link p-1 @ViewBag.pd_0007">
+                                                <p>BOM Extraction</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PD0002)
+                                        {
+                                            <a asp-area="" asp-controller="Production_Forms_" asp-action="TaskConfirm" class="nav-link p-1 @ViewBag.pd_0002">
+                                                <p>Task Confirm  (Shopfloor)</p>
+                                            </a>
+                                        } 
+                                    </li>
+                                    @if (ViewBag.pageID.PD0300)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_3">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_3">
+                                                <p>
+                                                    Production Import SEQ
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0301)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="SeqView" class="nav-link p-1 @ViewBag.pd_0301">
+                                                            <p>Seq View</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0302)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="SeqImport" class="nav-link p-1 @ViewBag.pd_0302">
+                                                            <p>Import SEQ (CP)</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0303)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ImportMaterialReadyToSuppl" class="nav-link p-1 @ViewBag.pd_0303">
+                                                            <p>Import Material Ready To Supply (AS)</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PD0400)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_4">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_4">
+                                                <p>
+                                                    Plan Calculate SEQ
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0401)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="CreateCalculateSEQ" class="nav-link p-1 @ViewBag.pd_0401">
+                                                            <p>Create Calculate SEQ</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0402)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ViewCalculateSEQ" class="nav-link p-1 @ViewBag.pd_0402">
+                                                            <p>View Calculate SEQ</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PD0600)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_6">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_6">
+                                                <p>
+                                                    Production Scrap
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0601)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ShopFloorProductionScrap" class="nav-link p-1 @ViewBag.pd_0601">
+                                                            <p>Confirm Scrap In Shopfloor [Data]</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0602)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ConfirmNgByOrder" class="nav-link p-1 @ViewBag.pd_0602">
+                                                            <p>Confirm Scrap Auto To SAP [Func]</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PD0800)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pd_mo_8">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pd_a_8">
+                                                <p>
+                                                    PD MCP Tag
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0801)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ImportExcel" class="nav-link p-1 @ViewBag.pd_0801">
+                                                            <p>Import Excel</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0802)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="PrintTagMCP" class="nav-link p-1 @ViewBag.pd_0802">
+                                                            <p>Print Tag MCP</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0803)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="RePrintTagMCP" class="nav-link p-1 @ViewBag.pd_0803">
+                                                            <p>Re Print Tag MCP</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Quality Assurance/qa -----*@
+                        @if (ViewBag.pageID.QA0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.qa_mo">
+                                <a href="#" class="nav-link @ViewBag.qa_a">
+                                    <i class="fas fa-user-shield"></i>
+                                    <p>
+                                        Quality Assurance
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.QA0100)
+                                        {
+                                            <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="InspectionMenu" class="nav-link p-1 @ViewBag.qa_0100">
+                                                <p>Inspection</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.QA0001)
+                                        {
+                                            <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="InspectionImage" class="nav-link p-1 @ViewBag.qa_0001">
+                                                <p>Inspection Image</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.QA0002)
+                                        {
+                                            <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="ProductionInspec" class="nav-link p-1 @ViewBag.qa_0002">
+                                                <p style="font-size:14px">Production Inspec (Shop Floor)</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.QA0003)
+                                        {
+                                            <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="ProductData" class="nav-link p-1 @ViewBag.qa_0003">
+                                                <p style="font-size:14px">Product Data</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.QA0004)
+                                        {
+                                            <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="PackingWeightFG" class="nav-link p-1 @ViewBag.qa_0004">
+                                                <p style="font-size:14px">Packing Weight FG</p>
+                                            </a>
+                                        }
+                                        
+                                    </li>
+                                    @if (ViewBag.pageID.QA0200)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.qa_mo_2">
+                                            <a href="#" class="nav-link p-1 @ViewBag.qa_a_2">
+                                                <p>
+                                                    Out Source
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.QA0201)
+                                                    {
+                                                        <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="ProcessControl" class="nav-link p-1 @ViewBag.qa_0201">
+                                                            <p>Process Control</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.QA0202)
+                                                    {
+                                                        <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="OpenTaskPrintControl" class="nav-link p-1 @ViewBag.qa_0202">
+                                                            <p>Open Task & Print Control</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Plannings/pn -----*@
+                        @if (ViewBag.pageID.PN0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.pn_mo">
+                                <a href="#" class="nav-link @ViewBag.pn_a">
+                                    <i class="fas fa-clipboard-check"></i>
+                                    <p>
+                                        Plannings
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    @if (ViewBag.pageID.PN0100)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pn_mo_1">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pn_a_1">
+                                                <p>
+                                                    Customer Tag
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PN0101)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="ImportExcel" class="nav-link p-1 @ViewBag.pn_0101">
+                                                            <p>Import Excel</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0102)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="PrintTag" class="nav-link p-1 @ViewBag.pn_0102">
+                                                            <p>Print Tag</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0103)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="RePrintByProduct" class="nav-link p-1 @ViewBag.pn_0103">
+                                                            <p>Re Print By Product</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0104)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="RePrintByOrderID" class="nav-link p-1 @ViewBag.pn_0104">
+                                                            <p>Re Print By Order ID</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                     @if (ViewBag.pageID.PN0500)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pn_mo_5">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pn_a_5">
+                                                <p>
+                                                    Re Print By MCP
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PN0501)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="InputTagMcp" class="nav-link p-1 @ViewBag.pn_0501">
+                                                            <p>Input Tag Mcp</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0502)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="PrintTagMCP" class="nav-link p-1 @ViewBag.pn_0502">
+                                                            <p>Print Tag MCP</p>
+                                                        </a>
+                                                    }
+                                                   @* @if (ViewBag.pageID.PN0506)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="CheckTagMCP" class="nav-link p-1 @ViewBag.pn_0506">
+                                                            <p>Check Tag</p>
+                                                        </a>
+                                                    } *@
+                                                    @if (ViewBag.pageID.PN0507)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="CheckAreaMCP" class="nav-link p-1 @ViewBag.pn_0507">
+                                                            <p>Check Area</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0504)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="CheckDeliveryMCP" class="nav-link p-1 @ViewBag.pn_0504">
+                                                            <p>Check Delivery</p>
+                                                        </a>
+                                                    }
+                                                    @* @if (ViewBag.pageID.PN0505)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="DeliveryStatusDashboard" class="nav-link p-1 @ViewBag.pn_0505">
+                                                            <p>Delivery Status Dashboard</p>
+                                                        </a>
+                                                    } *@
+                                                    @if (ViewBag.pageID.PN0503)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="RePrintTagMCP" class="nav-link p-1 @ViewBag.pn_0503">
+                                                            <p>Re Print Tag MCP</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PN0200)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pn_mo_2">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pn_a_2">
+                                                <p>
+                                                    Route Card
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PN0201)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="TransferRouteCard" class="nav-link p-1 @ViewBag.pn_0201">
+                                                            <p>Transfer Route Card</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0202)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="ConfirmHistory" class="nav-link p-1 @ViewBag.pn_0202">
+                                                            <p>Confirm History</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    @if (ViewBag.pageID.PN0300)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pn_mo_3">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pn_a_3">
+                                                <p>
+                                                    แผนจัดส่ง
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PN0301)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="CustomerInvoice" class="nav-link p-1 @ViewBag.pn_0301">
+                                                            <p>Cust Invoice Tag</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0302)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="ImportDeliveryPlane" class="nav-link p-1 @ViewBag.pn_0302">
+                                                            <p>Import แผนจัดส่ง</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PN0303)
+                                                    {
+                                                        <a asp-area="" asp-controller="Plannings_Forms_" asp-action="OverViewDeliveryPlan" class="nav-link p-1 @ViewBag.pn_0303">
+                                                            <p>บันทึก INV ตามแผนจัดส่ง</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PN0001)
+                                        {
+                                            <a asp-area="" asp-controller="Plannings_Forms_" asp-action="CustomerInvoicePrint" class="nav-link p-1 @ViewBag.pn_0001">
+                                                <p>Customer Invoice (Re Print)</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PN0002)
+                                        {
+                                            <a asp-area="" asp-controller="Plannings_Forms_" asp-action="BalanceFG" class="nav-link p-1 @ViewBag.pn_0002">
+                                                <p>Balance FG</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PN0003)
+                                        {
+                                            <a asp-area="" asp-controller="Plannings_Forms_" asp-action="ImportForecastLogs" class="nav-link p-1 @ViewBag.pn_0003">
+                                                <p>Import Forecast Logs</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.PN0004)
+                                        {
+                                            <a asp-area="" asp-controller="Plannings_Forms_" asp-action="ProductionOrdersMaintain" class="nav-link p-1 @ViewBag.pn_0004">
+                                                <p>Production Orders Maintain</p>
+                                            </a>
+                                        }
+                                    </li>
+                                    @if (ViewBag.pageID.PD0400)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.pn_mo_4">
+                                            <a href="#" class="nav-link p-1 @ViewBag.pn_a_4">
+                                                <p>
+                                                    Plan Calculate SEQ
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.PD0401)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="CreateCalculateSEQ" class="nav-link p-1">
+                                                            <p>Create Calculate SEQ</p>
+                                                        </a>
+                                                    }
+                                                    @if (ViewBag.pageID.PD0402)
+                                                    {
+                                                        <a asp-area="" asp-controller="Production_Forms_" asp-action="ViewCalculateSEQ" class="nav-link p-1">
+                                                            <p>View Calculate SEQ</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.PC0501)
+                                        {
+                                            <a asp-area="" asp-controller="Purchase_Forms_" asp-action="BalanceMaterial2" class="nav-link p-1">
+                                                <p>Balance Material</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Human Resource/hr -----*@
+                        @if (ViewBag.pageID.HR0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.hr_mo">
+                                <a href="#" class="nav-link @ViewBag.hr_a">
+                                    <i class="fas fa-user-tie"></i>
+                                    <p>
+                                        Human Resource
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.HR0001)
+                                        {
+                                            <a asp-area="" asp-controller="HumanResource_Forms_" asp-action="InpotDataToilet" class="nav-link p-1 @ViewBag.hr_a_1">
+                                                <p>Import Data Toilet</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        @*----- Information Technology/IT -----*@
+                        @*@if (pageID.IT)*@
+                        @if (!true)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.it_mo">
+                                <a href="#" class="nav-link @ViewBag.it_a">
+                                    <i class="fa-solid fa-desktop"></i>
+                                    <p>
+                                        Information Technology
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="AccessPermission" class="nav-link p-1 @ViewBag.it_a_1">
+                                            <p>Access Permission</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="GetExcelLoopText" class="nav-link p-1">
+                                            <p>Get Excel Loop Text</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="ExcelToSoap" class="nav-link p-1">
+                                            <p>Excel To Soap</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="InputOrderID" class="nav-link p-1">
+                                            <p>Input Order ID</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="InputDemandSales" class="nav-link p-1">
+                                            <p>Input Demand Sales</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="InputCreateIdentifiedStock" class="nav-link p-1">
+                                            <p>Create Identified Stock</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode" class="nav-link p-1">
+                                            <p>Test Code</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode2" class="nav-link p-1">
+                                            <p>Test Code2</p>
+                                         </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode3" class="nav-link p-1">
+                                            <p>Test Code3</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode4" class="nav-link p-1">
+                                            <p>Test Code4</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode5" class="nav-link p-1">
+                                            <p>Test Code5</p>
+                                        </a>
+                                        <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode6" class="nav-link p-1">
+                                            <p>Test Code6</p>
+                                        </a>
+                                        <a href="/viewsReport/R_TestCode1.html" class="nav-link p-1">
+                                            <p>R Test Code 1</p>
+                                        </a>
+                                        <a href="/viewsReport/R_TestCode2.html" class="nav-link p-1">
+                                            <p>R Test Code 2</p>
+                                        </a>
+                                        <a href="/viewsReport/R_TestCode3.html" class="nav-link p-1">
+                                            <p>R Test Code 3</p>
+                                        </a>
+                                        @*
+
+                                            <a asp-area="" asp-controller="InformationTechnology" asp-action="TestCode7" class="nav-link p-1">
+                                                <p>Test Code7</p>
+                                            </a>*@
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+
+                        <li class="nav-header">OUT SOURCE</li>
+                        @*----- Out Source/os -----*@
+                        @if (ViewBag.pageID.OS0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.os_mo">
+                                <a href="#" class="nav-link @ViewBag.os_a">
+                                    <i class="fas fa-laptop-house"></i>
+                                    <p>
+                                        Out Source
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    @if (ViewBag.pageID.OS0100)
+                                    {
+                                        <li class="nav-item has-treeview @ViewBag.os_mo_1">
+                                            <a href="#" class="nav-link p-1 @ViewBag.os_a_1">
+                                                <p>
+                                                    Setting
+                                                    <i class="right fas fa-angle-left" style="top:0.5rem"></i>
+                                                </p>
+                                            </a>
+                                            <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                                <li class="nav-item">
+                                                    @if (ViewBag.pageID.OS0101)
+                                                    {
+                                                        <a asp-area="" asp-controller="OutSource_Forms_" asp-action="ProductRelateLine" class="nav-link p-1 @ViewBag.os_0101">
+                                                            <p>Product Relate Line</p>
+                                                        </a>
+                                                    }
+                                                </li>
+                                            </ul>
+                                        </li>
+                                    }
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.OS0001)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Forms_" asp-action="PO_Group" class="nav-link p-1 @ViewBag.os_0001">
+                                                <p>PO Group</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OS0002)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Forms_" asp-action="RecieveTacking" class="nav-link p-1 @ViewBag.os_0002">
+                                                <p>Recieve Tacking</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OS0003)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Forms_" asp-action="ProcessControl" class="nav-link p-1 @ViewBag.os_0003">
+                                                <p>Process Control</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OS0004)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Forms_" asp-action="OpenTaskPrintControl" class="nav-link p-1 @ViewBag.os_0004">
+                                                <p>Open Task & Print Control</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OS0005)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Forms_" asp-action="RecieveHistory" class="nav-link p-1 @ViewBag.os_0005">
+                                                <p>Recieve History</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        @*----- Out Source Problem/op -----*@
+                        @if (ViewBag.pageID.OP0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.op_mo">
+                                <a href="#" class="nav-link @ViewBag.op_a">
+                                    <i class="fas fa-laptop-house"></i>
+                                    <p>
+                                        Out Source Problem
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.OP0001)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Problem_Forms_" asp-action="ProcessControl" class="nav-link p-1 @ViewBag.op_0001">
+                                                <p>Process Control</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OP0002)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Problem_Forms_" asp-action="QualityProblem" class="nav-link p-1 @ViewBag.op_0002">
+                                                <p>Quality Problem</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OP0003)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Problem_Forms_" asp-action="NgTask" class="nav-link p-1 @ViewBag.op_0003">
+                                                <p>Ng Task</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+                        @*----- Out Source Onhand/oo -----*@
+                        @if (ViewBag.pageID.OO0000)
+                        {
+                            <li class="nav-item has-treeview hth @ViewBag.oso_mo">
+                                <a href="#" class="nav-link @ViewBag.oso_a">
+                                    <i class="fas fa-laptop-house"></i>
+                                    <p>
+                                        Out Source Onhand
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        @if (ViewBag.pageID.OO0001)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="PurchaseOrderRemain" class="nav-link p-1 @ViewBag.oo_0001">
+                                                <p>Purchase Order Remain</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OO0002)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="StockOverView" class="nav-link p-1 @ViewBag.oo_0002">
+                                                <p>Stock Over View</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OO0003)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="ViewStockDetail" class="nav-link p-1 @ViewBag.oo_0003">
+                                                <p>View Stock Detail</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OO0004)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="ReceiveStock" class="nav-link p-1 @ViewBag.oo_0004">
+                                                <p>Receive Stock</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OO0005)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="IssueStock" class="nav-link p-1 @ViewBag.oo_0005">
+                                                <p>Issue Stock</p>
+                                            </a>
+                                        }
+                                        @if (ViewBag.pageID.OO0006)
+                                        {
+                                            <a asp-area="" asp-controller="OutSource_Onhand_Forms_" asp-action="PrintTag" class="nav-link p-1 @ViewBag.oo_0006">
+                                                <p>Issue Stock (RePrint Tag)</p>
+                                            </a>
+                                        }
+                                    </li>
+                                </ul>
+                            </li>
+                        }
+
+                        <li class="nav-header">Plan Machine</li>
+                        @*----- Plan Machine Crimping/pm -----*@
+                        @if (ViewBag.pageID.PM0000)
+                        {
+                            @if (ViewBag.pageID.PM0001)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_1">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="PlanMachineCrimping" class="nav-link @ViewBag.pmc_a_1">
+                                        <i class="fas fa-cogs"></i>
+                                        <p>Plan Machine Crimping</p>
+                                    </a>
+                                </li>
+                            }
+                            @if (ViewBag.pageID.PM0005)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_5">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="RequestMaterial" class="nav-link @ViewBag.pmc_a_5">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        <p>Request Material</p>
+                                    </a>
+                                </li>
+                            }
+                            @if (false)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_6">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="MachineWork" class="nav-link @ViewBag.pmc_a_6">
+                                        <i class="fas fa-chart-bar"></i>
+                                        <p>Machine Work</p>
+                                    </a>
+                                </li>
+                            }
+                            @if (ViewBag.pageID.PM0002)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_2">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="PlanMachineInprocess" class="nav-link @ViewBag.pmc_a_2">
+                                        <i class="fas fa-clipboard"></i>
+                                        <p>Plan Inprocess</p>
+                                    </a>
+                                </li>
+                            }
+                            @if (ViewBag.pageID.PM0003)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_3">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="PlanMachineFinished" class="nav-link @ViewBag.pmc_a_3">
+                                        <i class="fas fa-clipboard-check"></i>
+                                        <p>Plan Finished</p>
+                                    </a>
+                                </li>
+                            }
+                            @if (ViewBag.pageID.PM0004)
+                            {
+                                <li class="nav-item has-treeview hth @ViewBag.pmc_mo_4">
+                                    <a asp-controller="PlanMachineCrimping_" asp-action="WorkingLog" class="nav-link @ViewBag.pmc_a_4">
+                                        <i class="fas fa-clipboard-list"></i>
+                                        <p>Working Log</p>
+                                    </a>
+                                </li>
+                            }
+                        }
+                        @*----- Detached/'' -----*@
+                        @*<li class="nav-item has-treeview hth">
+                                <a href="#" class="nav-link">
+                                    <i class="far fa-clipboard"></i>
+                                    <p>
+                                        Detached
+                                        <i class="right fas fa-angle-left"></i>
+                                    </p>
+                                </a>
+                                <ul class="nav nav-treeview" style="border-left:2px solid white;margin-left:20px">
+                                    <li class="nav-item">
+                                        <a asp-area="" asp-controller="Detached_Forms_" asp-action="CheckTagDaikin" class="nav-link p-1">
+                                            <p>Check Tag Daikin</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </li>*@
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <div class="content-wrapper">
+            @RenderBody()
+        </div>
+        <footer class="main-footer">
+
+            <strong>&copy;2020  TLP - DataCenter Version : 2</strong>
+            <strong style="float: right;">@ViewBag.IDView</strong>
+        </footer>
+    </div>
+
+    <script src="~/plugins/angular-1.8.0/angular.min.js"></script>
+    <script src="~/viewsScripts/App.js"></script>
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/plugins/moment/moment.min.js"></script>
+    <script src="~/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="~/plugins/select2/js/select2.full.min.js"></script>
+    <script src="~/dist/js/adminlte.min.js"></script>
+    <script src="~/dist/js/demo.js"></script>
+    <script src="~/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="~/js/dataTable/jquery.dataTables.min.js"></script>
+    <script src="~/plugins/toastr/toastr.min.js"></script>
+    <script src="~/js/angular/ui-bootstrap.js"></script>
+    <script src="~/js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="~/js/angular/underscore.js"></script>
+    <script src="~/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="~/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="~/plugins/jszip/jszip.min.js"></script>
+    <script src="~/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="~/plugins/overlayScrollbars/js/jquery.overlayScrollbars.min.js"></script>
+    <script src="~/plugins/bootstrap-switch/js/bootstrap-switch.min.js"></script>
+    <script src="~/plugins/bs-custom-file-input/bs-custom-file-input.min.js"></script>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/modules/drilldown.js"></script>
+
+    <script src="~/js/xlsx/jszip.js"></script>
+    <script src="~/js/xlsx/xlsx.js"></script>
+
+    <script type="text/javascript">
+        $(".nav-sidebar > li.hth").on("click", function (e) {
+        if (this.className == 'nav-item has-treeview hth') {
+                $(".nav-sidebar > li").removeClass("menu-open");
+                $(".nav-sidebar > li").removeClass("menu-is-opening");
+                $(".nav-sidebar li ul.nav-treeview").slideUp();
+                $(".nav-sidebar > li > ul > li").removeClass("menu-open");
+                $(".nav-sidebar > li > ul > li").removeClass("menu-is-opening");
+        }
+    });
+
+        $('#logout').on("click", function (e) {
+        document.cookie = 'tlp=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT;';
+        location.replace("/InformationTechnology/login")
+        });
+
+    var jsonUserId = '@ViewBag.id';
+
+    document.getElementById('mainShow').classList.add(lightDark());
+
+
+    </script>
+
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>
+
+
+
+

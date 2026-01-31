@@ -1,0 +1,542 @@
+﻿@{
+    ViewBag.Title = "Product Cost Estimates";
+    ViewBag.IDView = "DATA-CENTER-MK-0002";
+    ViewBag.mk_mo = "menu-open";
+    ViewBag.mk_a = "active";
+    ViewBag.mk_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+    span.dn {
+        display:none; 
+    }
+
+    #table1 tbody td:nth-of-type(6),
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(13),
+    #table1 tbody td:nth-of-type(14) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table1 tbody td:nth-of-type(7) {
+        color:blue;
+    }
+
+    #table1 tbody td:nth-of-type(9) {
+         background-color: #ff9797;
+    }
+
+    #table1 tbody td:nth-of-type(10) {
+         background-color: #f3ffbf;
+    }
+
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(13) {
+         background-color: #b5f7b5;
+    }
+
+    #table1 tbody td:nth-of-type(14) {
+         background-color: #58ff58;
+    }
+
+    #table2 tbody td:nth-of-type(3),
+    #table2 tbody td:nth-of-type(4),
+    #table2 tbody td:nth-of-type(5) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table2 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(7),
+    #table2 tbody td:nth-of-type(8),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(11) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table2 tbody td:nth-of-type(4) {
+        color:blue;
+    }
+
+    #table2 tbody td:nth-of-type(6) {
+         background-color: #ff9797;
+    }
+
+    #table2 tbody td:nth-of-type(7) {
+         background-color: #f3ffbf;
+    }
+
+    #table2 tbody td:nth-of-type(8),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10) {
+         background-color: #b5f7b5;
+    }
+
+    #table2 tbody td:nth-of-type(11) {
+         background-color: #58ff58;
+    }
+
+    #table3 tbody td:nth-of-type(4),
+    #table3 tbody td:nth-of-type(5) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table3 tbody td:nth-of-type(6),
+    #table3 tbody td:nth-of-type(7),
+    #table3 tbody td:nth-of-type(8),
+    #table3 tbody td:nth-of-type(9),
+    #table3 tbody td:nth-of-type(10) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table3 tbody td:nth-of-type(7),
+    #table3 tbody td:nth-of-type(8),
+    #table3 tbody td:nth-of-type(9) {
+         background-color: #b5f7b5;
+    }
+
+    #table3 tbody td:nth-of-type(10) {
+         background-color: #58ff58;
+    }
+
+    #table4 tbody td:nth-of-type(2),
+    #table4 tbody td:nth-of-type(3),
+    #table4 tbody td:nth-of-type(4) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table4 tbody td:nth-of-type(5),
+    #table4 tbody td:nth-of-type(6),
+    #table4 tbody td:nth-of-type(7),
+    #table4 tbody td:nth-of-type(8),
+    #table4 tbody td:nth-of-type(9) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table4 tbody td:nth-of-type(3) {
+        color:blue;
+    }
+
+    #table4 tbody td:nth-of-type(5) {
+         background-color: #f3ffbf;
+    }
+
+    #table4 tbody td:nth-of-type(6),
+    #table4 tbody td:nth-of-type(7),
+    #table4 tbody td:nth-of-type(8) {
+         background-color: #b5f7b5;
+    }
+
+    #table4 tbody td:nth-of-type(9) {
+         background-color: #58ff58;
+    }
+
+    #table5 tbody td:nth-of-type(3),
+    #table5 tbody td:nth-of-type(4),
+    #table5 tbody td:nth-of-type(5) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table5 tbody td:nth-of-type(6),
+    #table5 tbody td:nth-of-type(7),
+    #table5 tbody td:nth-of-type(8),
+    #table5 tbody td:nth-of-type(9),
+    #table5 tbody td:nth-of-type(10) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table5 tbody td:nth-of-type(4) {
+        color:blue;
+    }
+
+    #table5 tbody td:nth-of-type(6) {
+         background-color: #f3ffbf;
+    }
+
+    #table5 tbody td:nth-of-type(7),
+    #table5 tbody td:nth-of-type(8),
+    #table5 tbody td:nth-of-type(9) {
+         background-color: #b5f7b5;
+    }
+
+    #table5 tbody td:nth-of-type(10) {
+         background-color: #58ff58;
+    }
+
+    #table6 tbody td:nth-of-type(4),
+    #table6 tbody td:nth-of-type(5) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table6 tbody td:nth-of-type(6),
+    #table6 tbody td:nth-of-type(7),
+    #table6 tbody td:nth-of-type(8),
+    #table6 tbody td:nth-of-type(9),
+    #table6 tbody td:nth-of-type(10) {
+        padding-right:8px;
+        text-align:right;
+    }
+    
+    #table6 tbody td:nth-of-type(7),
+    #table6 tbody td:nth-of-type(8),
+    #table6 tbody td:nth-of-type(9) {
+         background-color: #b5f7b5;
+    }
+
+    #table6 tbody td:nth-of-type(10) {
+         background-color: #58ff58;
+    }
+
+    #table7 tbody td:nth-of-type(3),
+    #table7 tbody td:nth-of-type(4) {
+        padding-left:8px;
+        text-align:left;
+    }
+
+    #table7 tbody td:nth-of-type(5),
+    #table7 tbody td:nth-of-type(6),
+    #table7 tbody td:nth-of-type(7),
+    #table7 tbody td:nth-of-type(8),
+    #table7 tbody td:nth-of-type(9) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+    #table7 tbody td:nth-of-type(6),
+    #table7 tbody td:nth-of-type(7),
+    #table7 tbody td:nth-of-type(8) {
+         background-color: #b5f7b5;
+    }
+
+    #table7 tbody td:nth-of-type(9) {
+         background-color: #58ff58;
+    }
+
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">ลูกค้า</span>
+                            </div>
+                            <select id="selectCustomer" class="form-control select2"></select>
+						</div>
+                    </div>
+                    <div class="col-7 col-sm-7 col-md-7 col-lg-7 col-xl-7">
+                        <div class="input-group">
+                            <a class="btn btn-app bg-primary mr-2" style="padding: .375rem .75rem; margin:0px;height:auto;font-size: 1rem;border-radius: .25rem;" ng-click="m.aClickDataList()">
+                                <span class="badge bg-teal" style="font-size: 14px;" ng-bind="m.dataList.length">0</span>
+                                เปรียบเทียบ List
+                            </a>
+                            <button class="btn bg-primary ml-2 mr-1" ng-click="m.buttonClickClearList()">Clear List</button>
+                            <button class="btn bg-primary ml-1" ng-click="m.buttonClickModalInputLink()">Sync ข้อมูล</button>
+						</div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th>#</th>
+                                    <th class="p18">#</th>
+                                    <th class="p18">Cust ID</th>
+                                    <th class="p18">Product Id</th>
+                                    <th class="p18">Product Name</th>
+                                    <th class="p18">Product Detail</th>
+                                    <th class="p18">Product Weight</th>
+                                    <th class="p18">Outsource Cost</th>
+                                    <th class="p18">Material Cost</th>
+                                    <th class="p18">Over Head Cost</th>
+                                    <th class="p18">Service Cost</th>
+                                    <th class="p18">Total Cost</th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPopUpDataTable23">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">รายละเอียด</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Cust ID</th>
+                                        <th>Product Cust</th>
+                                        <th>Product Id</th>
+                                        <th>Product Name</th>
+                                        <th>Product Detail</th>
+                                        <th>Weight</th>
+                                        <th>Outsource Cost</th>
+                                        <th>Material Cost</th>
+                                        <th>Over Head Cost</th>
+                                        <th>Service Cost</th>
+                                        <th>Total Cost</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <table id="table3" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cost Type</th>
+                                        <th>Original GL ID</th>
+                                        <th>Material ID</th>
+                                        <th>Material Name</th>
+                                        <th>Value Qty</th>
+                                        <th>Material Cost</th>
+                                        <th>Over Head Cost</th>
+                                        <th>Service Cost</th>
+                                        <th>Total Cost</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTableList">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-info">
+                <div class="modal-header">
+                    <h4 class="modal-title">เปรียบเทียบข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <select style="float:left;height:38px" ng-options="option.text for option in m.selectGetDataTable456.data track by option.value" ng-model="m.selectGetDataTable456.index" ng-change="m.buttonChangeSelectTable456()"></select>
+                            <button class="btn bg-primary ml-2" ng-click="m.buttonClickReport()">Print</button>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <table id="table4" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Cust ID</th>
+                                        <th>Product Detail</th>
+                                        <th>Product Id</th>
+                                        <th>Product Name</th>
+                                        <th>Outsource Cost</th>
+                                        <th>Material Cost</th>
+                                        <th>Over Head Cost</th>
+                                        <th>Service Cost</th>
+                                        <th>Total Cost</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <table id="table5" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>Cust ID</th>
+                                        <th>Product Cust</th>
+                                        <th>Product Detail</th>
+                                        <th>Product Id</th>
+                                        <th>Product Name</th>
+                                        <th>Outsource Cost</th>
+                                        <th>Material Cost</th>
+                                        <th>Over Head Cost</th>
+                                        <th>Service Cost</th>
+                                        <th>Total Cost</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <table id="table6" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Cost Type Name</th>
+                                        <th>Original GL ID</th>
+                                        <th>Material ID</th>
+                                        <th>Material Name</th>
+                                        <th>Value Qty</th>
+                                        <th>Material Cost</th>
+                                        <th>OverHead Cost</th>
+                                        <th>Service Cost</th>
+                                        <th>Total Cost</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark" id="divButton">
+                    <button type="button" class="btn btn-primary" ng-click="m.buttonClickBack()"><</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.buttonClickNext()">></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInputLink">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="" id="mLinkLoad" style="display:none">
+                    <i class="fas fa-2x fa-sync fa-spin"></i>
+                </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Sync</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark text-center">
+                    <input id="ipBarCode" autofocus />
+                    <div class="mt-2">
+                        <button type="button" class="btn btn-primary" ng-click="m.buttonClickBtnSync()">Sync</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Marketing_Forms_/ProductCostEstimates.js"></script>
+    <script type="text/javascript"></script>
+}

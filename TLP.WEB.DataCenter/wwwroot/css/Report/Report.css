@@ -1,0 +1,263 @@
+﻿p {
+    display: block;
+    margin-top: 0mm;
+    margin-bottom: 0mm;
+    margin-left: 0mm;
+    margin-right: 0mm;
+}
+
+body {
+    background: rgb(204,204,204);
+}
+/*page[size="A4"] {
+  background: white;
+  width: 21cm;
+  height: 29.7cm;
+  display: block;
+  margin: 0 auto;
+  margin-bottom: 0.5cm;
+  box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}*/
+
+page[size="INVOICE"] {
+    background: white;
+    width: 230mm;
+    height: 280mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+
+page[size="A4"] {
+    background: white;
+    width: 210mm;
+    height: 297mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 5mm;
+    box-shadow: 0 0 5mm rgba(0,0,0,0.5);
+}
+
+page[size="A4L"] {
+    background: white;
+    width: 297mm;
+    height: 210mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+
+page[size="A4LCOPY"] {
+    background: white;
+    width: 279mm;
+    height: 202mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+
+page[size="A5L"] {
+    background: white;
+    width: 210mm;
+    height: 148mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);
+}
+
+page[size="A6L"] {
+    background: white;
+    width: 148mm;
+    height: 105mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.0cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+page[size="CUSTAG"] {
+    background: white;
+    width: 104mm;
+    height: 59.6mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.0cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+page[size="INVOICETAG"] {
+    background: white;
+    width: 104mm;
+    height: 49.5mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.0cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+page[size="OS"] {
+    background: white;
+    width: 80mm;
+    /*height: 297mm;*/
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.0cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+page[size="CUSTAGTCTC"] {
+    background: white;
+    width: 100mm;
+    height: 19mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+page[size="CUSTAGTCTC4"] {
+    background: white;
+    width: 100mm;
+    height: 40mm;
+    display: block;
+    margin: 0 auto;
+    margin-bottom: 0.5cm;
+    /*box-shadow: 0 0 0.5cm rgba(0,0,0,0.5);*/
+}
+
+@media print {
+    body, page[size="INVOICE"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="A4"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="A4L"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="A4LCOPY"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="A5L"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="A6L"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="CUSTAG"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="CUSTAGTCTC"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="CUSTAGTCTC4"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="INVOICETAG"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+
+    body, page[size="OS"] {
+        margin: 0;
+        box-shadow: 0;
+    }
+}
+
+.table-bordered-delivery {
+    border: 1px solid #dddddd;
+}
+
+    .table-bordered-delivery > thead > tr > th {
+        border: 1px solid #000;
+    }
+
+    .table-bordered-delivery > tbody > tr > th,
+    .table-bordered-delivery > tfoot > tr > th,
+    .table-bordered-delivery > thead > tr > td,
+    .table-bordered-delivery > tbody > tr > td,
+    .table-bordered-delivery > tfoot > tr > td {
+        border: 1px solid #dddddd;
+    }
+
+    .table-bordered-delivery > thead > tr > th,
+    .table-bordered-delivery > thead > tr > td {
+        border-bottom-width: 2px;
+    }
+
+@media (max-width: 768px) {
+    .table-responsive-delivery {
+        width: 100%;
+        margin-bottom: 15px;
+        overflow-x: scroll;
+        overflow-y: hidden;
+        border: 1px solid #dddddd;
+    }
+
+        .table-responsive-delivery > .table {
+            margin-bottom: 0;
+            background-color: #fff;
+        }
+
+            .table-responsive-delivery > .table > thead > tr > th,
+            .table-responsive-delivery > .table > tbody > tr > th,
+            .table-responsive-delivery > .table > tfoot > tr > th,
+            .table-responsive-delivery > .table > thead > tr > td,
+            .table-responsive-delivery > .table > tbody > tr > td,
+            .table-responsive-delivery > .table > tfoot > tr > td {
+                white-space: nowrap;
+            }
+
+        .table-responsive-delivery > .table-bordered-delivery {
+            border: 0;
+        }
+
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr > th:first-child,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr > th:first-child,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr > th:first-child,
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr > td:first-child,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr > td:first-child,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr > td:first-child {
+                border-left: 0;
+            }
+
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr > th:last-child,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr > th:last-child,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr > th:last-child,
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr > td:last-child,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr > td:last-child,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr > td:last-child {
+                border-right: 0;
+            }
+
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr:last-child > th,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr:last-child > th,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr:last-child > th,
+            .table-responsive-delivery > .table-bordered-delivery > thead > tr:last-child > td,
+            .table-responsive-delivery > .table-bordered-delivery > tbody > tr:last-child > td,
+            .table-responsive-delivery > .table-bordered-delivery > tfoot > tr:last-child > td {
+                border-bottom: 0;
+            }
+}

@@ -1,0 +1,640 @@
+﻿@{
+    ViewBag.Title = "Plan Machine Crimping";
+    ViewBag.IDView = "DATA-CENTER-PM-0001";
+    ViewBag.pm_mo_1 = "menu-open";
+    ViewBag.pm_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    input[type=checkbox] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+
+    .w-159 {
+        width: 159.45px
+    }
+
+    .textbtnred {
+        position: absolute;
+        top: 4px;
+        right: 103px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.table thead td, table.dataTable thead th,
+    table.table tbody td, table.dataTable tbody th,
+    table.table tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card-body.p-0 .table tbody > tr > td:first-of-type, .card-body.p-0 .table tbody > tr > th:first-of-type, .card-body.p-0 .table tfoot > tr > td:first-of-type, .card-body.p-0 .table tfoot > tr > th:first-of-type, .card-body.p-0 .table thead > tr > td:first-of-type, .card-body.p-0 .table thead > tr > th:first-of-type {
+        padding-left: 0rem;
+    }
+
+    .card-body.p-0 .table tbody > tr > td:last-of-type, .card-body.p-0 .table tbody > tr > th:last-of-type, .card-body.p-0 .table tfoot > tr > td:last-of-type, .card-body.p-0 .table tfoot > tr > th:last-of-type, .card-body.p-0 .table thead > tr > td:last-of-type, .card-body.p-0 .table thead > tr > th:last-of-type {
+        padding-right: 0rem;
+    }
+
+    #table4 tbody td:nth-of-type(2),
+    #table2 tbody td:nth-of-type(5),
+    #table3 tbody td:nth-of-type(4) {
+        text-align: left;
+        padding-left: 4px;
+    }
+
+    #table4 tbody td:nth-of-type(3),
+    #table4 tbody td:nth-of-type(4),
+    #table4 tbody td:nth-of-type(5),
+    #table2 tbody td:nth-of-type(8),
+    #table3 tbody td:nth-of-type(6) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+
+    #table3 tbody td:nth-of-type(2),
+    #table3 tbody td:nth-of-type(3) {
+        font-weight: bolder;
+    }
+
+    .dataTables_scrollBody {
+        overflow-x: hidden !important;
+        overflow-y: auto !important;
+    }
+
+    @@media (min-width: 768px) {
+        .col3 {
+            max-width: 35%
+        }
+
+        .col9 {
+            max-width: 65%
+        }
+    }
+
+    @@media (min-width: 993px) {
+        .col3 {
+            max-width: 35%
+        }
+
+        .col9 {
+            max-width: 65%
+        }
+    }
+
+    @@media (min-width: 1150px) {
+        .col3 {
+            max-width: 30%
+        }
+
+        .col9 {
+            max-width: 70%
+        }
+    }
+
+    @@media (min-width: 1310px) {
+        .col3 {
+            max-width: 25%
+        }
+
+        .col9 {
+            max-width: 75%
+        }
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col3" style="min-width: 250px">
+            <div class="card" style="height: calc(100vh - 160px); min-height:380px;min-width:250px">
+                <div class="card-header bg-primary">
+                    <div><h5 style="display: inline-block;">In Plan</h5><i class="fas fa-search float-right" style="font-size:18px; cursor:pointer" ng-click="m.clickSearchData1()"></i></div>
+                    <h6 ng-bind="'UpData Time : ' + m.dataShow1"></h6>
+                </div>
+                <div class="card-body py-0 px-2">
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <select class="form-control" id="selectData1">
+                                <option value="Auto">Auto</option>
+                                <option value="Cutting">Cutting</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Mcehine</span>
+                            </div>
+                            <select class="form-control select2" id="select2Data1"></select>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text bg-success" style="cursor:pointer" ng-click="m.clickGetDataHighcharts1()">Report</span>
+                            </div>
+                            <input type="text" class="form-control" onclick="this.value=null" ng-keyup="m.keyupTaskID($event)" id="inputTaskID" />
+                        </div>
+                    </div>
+                    <div>
+                        <table id="table1" class="table table-bordered table-hover" ondrop="angular.element(this).scope().drop(event,'Plan')" ondragover="angular.element(this).scope().allowDrop(event)">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>Product Name</th>
+                                    <th>Due Date</th>
+                                    <th>Cust</th>
+                                    <th>#</th>
+                                    <th></th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col9">
+            <div class="table-responsive p-0" style="height:calc(100vh - 160px);">
+                <div class="row m-0">
+                    <div class="col-12 col-sm-6 col-md-12 col-lg-6 col-xl-4 p-1" ng-repeat="i in m.dataShow2">
+                        <div class="card card-default color-palette-box">
+                            <div class="card-header p-0">
+                                <div style="height:55px;display: flex;flex-wrap: nowrap">
+                                    <div class="card-title py-2 text-white text-center" style="width:40%;background-color:forestgreen;height:100%;display:flex;align-items:center;justify-content:center;max-width:130px" ng-style="m.styleCssHtml1(i.errorStatus)">
+                                        <b style="font-size: 20px;" ng-bind="i.id"></b>
+                                    </div>
+                                    <div class="card-title p-2 text-center" style="width:100%;background-color:#d2f9d2;height:100%;display:flex;align-items:center;justify-content:space-between;" ng-style="m.styleCssHtml2(i.errorStatus)">
+                                        <b style="font-size: 14px;" ng-bind="i.macName + ' / ' + i.planDetail.length + ' รายการ / ' + i.sum + ' Circuit'"></b>
+                                        <i class="fas fa-search float-right" style="font-size:18px; cursor:pointer" ng-click="m.clickSearchData2(i.id,i.macName)"></i>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="card-body p-0">
+                                <div class="w-100">
+                                    <table class="table table-bordered mb-0">
+                                        <tbody ondragover="angular.element(this).scope().allowDrop(event)" ondrop="angular.element(this).scope().drop(event,$(this)[0].children[0].cells[7].innerHTML)">
+                                            <tr style="height:47px" ondragstart="angular.element(this).scope().drag(event,$(this)[0].cells[7].innerHTML, 0)" draggable="{{i.planDetail[0].productionOrderID ? true : false }}" ng-style="m.styleCssHtml(i.planDetail[0])">
+                                                <td ng-show="m.swapTd && m.swapHtmlTd(i.planDetail[0])" colspan="4"><b ng-bind="m.swapHtmlB(i.planDetail[0])"></b></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[0])" class="font-weight-bold" ng-bind="i.planDetail[0].productionOrderID"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[0])" class="text-left" ng-bind="i.planDetail[0].productName"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[0])" ng-bind="i.planDetail[0].dueDate"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[0])">
+                                                    <div ng-bind="i.planDetail[0].cust"></div>
+                                                    <div class="text-danger font-weight-bold" ng-bind="i.planDetail[0].planed"></div>
+                                                </td>
+
+                                                <td><button type="button" class="btn btn-primary" style="padding: 0px 5px;" ng-click="m.openDetail(i.id,0)" ng-show="i.planDetail[0].productionOrderID ? true : false"><i class="fas fa-ellipsis-v"></i></button></td>
+                                                <td>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[0].id,true,false)" ng-show="i.planDetail[0].productionOrderID ? true : false" style="cursor: pointer;vertical-align: top;width: 100%;font-size: 20px;" class="fas fa-caret-up text-success"></i></div>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[0].id,false,true)" ng-show="i.planDetail[0].productionOrderID ? true : false" style="cursor: pointer;vertical-align: bottom;width: 100%;font-size: 20px;" class="fas fa-caret-down text-danger"></i></div>
+                                                </td>
+                                                <td ng-bind="i.id" class="ng-hide"></td>
+                                            </tr>
+                                            <tr style="height:47px" ondragstart="angular.element(this).scope().drag(event,$(this)[0].cells[7].innerHTML, 1)" draggable="{{i.planDetail[1].productionOrderID ? true : false }}" ng-style="m.styleCssHtml(i.planDetail[1])">
+                                                <td ng-show="m.swapTd && m.swapHtmlTd(i.planDetail[1])" colspan="4"><b ng-bind="m.swapHtmlB(i.planDetail[1])"></b></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[1])" class="font-weight-bold" ng-bind="i.planDetail[1].productionOrderID"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[1])" class="text-left" ng-bind="i.planDetail[1].productName"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[1])" ng-bind="i.planDetail[1].dueDate"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[1])">
+                                                    <div ng-bind="i.planDetail[1].cust"></div>
+                                                    <div class="text-danger font-weight-bold" ng-bind="i.planDetail[1].planed"></div>
+                                                </td>
+                                                <td><button type="button" class="btn btn-primary" style="padding: 0px 5px;" ng-click="m.openDetail(i.id,1)" ng-show="i.planDetail[1].productionOrderID ? true : false"><i class="fas fa-ellipsis-v"></i></button></td>
+                                                <td>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[1].id,true,false)" ng-show="i.planDetail[1].productionOrderID ? true : false" style="cursor: pointer;vertical-align: top;width: 100%;font-size: 20px;" class="fas fa-caret-up text-success"></i></div>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[1].id,false,true)" ng-show="i.planDetail[1].productionOrderID ? true : false" style="cursor: pointer;vertical-align: bottom;width: 100%;font-size: 20px;" class="fas fa-caret-down text-danger"></i></div>
+                                                </td>
+                                                <td ng-bind="i.id" class="ng-hide"></td>
+                                            </tr>
+                                            <tr style="height:47px" ondragstart="angular.element(this).scope().drag(event,$(this)[0].cells[7].innerHTML, 2)" draggable="{{i.planDetail[2].productionOrderID ? true : false }}" ng-style="m.styleCssHtml(i.planDetail[2])">
+                                                <td ng-show="m.swapTd && m.swapHtmlTd(i.planDetail[2])" colspan="4"><b ng-bind="m.swapHtmlB(i.planDetail[2])"></b></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[2])" class="font-weight-bold" ng-bind="i.planDetail[2].productionOrderID"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[2])" class="text-left" ng-bind="i.planDetail[2].productName"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[2])" ng-bind="i.planDetail[2].dueDate"></td>
+                                                <td ng-hide="m.swapTd && m.swapHtmlTd(i.planDetail[2])">
+                                                    <div ng-bind="i.planDetail[2].cust"></div>
+                                                    <div class="text-danger font-weight-bold" ng-bind="i.planDetail[2].planed"></div>
+                                                </td>
+                                                <td><button type="button" class="btn btn-primary" style="padding: 0px 5px;" ng-click="m.openDetail(i.id,2)" ng-show="i.planDetail[2].productionOrderID ? true : false"><i class="fas fa-ellipsis-v"></i></button></td>
+                                                <td>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[2].id,true,false)" ng-show="i.planDetail[2].productionOrderID ? true : false" style="cursor: pointer;vertical-align: top;width: 100%;font-size: 20px;" class="fas fa-caret-up text-success"></i></div>
+                                                    <div style="height:20px"><i ng-click="m.clickUPDownData(i.planDetail[2].id,false,true)" ng-show="i.planDetail[2].productionOrderID ? true : false" style="cursor: pointer;vertical-align: bottom;width: 100%;font-size: 20px;" class="fas fa-caret-down text-danger"></i></div>
+                                                </td>
+                                                <td ng-bind="i.id" class="ng-hide"></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalSearchData">
+        <div class="modal-dialog modal-xl mt-0">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Search Data</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <table id="table2" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>เครื่อง</th>
+                                <th>ชื่อเครื่อง</th>
+                                <th>Task  ID</th>
+                                <th>Order ID</th>
+                                <th>Product Name</th>
+                                <th>Due Date</th>
+                                <th>Cust</th>
+                                <th>Planed</th>
+                                <th>#</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDataMachine">
+        <div class="modal-dialog modal-xl mt-0" style="max-width: 90%;">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Plan Detail</h4>
+                    <h4 class="modal-title" ng-bind="m.dataShow3"></h4>
+                    <button type="button" class="close p-0 m-0" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <table id="table3" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>Index</th>
+                                <th>Task ID</th>
+                                <th>Order ID</th>
+                                <th>Product Name</th>
+                                <th>Due Date</th>
+                                <th>Minute</th>
+                                <th>Date Start</th>
+                                <th>Sum Time</th>
+                                <th>Date End</th>
+                                <th>Cust/Planed</th>
+                                <th>Print Plan</th>
+                                <th>#</th>
+                                <th>#</th>
+                                <th>#</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDataDetail">
+        <div class="modal-dialog modal-lg mt-0">
+            <div class="modal-content bg-primary">
+                <div class="overlay justify-content-center align-items-center" id="divLoadingDetail">
+                    <i class="fas fa-2x fa-sync fa-spin"></i>
+                </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Detail</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Swith Mcehine</span>
+                            </div>
+                            <select id="select2Data2" class="form-control select2"></select>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Task ID</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.dataShow4.taskID" disabled>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Production Order ID</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.dataShow4.productionOrderID" disabled>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Production Name</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.dataShow4.productName" disabled>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Cust</span>
+                            </div>
+                            <input type="text" class="form-control" ng-model="m.dataShow4.cust" disabled>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Due Date</span>
+                            </div>
+                            <input type="text" class="form-control" id="DueDate" onkeydown="return false">
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">Reguest Plan Date</span>
+                            </div>
+                            <input type="text" class="form-control" id="PlanDate" onkeydown="return false">
+                            <span class="input-group-append">
+                                <button type="button" class="btn btn-danger btn-flat" ng-click="m.clickRemovePlanDate()"><i class="fas fa-times"></i></button>
+                            </span>
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="mr-1" style="display: flex;align-items: center;justify-content: center;"><input type="checkbox" name="checkboxPlan" /></div>
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:135.45px;">เตือนหน้างาน</span>
+                            </div>
+                            <input class="form-control" ng-model="m.dataShow4.remark" />
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="mr-1" style="display: flex;align-items: center;justify-content: center;"><input type="checkbox" name="checkboxPlan" /></div>
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:135.45px;">Urgent</span>
+                            </div>
+                            <input class="form-control" ng-model="m.dataShow4.provokeRemark" />
+                        </div>
+                    </div>
+                    <div class="oneLine w-100">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text w-159">อันดับ</span>
+                            </div>
+                            <select class="custom-select" id="selectIndex">
+                                <option ng-repeat="n in m.selectNumber" ng-selected="n.status" ng-bind="n.text" value="{{n.value}}"></option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSave1()">Save</button>
+                    <hr style="width: 100%;border-top: 2px solid #000;">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 p-0">
+                        <p class="mb-0">ตรวจสอบก่อนกด Finished และ Remove ทุกครั้ง !!!</p>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 pl-0">
+                        <table id="table4" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Resource ID</th>
+                                    <th>Product Name</th>
+                                    <th>Planned Qty</th>
+                                    <th>Confirn  Qty</th>
+                                    <th>Open Qty</th>
+                                    <th>Uom</th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                    <button type="button" class="btn btn-block btn-success" ng-click="m.clickModaFinished()">Finished</button>
+                    <button type="button" class="btn btn-block btn-danger mt-1" ng-click="m.clickModaRemove()">Remove</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalFinished">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-success">
+                <div class="modal-header">
+                    <h4 class="modal-title">Finished</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการ Finished หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPutDataApi4()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalRemove">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Remove</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการลบข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickDeleteDataApi1()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalHighcharts">
+        <div class="modal-dialog modal-xl" style="max-width:99%">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">กราฟแสดงผลการ Plan งานเข้าเครื่องจักร</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <dvi class="d-flex">
+                        <div id="container1"></div>
+                        <div id="container2" class="w-100"></div>
+                    </dvi>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSave1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึก</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPutDataApi3()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/PlanMachineCrimping_/PlanMachineCrimping.js"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+    <script type="text/javascript"></script>
+}

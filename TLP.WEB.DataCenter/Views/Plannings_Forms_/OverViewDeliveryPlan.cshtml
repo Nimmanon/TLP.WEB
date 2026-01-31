@@ -1,0 +1,433 @@
+﻿@{
+    ViewBag.Title = "บันทึก INV ตามแผนจัดส่ง";
+    ViewBag.IDView = "DATA-CENTER-PN-0303";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_3 = "menu-open";
+    ViewBag.pn_a_3 = "active";
+    ViewBag.pn_0303 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+	#table2 tbody td:nth-of-type(6),
+	#table2 tbody td:nth-of-type(7),
+	#table2 tbody td:nth-of-type(8),
+	#table2 tbody td:nth-of-type(9) {
+        padding-right:8px;
+        text-align:right;
+    }
+
+	#table2 tbody td:nth-of-type(5) {
+        font-weight: bold;
+		color:blue;
+    }
+
+	#table2 tbody td:nth-of-type(6) {
+        font-weight: bold;
+		color:black;
+    }
+
+	#table2 tbody td:nth-of-type(7) {
+        font-weight: bold;
+		color:red;
+    }
+
+	#table2 tbody td:nth-of-type(8) {
+        font-weight: bold;
+		color:green;
+    }
+
+	#table2 tbody td:nth-of-type(9) {
+        font-weight: bold;
+		color:orange;
+    }
+
+	.alert-infoStyle {
+		color: #0c5460;
+		background-color: #d1ecf1;
+		border-color: #bee5eb;
+	}
+
+	.alert-warningStyle {
+		color: #856404;
+		background-color: #fff3cd;
+		border-color: #ffeeba;
+	}
+
+	.alert-dangerStyle {
+		color: #721c24;
+		background-color: #f8d7da;
+		border-color: #f5c6cb;
+	}
+
+	.alert-successStyle {
+		color: #155724;
+		background-color: #d4edda;
+		border-color: #c3e6cb;
+	}
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+	<div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+		<div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+	</div>
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		<div class="card">
+			<div class="card-header p-2">
+				<ul class="nav nav-pills">
+					<li class="nav-item"><a id="liTab1" class="nav-link active" href="#tab1" data-toggle="tab">รวมการจัดส่ง</a></li>
+					<li class="nav-item"><a id="liTab2" class="nav-link disabled" href="#tab2" data-toggle="tab">รอบจัดส่ง</a></li>
+					<li class="nav-item"><a id="liTab3" class="nav-link disabled" href="#tab3" data-toggle="tab">จัดส่ง</a></li>
+				</ul>
+			</div>
+			<div class="card-body">
+				<div class="tab-content">
+					<div class="tab-pane active" id="tab1">
+						<div class="row">
+							<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+								<div class="input-group" style="max-width:300px;">
+									<div class="input-group-prepend">
+										<span class="input-group-text">วันที่</span>
+									</div>
+									<input type="text" class="form-control" id="inputFTDate" onkeydown="return false">
+								</div>
+							</div>
+							<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+								<table id="table1" class="table table-bordered table-hover">
+									<thead>
+										<tr>
+											<th rowspan="2">วันที่จัดส่ง</th>
+											<th rowspan="2">ลูกค้า</th>
+											<th style="background-color:#d9edf7;" colspan="5">รอบที่ 1</th>
+											<th style="background-color:#fcf8e3;" colspan="5">รอบที่ 2</th>
+											<th style="background-color:#f2dede;" colspan="5">รอบที่ 3</th>
+											<th style="background-color:#dff0d8;" colspan="5">รอบที่ 4</th>
+											<th rowspan="2">#</th>
+											<th rowspan="2"></th>
+										</tr>
+										<tr>
+											<th>เรียกงาน</th>
+											<th>ค้างส่ง</th>
+											<th>ค้าง INV</th>
+											<th>ค้าง TAG</th>
+											<th>สรุป</th>
+											<th>เรียกงาน</th>
+											<th>ค้างส่ง</th>
+											<th>ค้าง INV</th>
+											<th>ค้าง TAG</th>
+											<th>สรุป</th>
+											<th>เรียกงาน</th>
+											<th>ค้างส่ง</th>
+											<th>ค้าง INV</th>
+											<th>ค้าง TAG</th>
+											<th>สรุป</th>
+											<th>เรียกงาน</th>
+											<th>ค้างส่ง</th>
+											<th>ค้าง INV</th>
+											<th>ค้าง TAG</th>
+											<th>สรุป</th>
+										</tr>
+									</thead>
+									<tfoot>
+										<tr>
+											<td></td>
+											<th></th>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+					<div class="tab-pane" id="tab2">
+						<div class="alert alert-infoStyle" style="font-size:24px; cursor:pointer;" ng-click="m.clickNextTab2('1');">
+							<table class="text-center w-100">
+								<tr>
+									<td class="w-50" style="font-size:60px" rowspan="2">รอบที่ 1</td>
+									<td class="w-50 text-left">เรียกงาน : <label ng-bind="m.dataTab2.request1" class="text-success"></label> PCS.</td>
+								</tr>
+								<tr>
+									<td class="text-left">ค้างส่ง : <label ng-bind="m.dataTab2.remain1" class="text-danger"></label> PCS.</td>
+								</tr>
+							</table>
+						</div>
+						<div class="alert alert-warningStyle" style="font-size:24px; cursor:pointer;" ng-click="m.clickNextTab2('2');">
+							<table class="text-center w-100">
+								<tr>
+									<td class="w-50" style="font-size:60px" rowspan="2">รอบที่ 2</td>
+									<td class="w-50 text-left">เรียกงาน : <label ng-bind="m.dataTab2.request2" class="text-success"></label> PCS.</td>
+								</tr>
+								<tr>
+									<td class="text-left">ค้างส่ง : <label ng-bind="m.dataTab2.remain2" class="text-danger"></label> PCS.</td>
+								</tr>
+							</table>
+						</div>
+						<div class="alert alert-dangerStyle" style="font-size:24px; cursor:pointer;" ng-click="m.clickNextTab2('3');">
+							<table class="text-center w-100">
+								<tr>
+									<td class="w-50" style="font-size:60px" rowspan="2">รอบที่ 3</td>
+									<td class="w-50 text-left">เรียกงาน : <label ng-bind="m.dataTab2.request3" class="text-success"></label> PCS.</td>
+								</tr>
+								<tr>
+									<td class="text-left">ค้างส่ง : <label ng-bind="m.dataTab2.remain3" class="text-danger"></label> PCS.</td>
+								</tr>
+							</table>
+						</div>
+						<div class="alert alert-successStyle" style="font-size:24px; cursor:pointer;" ng-click="m.clickNextTab2('4');">
+							<table class="text-center w-100">
+								<tr>
+									<td class="w-50" style="font-size:60px" rowspan="2">รอบที่ 4</td>
+									<td class="w-50 text-left">เรียกงาน : <label ng-bind="m.dataTab2.request4" class="text-success"></label> PCS.</td>
+								</tr>
+								<tr>
+									<td class="text-left">ค้างส่ง : <label ng-bind="m.dataTab2.remain4" class="text-danger"></label> PCS.</td>
+								</tr>
+							</table>
+						</div>
+					</div>
+					<div class="tab-pane" id="tab3">
+						<div class="row">
+							<div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2">
+								<div class="mt-2" ng-repeat="n in m.dataTab3">
+									<button type="button" class="btn btn-block btn-default" ng-bind="n.line" ng-click="m.clickGetTable2(n.line)"></button>
+								</div>
+							</div>
+							<div class="col-10 col-sm-10 col-md-10 col-lg-10 col-xl-10">
+								<table id="table2" class="table table-bordered table-hover">
+									<thead>
+										<tr>
+											<th>#</th>
+											<th>Seq</th>
+											<th>PO</th>
+											<th>Product ID</th>
+											<th>Product Name</th>
+											<th>เรียกงาน</th>
+											<th>ค้างส่ง</th>
+											<th>Inv</th>
+											<th>Tag</th>
+											<th></th>
+											<th></th>
+											<th></th>
+										</tr>
+									</thead>
+									<tfoot>
+										<tr>
+											<td></td>
+											<th></th>
+											<th></th>
+											<th></th>
+											<th></th>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+											<td></td>
+										</tr>
+									</tfoot>
+								</table>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalShiftDate">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">เปลี่ยนวันส่ง และ กะ</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text">Seq</span>
+							</div>
+							<input type="text" class="form-control mr-2" ng-model="m.postData.seq" disabled>
+
+							<div class="input-group-prepend">
+								<span class="input-group-text">PO</span>
+							</div>
+							<input type="text" class="form-control mr-2" ng-model="m.postData.po" disabled>
+
+							<div class="input-group-prepend">
+								<span class="input-group-text">Itme</span>
+							</div>
+							<input type="text" class="form-control mr-2" ng-model="m.postData.itemid" disabled>
+
+							<div class="input-group-prepend">
+								<span class="input-group-text">ค้างส่ง</span>
+							</div>
+							<input type="text" class="form-control text-right" ng-model="m.postData.remain" disabled>
+						</div>
+					</div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text">วันที่จัดส่ง</span>
+							</div>
+							<input type="text" class="form-control mr-2"  id="inputFTDateDelivery" onkeydown="return false">
+
+							<div class="input-group-prepend">
+								<span class="input-group-text">รอบการส่ง</span>
+							</div>
+							<select class="form-control mr-2" ng-options="o.name for o in m.selectShift.data track by o.val" ng-model="m.selectShift.index"></select>
+
+							<div class="input-group-prepend">
+								<span class="input-group-text">จำนวน</span>
+							</div>
+							<input type="text" class="form-control text-right" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" onClick="this.select();" id="inputNumber" value="0">
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickSaveData()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalSeva">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึก</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPostSave()">Seva</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalWarningMessage">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.warningMessage"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/OverViewDeliveryPlan.js"></script>
+    <script type="text/javascript"></script>
+}

@@ -1,0 +1,189 @@
+﻿@{
+    ViewBag.Title = "Re Print By Order ID";
+    ViewBag.IDView = "DATA-CENTER-PN-0104";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_1 = "menu-open";
+    ViewBag.pn_a_1 = "active";
+    ViewBag.pn_0104 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    table td {
+        width: 25%
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-10 offset-lg-1 col-xl-8 offset-xl-2">
+                        <button class="btn btn-primary" id="buttonPrint" style="display:none" ng-click="m.clickPostData()">Print</button>
+                        <table class="table table-bordered mt-2">
+                            <tbody>
+                                <tr>
+                                    <td colspan="3">RoHS 2</td>
+                                    <td class="p-0">
+                                        <select class="form-control rounded-0" id="DE" style="height:49px">
+                                            <option value="DOM">DOM</option>
+                                            <option value="EXP">EXP</option>
+                                            <option value="SRV">SRV</option>
+                                            <option value="TEX">TEX</option>
+                                            <option value="NON">NON</option>
+                                            <option value="BOI">BOI</option>
+                                            <option value="MTE">MTE</option>
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="text-center" colspan="4">THAI LUSTER PRODUCTS CO.,LTD.</td>
+                                </tr>
+                                <tr>
+                                    <td>Customer</td>
+                                    <td ng-bind="m.dataShow.cust"></td>
+                                    <td>WO</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px;background-color: springgreen" id="inputWO" ng-keypress="m.getDataTable($event)">
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Part No</td>
+                                    <td colspan="3" ng-bind="m.dataShow.partNo"></td>
+                                </tr>
+                                <tr>
+                                    <td>Part Name</td>
+                                    <td colspan="3" class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px;" id="inputPartName" disabled>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Qty / Pack</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px" id="inputQty" disabled>
+                                    </td>
+                                    <td>Line</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px" id="inputLine" disabled>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>Status</td>
+                                    <td class="text-primary text-center">Re Pack</td>
+                                    <td>Seq</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px" id="inputSeq" disabled>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td>P/O No</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px" id="inputPO" disabled>
+                                    </td>
+                                    <td>Shop</td>
+                                    <td class="p-0">
+                                        <input type="text" class="form-control rounded-0" style="height:49px" id="inputShop" disabled>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessage">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">คำเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.modalMessageR"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+     <div class="modal fade" id="modalSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการบันทึกข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.clickSaveData()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/RePrintByOrderID.js"></script>
+    <script type="text/javascript"></script>
+}

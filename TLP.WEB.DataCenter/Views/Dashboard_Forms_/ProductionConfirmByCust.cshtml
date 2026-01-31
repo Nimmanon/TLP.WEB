@@ -1,0 +1,156 @@
+﻿@{
+    ViewBag.Title = "Production Confirm By Cust";
+    ViewBag.IDView = "DATA-CENTER-DP-0004";
+    ViewBag.dp_mo = "menu-open";
+    ViewBag.dp_a = "active";
+    ViewBag.dp_0004 = "active";
+	ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	input[type=checkbox] {
+	    border: 0px;
+	    width: 20px;
+	    height: 20px;
+	}
+	.w-150 {
+        max-width:150px
+    }
+
+	.w-200 {
+        max-width:200px
+    }
+
+	.w-400 {
+        max-width:400px
+    }
+
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+	<div class="row">
+		<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		    <div class="card">
+		        <div class="card-header">
+		            <div class="row">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+							<div class="input-group">
+								<div class="input-group-prepend">
+					    		    <span class="input-group-text">วันที่</span>
+					    	    </div>
+					    	    <input type="text" class="form-control w-200 mr-2" id="inputFDate" onkeydown="return false">
+		                        <div class="input-group-prepend">
+					    		    <span class="input-group-text">ถึง วันที่</span>
+					    	    </div>
+					    	    <input type="text" class="form-control w-200 mr-2" id="inputTDate" onkeydown="return false">
+
+								<div class="input-group-prepend">
+		                            <span class="input-group-text">ลูกค้า</span>
+		                        </div>
+								<input id="selectCustomer" class="form-control mr-2" value="----- ทุกลูกค้า -----" disabled /> 
+
+								<select id="selectGraph" class="form-control w-150 mr-2">
+									<option value="FG">FG</option>
+									<option value="SM">SM</option>
+								</select>
+		                        <button type="button" class="btn btn-primary" id="btnSearch1" ng-click="m.clickGetDataHighcharts1()">แสดงข้อมูลกราฟ</button>
+							</div>
+		                </div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+							<div class="input-group">
+								<div class="custom-file w-400 mr-2">
+								    <input type="file" class="custom-file-input" id="inputFile" accept=".xlsx">
+								    <label class="custom-file-label" for="customFile" id="labelFile">กรุณาเลือกไฟล์</label>
+								</div>
+
+								<a type="button" class="btn btn-primary" href="~/Excel/Plan_MCP.xlsx" download>Template</a>
+
+								<input type="checkbox" style="margin-top:8px;margin-right:7px;margin-left:7px;" id="inputDataCheckBox1" disabled>
+								<div class="input-group-prepend">
+					    		    <span class="input-group-text">ตั้งเวลา Up Data</span>
+					    		</div>
+					    		<input type="text" class="form-control w-150 text-right" id="inputMinute" value="0" ng-keyup="m.reLoad()" onkeypress="return event.charCode >= 48 && event.charCode <= 57" disabled>
+								<div class="input-group-append">
+									<span class="input-group-text">นาที</span>
+								</div>
+							</div>
+		                </div>
+		                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+		                    <div id="container1"></div>
+		                </div>
+		            </div>
+		        </div>
+		    </div>
+		</div>
+
+		<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+			<div class="card">
+			    <div class="card-header">
+			        <div class="row">
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+							<div id="container2"></div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+
+	</div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/ProductionConfirmByCust.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

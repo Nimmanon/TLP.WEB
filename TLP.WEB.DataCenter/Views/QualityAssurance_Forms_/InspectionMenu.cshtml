@@ -1,0 +1,91 @@
+﻿@{
+    ViewBag.Title = "Inspection Menu";
+    ViewBag.IDView = "DATA-CENTER-QA-0100";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .pi {
+        display: inline;
+        margin-top: 0em;
+        margin-bottom: 0em;
+    }
+
+    a {
+        color: black;
+    }
+
+        a:hover {
+            color: black;
+        }
+
+    .card .nav.flex-column > li {
+        border-bottom: 0px solid rgba(0,0,0,.125);
+        margin: 0;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview1" role="menu" data-accordion="false">
+                            <li class="has-treeview mb-3" style="font-size: 24px;text-decoration: underline;">การตั้งค่า</li>
+                            <li class="has-treeview mb-3">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="SettingResultType">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">การตั้งค่าชนิดข้อมูล</p>
+                                </a>
+                            </li>
+                            <li class="has-treeview">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="SettingTools">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">การตั้งค่าเครื่องมือวัด</p>
+                                </a>
+                            </li>
+                        </ul>
+                        <hr />
+                        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview1" role="menu" data-accordion="false">
+                            <li class="has-treeview mb-3" style="font-size: 24px;text-decoration: underline;">Template</li>
+                            <li class="has-treeview mb-3">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="IamgeTemplate">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">Image Template</p>
+                                </a>
+                            </li>
+                            <li class="has-treeview">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="Template">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">Template</p>
+                                </a>
+                            </li>
+                        </ul>
+                        <hr />
+                        <ul class="nav nav-pills nav-sidebar flex-column" data-widget="treeview1" role="menu" data-accordion="false">
+                            <li class="has-treeview mb-3" style="font-size: 24px;text-decoration: underline;">การตรวจสอบ</li>
+                            <li class="has-treeview mb-3">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="SurveyToLog">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">สร้าง Incoming Inspection Data Sheet</p>
+                                </a>
+                            </li>
+                            <li class="has-treeview">
+                                <a asp-area="" asp-controller="QualityAssurance_Forms_" asp-action="FindByActual">
+                                    <i class="fas fa-cog" style="float: left; font-size: 24px; margin-right: 7px;"></i><p class="pi">Find By Actual</p>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                        <h2 style="text-align:center">Product Flow</h2>
+                        <img src="~/Images/Presentation1.jpg" style="width:100%;" />
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/InspectionMenu.js"></script>
+    <script type="text/javascript"></script>
+}

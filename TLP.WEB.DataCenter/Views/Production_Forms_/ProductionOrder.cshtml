@@ -1,0 +1,393 @@
+﻿@{
+    Layout = null;
+}
+<html style="height: auto;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="/css/adminLTE/ionicons.min.css">
+    <link href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <link rel="stylesheet" href="/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="/css/dataTable/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-daygrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-timegrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-bootstrap/main.min.css">
+    <link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <style>
+        .oneLine {
+            position: relative;
+            display: inline-block;
+            padding: 0.25rem 0px;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+            tfoot input {
+                width: 100%;
+                background: #bdeaff
+            }
+
+        table.dataTable thead td, table.dataTable thead th,
+        table.dataTable tbody td, table.dataTable tbody th,
+        table.dataTable tfoot td, table.dataTable tfoot th {
+            padding: 2px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 14px;
+        }
+
+            table.dataTable thead th.p18 {
+                padding-right: 18px;
+            }
+
+        .dataTables_wrapper .dataTables_info {
+            padding-top: 0.25em;
+            padding-left: 0.25em;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0.25em 0.50em;
+        }
+
+        #table1 tbody td:nth-of-type(5),
+        #table1 tbody td:nth-of-type(6),
+        #table1 tbody td:nth-of-type(7) {
+            text-align: right;
+            padding-right: 4px;
+        }
+    </style>
+</head>
+<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true" style="height: auto;">
+    <div class="wrapper">
+        <div class="content-wrapper" style="min-height: 920.578px;">
+            <div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+                <div class="overlay-wrapper" id="divLoading">
+                    <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 offset-sm-3 offset-md-3 offset-lg-4 offset-xl-4">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:109.38px">รหัสพนักงาน</span>
+                                            </div>
+                                            <input type="password" class="form-control" id="userId" ng-mousedown="m.clickReset()" ng-keyup="m.clickKeyUpUserId($event)" autofocus>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-4 offset-sm-3 offset-md-3 offset-lg-4 offset-xl-4 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:109.38px">Task ID</span>
+                                            </div>
+                                            <input type="text" class="form-control" id="taskId" onclick="this.select()" ng-keyup="m.clickKeyUpTaskId($event)">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Status</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.productionOrderStatus" disabled>
+                                        </div>
+                                    </div>
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Order ID</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.productionOrderID" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Key Ref</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.keyRef" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Product ID</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.productID" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Product Name</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.productName" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Order Plan</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.orderPlan" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Full Fill</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.fullFill" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-3 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Open Qty</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.openQty" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Zone</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.zone" disabled>
+                                        </div>
+                                    </div>
+
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-6 mt-1">
+                                        <div class="input-group">
+                                            <div class="input-group-prepend">
+                                                <span class="input-group-text" style="width:122.08px">Location</span>
+                                            </div>
+                                            <input type="text" class="form-control" ng-model="m.dataShow1.location" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div class="oneLine">
+                                            <div class="input-group">
+                                                <div class="input-group-prepend">
+                                                    <span class="input-group-text">สถานะงาน</span>
+                                                </div>
+                                                <select id="selectData1" class="form-control">
+                                                    <option value="1">รอจับชุด</option>
+                                                    <option value="2">รอ Tube</option>
+                                                    <option value="3">ติด สายไฟ</option>
+                                                    <option value="4">ติด Terminal</option>
+                                                </select>
+                                            </div>
+                                        </div>
+
+                                        <div class="oneLine" ng-show="m.dataShow1.listLocation != null">
+                                            <div class="input-group">
+                                                <button type="button" class="btn btn-primary" ng-click="m.clickSelectLocation()">เลือก Location <i class="fas fa-search"></i></button>
+                                            </div>
+                                        </div>
+
+                                        <div class="oneLine" ng-show="m.dataShow1.listLocation != null">
+                                            <div class="input-group">
+                                                <p ng-show="m.dataShow3.zone != null" ng-bind="'Zone : ' + m.dataShow3.zone + ' Location : ' + m.dataShow3.location"></p>
+                                            </div>
+                                        </div>
+
+                                        <div class="oneLine" ng-show="m.dataShow1.saveStock">
+                                            <div class="input-group">
+                                                <button type="button" class="btn btn-primary" ng-click="m.clickPostData()">Save</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-8 offset-xl-2">
+                                        <table id="table1" class="table table-bordered table-hover">
+                                            <thead>
+                                                <tr>
+                                                    <th>Production Order ID</th>
+                                                    <th>Task ID</th>
+                                                    <th>Operation ID</th>
+                                                    <th>Resource ID</th>
+                                                    <th>Planned Qty</th>
+                                                    <th>Total Confirm</th>
+                                                    <th>Open Qty</th>
+                                                    <th>Last Recieve</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalSelectLocation">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-primary">
+                            <div class="modal-header">
+                                <h4 class="modal-title">เลือก Location</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body text-dark text-center" style="background-color: #f4f6f9;">
+                                <div class="row justify-content-center">
+                                    <div class="col-1" ng-repeat="i in m.dataShow2">
+                                        <div class="card card-default">
+                                            <div class="card-header">
+                                                <h3 class="text-center float-none card-title" ng-bind="i.group"></h3>
+                                            </div>
+
+                                            <div class="card-body text-center p-1">
+                                                <button type="button" class="btn btn-default p-1 m-1" ng-repeat="l in i.data" ng-bind="l.location" ng-click="m.clickGetZoneLocation(l.zone,l.location)"></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalMess">
+                    <div class="modal-dialog modal-sm">
+                        <div class="modal-content bg-warning">
+                            <div class="modal-header">
+                                <h4 class="modal-title">แจ้งเตือน</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <p>กรุณาเลือก Location</p>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalWarning">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-warning">
+                            <div class="modal-header">
+                                <h4 class="modal-title">แจ้งเตือน</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                                <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                                <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                                <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                                <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                                <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalError">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-danger">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Error</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                                <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                                <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                                <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                                <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                                <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script src="/plugins/angular-1.8.0/angular.min.js"></script>
+    <script src="/viewsScripts/App.js"></script>
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+    <script src="/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="/plugins/select2/js/select2.full.min.js"></script>
+    <script src="/dist/js/adminlte.min.js"></script>
+    <script src="/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="/js/dataTable/jquery.dataTables.min.js"></script>
+    <script src="/plugins/toastr/toastr.min.js"></script>
+    <script src="/js/angular/ui-bootstrap.js"></script>
+    <script src="/js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="/js/angular/underscore.js"></script>
+    <script src="/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="/plugins/jszip/jszip.min.js"></script>
+    <script src="/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+    <script src="~/viewsScripts/Production_Forms_/ProductionOrder.js"></script>
+    <script type="text/javascript"></script>
+</body>
+</html>

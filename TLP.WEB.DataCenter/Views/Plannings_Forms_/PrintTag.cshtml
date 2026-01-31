@@ -1,0 +1,271 @@
+﻿@{
+    ViewBag.Title = "Print Tag";
+    ViewBag.IDView = "DATA-CENTER-PN-0102";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_1 = "menu-open";
+    ViewBag.pn_a_1 = "active";
+    ViewBag.pn_0102 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+    #table1 tbody td:nth-of-type(6),
+    #table1 tbody td:nth-of-type(7) {
+        text-align:left;
+        padding-left:8px;
+    }
+
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12),
+    #table1 tbody td:nth-of-type(13) {
+        text-align:right;
+        padding-right:8px;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div id="accordion">
+                            <div class="card card-primary">
+                                <div class="card-header">
+                                    <h4 class="card-title">
+                                        <a data-toggle="collapse" data-parent="#accordion" href="#collapseOne" aria-expanded="true">
+                                            ค้นหาข้อมูล  &nbsp; <i class="fas fa-angle-down"></i>
+                                        </a>
+                                    </h4>
+                                </div>
+                                <div id="collapseOne" class="panel-collapse collapse in">
+                                    <div class="card-body">
+                                        <div class="row">
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:119.23px">
+                                                            Customer
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputCustomer">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:113.47px">
+                                                            Sale Order ID
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputSaleOrderID">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:187.78px">
+                                                            Sap Product Description
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputSapProductDescription">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">
+                                                            Prod Order ID
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputProdOrderID">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-1">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:119.23px">
+                                                            Customer Seq
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputCustomerSeq">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-1">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:113.47px">
+                                                            Line
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputLine">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-1">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:187.78px">
+                                                            Shop
+                                                        </span>
+                                                    </div>
+                                                    <input type="text" class="form-control " id="inputShop">
+                                                </div>
+                                            </div>
+                                            <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-1">
+                                                <div class="input-group">
+                                                    <select id="selectPrint" class="form-control mr-2" disabled>
+                                                        <option value="false">เฉพาะข้อมูลที่ยังไม่ปริ้น</option>
+                                                        <option value="true">ทั้งหมด</option>
+                                                    </select>
+                                                    <button type="button" class="btn btn-primary" ng-click="m.clickGetDataTable1()"><i class="fas fa-search"></i> Search</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="p18">Customer</th>
+                                    <th class="p18">Prod Order ID</th>
+                                    <th class="p18">Sale Order ID</th>
+                                    <th class="p18">Sap Product ID</th>
+                                    <th class="p18">Sap Product Description</th>
+                                    <th class="p18">Sap Product Detail</th>
+                                    <th class="p18">Customer Seq</th>
+                                    <th class="p18">Line</th>
+                                    <th class="p18">Shop</th>
+                                    <th class="p18">Lot Qty</th>
+                                    <th class="p18">Request Qty</th>
+                                    <th class="p18">Unit Pack</th>
+                                    <th class="p18">Due Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <th></th> 
+                                    <td></td> 
+                                    <td></td> 
+                                    <td></td> 
+                                    <th></th> 
+                                    <td></td> 
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarningPrint">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>เลือกข้อมูลที่ Print</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/PrintTag.js"></script>
+    <script type="text/javascript"></script>
+}

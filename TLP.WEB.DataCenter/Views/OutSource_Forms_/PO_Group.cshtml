@@ -1,0 +1,382 @@
+﻿@{
+    ViewBag.Title = "PO Group";
+    ViewBag.IDView = "DATA-CENTER-OS-0001";
+    ViewBag.os_mo = "menu-open";
+    ViewBag.os_a = "active";
+    ViewBag.os_0001 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .close-image span img {
+        display: block;
+        height: 38px;
+        width: 92px;
+    }
+
+    samp {
+        font-family: "Source Sans Pro",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif,"Apple Color Emoji","Segoe UI Emoji","Segoe UI Symbol";
+        font-size: 1em;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+    table.dataTable tbody td, table.dataTable tfoot th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    #table1 tbody td:nth-of-type(4) {
+        text-align: left;
+        padding-left: 8px
+    }
+
+    table.dataTable thead th {
+        padding: 2px 18px 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);display:none" id="loading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div style="float:left">
+                            <h1 class="badge badge-primary">กลุ่ม {{m.groupName}}</h1>
+                        </div>
+                        <div style="float:right">
+                            <button class="btn btn-success" ng-click="m.clickConclude()">สรุป</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Purchase Order ID</th>
+                                    <th>Purchase Order Line</th>
+                                    <th>Product Description</th>
+                                    <th>Ext Production Order</th>
+                                    <th>Order Qty</th>
+                                    <th>Delivered Qty</th>
+                                    <th>Remain</th>
+                                    <th>#</th>
+                                    <th>รอส่งยอดในระบบ</th>
+                                    <th>เหลือให้รับ</th>
+                                    <th>รับ</th>
+                                    <th>NG</th>
+                                    <th>ขาด</th>
+                                    <th>คืนงาน</th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalGroup">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Select Group</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="m.nextOut()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table class="table table-bordered">
+                                <tbody>
+                                    <tr ng-repeat="dg in m.dataGroup">
+                                        <td ng-repeat="dgc in dg" style="padding:.50rem;width:20%;text-align:center">
+                                            <div ng-click="m.getData(dgc.text)" ng-style="{'background-color':dgc.bg,'color':dgc.color}" style="padding: .50rem;cursor: pointer;font-size:40px" ng-bind="dgc.text"></div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalOK">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>คุณจะทำ Up Data SAP หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.postDataSAP()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDetails">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">รายละเอียดการรับ</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover w">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>#</th>
+                                        <th>#</th>
+                                        <th>Doc Id</th>
+                                        <th>Doc Line Status</th>
+                                        <th>Doc Line Type</th>
+                                        <th>Process Control Id</th>
+                                        <th>Process Control Status</th>
+                                        <th>Process Control Type</th>
+                                        <th>Delivered Qty</th>
+                                        <th>Weighed Qty</th>
+                                        <th>Confirm Qty</th>
+                                        <th>Receive Date</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalOKDetails">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">ลบข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการลบข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickDelete()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalConclude">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">สรุป</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-1 col-sm-1 col-md-1 col-lg-1 col-xl-1">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <h1 ng-bind="m.data.shortName"></h1>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-11 col-sm-11 col-md-11 col-lg-11 col-xl-11">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text" style="width:100px">Remark</span>
+                                </div>
+                                <input class="form-control" id="IRemark">
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table class="table table-bordered mt-3" style="padding: 0rem;">
+                                <thead>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">#</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">Description</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">WO</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">สถานะ</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">Qty</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">ลังละ</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">จำนวนลัง</td>
+                                        <td style="text-align: center; vertical-align: middle ;padding: 0rem;">รวมเหลือเศษ</td>
+
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td style="text-align: center; vertical-align: middle;padding: 0rem; ">
+                                            <div class="icheck-primary d-inline">
+                                                <input type="checkbox" id="xb" checked>
+                                                <label for="xb">
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td colspan="7" class="bg-success" style="text-align: left; padding-left: 10px; vertical-align: middle;padding: 0rem; ">รายการส่งงาน</td>
+                                    </tr>
+                                    <tr ng-repeat="x in m.data.oS_Recieve_DocLines">
+                                        <td style="text-align:center;vertical-align:middle;padding: 0rem;">
+                                            <div class="icheck-primary d-inline">
+                                                <input type="checkbox" id="checkbox{{x.id}}" checked>
+                                                <label for="checkbox{{x.id}}">
+                                                </label>
+                                            </div>
+                                        </td>
+                                        <td style="text-align: center; vertical-align: middle;padding: 0rem;" ng-bind="x.ItemDescription" ng-class="{'bg-primary' : x.status == 'รับ','bg-danger' : x.status == 'NG','bg-warning' : x.status == 'ขาด' || x.status == 'คืนงาน'}"></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; " ng-bind="x.ext_ProductionOrder"></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; " ng-bind="x.status"></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; " ng-bind="x.deliveredQty"></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; "><input ng-model="x.inputCrate" ng-blur="m.blurCrate(x)" onkeypress="return (event.charCode >= 48 && event.charCode <= 57)" style="width:60px;text-align:right" onclick="this.select()" /></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; "><b ng-bind="x.crateNumber"></b></td>
+                                        <td ng-style="{'background-color':x.color}" style="text-align: center; vertical-align: middle;padding: 0rem; "><input type="checkbox" id="checkbox-{{x.id}}" ng-click="m.clickCrate(x)" disabled /></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" data-toggle="modal" data-target="#modalPrimary" id="pnter">ปริ้น</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPrimary">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    ต้องการบันทึกข้อมูลหรือไม่
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-default" ng-click="m.SaveData()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>จำนวนเกิน ทำการแก้ไขแล้ว กรุณาตรวจสอบให้ถูกต้อง</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>Method : {{m.modalMessage.method}}</p>
+                    <p>Url : {{m.modalMessage.url}}</p>
+                    <p>Status : {{m.modalMessage.status}}</p>
+                    <p>StatusText : {{m.modalMessage.statusText}}</p>
+                    <p>Xhr Status : {{m.modalMessage.xhrStatus}}</p>
+                    <p>Data : {{m.modalMessage.data}}</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Forms_/PO_Group.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

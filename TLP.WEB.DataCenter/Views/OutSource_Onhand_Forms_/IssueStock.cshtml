@@ -1,0 +1,208 @@
+﻿@{
+    ViewBag.Title = "Issue Stock";
+    ViewBag.IDView = "DATA-CENTER-OO-0005";
+    ViewBag.oo_mo = "menu-open";
+    ViewBag.oo_a = "active";
+    ViewBag.oo_0005 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    table {
+        width:100%
+    }
+
+    table tbody td {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+    }
+
+    table thead th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+        border: 1px solid #dee2e6;
+        border-bottom: 2px solid #dee2e6;
+    }
+
+    table#table1 tbody td {
+        display: block;
+        float: left;
+        font-size:30px;
+    }
+
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 bg-danger h-100">
+                        <table id="table1" class="table table-bordered bg-white mt-2 text-center">
+                            <tr>
+                                <td class="bg-dark font-weight-bold p-0 px-1" style="width:80%;" ng-bind="m.dataTable1.zone != '' ? m.dataTable1.zone : '&nbsp;'"></td>
+                                <td class="font-weight-bold p-0 px-1" style="width:20%;" ng-bind="m.dataTable1.location != '' ? m.dataTable1.location : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-dark font-weight-bold p-0 px-1" style="width:100%;" ng-bind="m.dataTable1.docLineTypeName != '' ? 'ใบส่งงานเข้าไลน์ AS ' + m.dataTable1.location : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left"  style="width:28%;">Doc Id :</td>
+                                <td class="font-weight-bold p-0 px-1 text-left"  style="width:72%;" ng-bind="m.dataTable1.docId != '' ? m.dataTable1.docId : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:22%;">Line :</td>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:78%;" ng-bind="m.dataTable1.sendToLine != '' ? m.dataTable1.sendToLine : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1" style="width:100%;" ng-bind="m.dataTable1.itemId != '' ? m.dataTable1.itemId : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1" style="width:100%;" ng-bind="m.dataTable1.itemDescription != '' ? m.dataTable1.itemDescription : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="bg-dark font-weight-bold p-0 px-1" style="width:10%;" ng-bind="m.dataTable1.shortName != '' ? m.dataTable1.shortName : '&nbsp;'"></td>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:27%;">ลูกค้า :</td>
+                                <td class="font-weight-bold p-0 px-1" style="width:63%;" ng-bind="m.dataTable1.itemCust != '' ? m.dataTable1.itemCust : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:22%;">วันที่ :</td>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:78%;" ng-bind="m.dataTable1.deliveryDate != '' ? m.dataTable1.deliveryDate : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:17%;">PO :</td>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:83%;" ng-bind="m.dataTable1.purchaseOrderId != '' ? m.dataTable1.purchaseOrderId : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:19%;">WO :</td>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:81%;" ng-bind="m.dataTable1.ext_ProductionOrder != '' ? m.dataTable1.ext_ProductionOrder : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:39%;">งานในลัง :</td>
+                                <td class="font-weight-bold p-0 px-1 text-right" style="width:61%;" ng-bind="m.dataTable1.qty != '' ? m.dataTable1.qty : '&nbsp;'"></td>
+                            </tr>
+                            <tr>
+                                <td class="font-weight-bold p-0 px-1 text-left" style="width:80%;" ng-bind="m.dataTable1.sumLastPage != '' ? m.dataTable1.sumLastPage : '&nbsp;'"></td>
+                                <td class="font-weight-bold p-0 px-1" style="width:20%;" ng-bind="m.dataTable1.page != '' ? m.dataTable1.page : '&nbsp;'">1/1</td>
+                            </tr>
+                        </table>
+                    </div>
+                    <div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Doc Id</span>
+                                </div>
+                                <input class="mr-2" type="text" id="inputText" ng-keypress="m.keyPressGetDataTable2($event)">
+                                <button class="btn btn-primary" ng-click="m.buttonClickPrint()">Print</button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+                            <table class="table-bordered bg-white text-center">
+                                <thead>
+                                    <tr>
+                                        <th>Zone</th>
+                                        <th>Short Name</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Doc Id</th>
+                                        <th>PO</th>
+                                        <th>WO</th>
+                                        <th>Item Id</th>
+                                        <th>Item Description</th>
+                                        <th>Line</th>
+                                        <th>Cust</th>
+                                        <th>Page</th>
+                                        <th>Location</th>
+                                        <th>Sum Last Page</th>
+                                        <th>Qty</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr ng-repeat="t in m.dataTable2">
+                                        <td ng-bind="t.zone"></td>
+                                        <td ng-bind="t.shortName"></td>
+                                        <td ng-bind="t.docLineTypeName"></td>
+                                        <td ng-bind="t.statusName"></td>
+                                        <td ng-bind="t.docId"></td>
+                                        <td ng-bind="t.purchaseOrderId"></td>
+                                        <td ng-bind="t.ext_ProductionOrder"></td>
+                                        <td ng-bind="t.itemId"></td>
+                                        <td ng-bind="t.itemDescription"></td>
+                                        <td ng-bind="t.sendToLine"></td>
+                                        <td ng-bind="t.itemCust"></td>
+                                        <td ng-bind="t.page"></td>
+                                        <td ng-bind="t.location"></td>
+                                        <td ng-bind="t.sumLastPage"></td>
+                                        <td ng-bind="t.qty"></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Onhand_Forms_/IssueStock.js"></script>
+    <script type="text/javascript">
+    </script>
+}

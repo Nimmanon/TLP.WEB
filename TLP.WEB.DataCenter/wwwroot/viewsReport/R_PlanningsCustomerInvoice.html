@@ -1,0 +1,190 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        @media print {
+            /* แสดงเฉพาะเนื้อหาที่อยู่ใน div/page */
+            body * {
+                visibility: hidden; /* ซ่อนทุกอย่างในหน้า */
+            }
+
+            div.page, div.page * {
+                visibility: visible; /* แสดงเฉพาะเนื้อหาใน .page */
+            }
+
+            /* ตรวจสอบและปรับตำแหน่ง */
+            div.page {
+                position: relative; /* ควบคุมตำแหน่ง */
+                overflow: visible; /* ให้เนื้อหาไม่ถูกตัด */
+            }
+
+            table {
+                transform: rotate(90deg); /* หมุน table 90 องศา */
+                transform-origin: top left;
+                position: absolute;
+                top: 0;
+                left: 0;
+            }
+
+            /* ปรับ margin และ padding หากต้องการ */
+            table, td, tr {
+                margin: 0;
+                padding: 0;
+            }
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <div class="border-full" id="divLoading">
+        <img src="../Images/LoadReport.gif" />
+    </div>
+    <div>
+        <page size="INVOICETAG" style="font-size: 12px; padding:0mm" ng-repeat="i in m.data">
+            <div class="page" style="margin-left: 5mm; margin-top: 0.5mm;padding-top:1mm">
+                <div style="width: 95mm; height: 48mm; display: flex; justify-content: flex-end;">
+                    <div style="border: 1px solid black; border-right: 0; display: flex; align-items: center; writing-mode: vertical-lr; text-align: left; padding-top: 2mm; width: 10%">
+                        QTY : <label style="font-size:medium;" class="ng-binding" ng-bind="i.tagQty"></label>
+                    </div>
+                    <div style="border: 1px solid black; border-right: 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-lr; text-align: center; width: 30% ">
+                        <label style="font-size:44px;" class="ng-binding" ng-bind="i.page"></label>
+                    </div>
+                    <div style="border: 1px solid black; border-right: 0; display: flex; align-items: center; writing-mode: vertical-lr; text-align: left; padding-top: 2mm; width: 20% ">
+                        <label style="font-size:medium;" class="ng-binding" ng-bind="i.productName"></label>
+                    </div>
+                    <div style="border: 1px solid black; border-right: 0; display: flex; align-items: center; justify-content: center; writing-mode: vertical-lr; text-align: center; width: 30% ">
+                        <label style="font-size:72px;" class="ng-binding" ng-bind="i.invoiceID2"></label>
+                    </div>
+                    <div style="border: 1px solid black; display: flex; align-items: center; writing-mode: vertical-lr; text-align: left; padding-top: 2mm; width: 10%">
+                        INV :  <label style="font-size:medium;" class="ng-binding" ng-bind="i.invoiceID"></label>
+                    </div>
+                </div>
+            </div>
+        </page>
+
+    </div>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var id = string;
+                this.data = [];
+
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/CustomerInvoice_SAP/Get_TMP_CustomerInvoice_PackingTag/' + id
+                    }).then(function successCallback(response) {
+                        self.data = response.data;
+                        for (var i = 0; i < response.data.length; i++) {
+                            self.data[i] = {
+                                'productName': response.data[i].productName,
+                                'invoiceID': response.data[i].invoiceID,
+                                'invoiceID2': self.returnInvoiceID2(response.data[i].invoiceID),
+                                'page': response.data[i].page + '/' + response.data[i].ofPage,
+                                'tagQty': self.returnNumber(response.data[i].tagQty, 0),
+                            }
+                        }
+                        document.getElementById("divLoading").style.display = "none";
+                    }, function (response) {
+                        console.log(response)
+                    });
+                }
+
+                this.returnInvoiceID2 = function (n) {
+                    var r = ''
+                    var s = n.split('-');
+                    r = s[1].substr(-2);
+                    return r;
+                }
+
+                this.returnDate = function (n, m) {
+                    var r = '';
+                    switch (m) {
+                        case 0:// DD/MM/YYYY = 09/12/2021
+                            r = new Date(n).toLocaleDateString('en-GB')
+                            break;
+                        case 1:// YYYY-MM-DD = 2021-12-09
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0]
+                            break;
+                        case 2:// YYYY-MM-DD = 2021-12-09T00:00:00
+                            var split = n;
+                            var arratSplit = split.split('/');
+                            r = arratSplit[2] + '-' + arratSplit[1] + '-' + arratSplit[0] + 'T00:00:00'
+                            break;
+                        case 3://  DD/MM/YY = 09/12/21
+                            r = new Date(n).toLocaleDateString('en-GB', { day: "2-digit", month: "2-digit", year: "2-digit" })
+                            break;
+                    }
+                    return r;
+                }
+
+                this.returnNumber = function (n, m) {
+                    var r = '';
+                    n = n.toString();
+                    n = n.replace(/[^0-9\.]+/g, '')
+                    switch (m) {
+                        case 0://#,### string
+                            n = parseFloat(n).toFixed(0);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 1://#,###.## string
+                            n = parseFloat(n).toFixed(2);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 2://#### int
+                            r = parseInt(n)
+                            break;
+                        case 3://####.## float
+                            r = parseFloat(n)
+                            break;
+                        case 4://#,###.# string
+                            n = parseFloat(n).toFixed(1);
+                            r = n.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 5://#,###.#### string
+                            n = parseFloat(n).toFixed(4);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                        case 6://#,###.### string
+                            n = parseFloat(n).toFixed(3);
+                            r = n.toString().replace(/\B(?<!\.\d*)(?=(\d{3})+(?!\d))/g, ",");
+                            break;
+                    }
+                    return r;
+                }
+
+                self.getData();
+
+            }]);
+    </script>
+</body>
+</html>

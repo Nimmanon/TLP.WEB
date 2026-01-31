@@ -1,0 +1,47 @@
+﻿@media (max-width: 650px) {
+    .positionInherit {
+        position: inherit;
+        text-align: center;
+    }
+    .input-group-text {
+        width: 0px;
+        padding: 0px;
+        border: 0px;
+    }
+
+    .card-body {
+        padding: 1.25rem 0.25rem;
+    }
+}
+
+@media (min-width: 650px) {
+    .positionInherit {
+        position: absolute;
+    }
+
+    .input-group-text {
+        width: 55px
+    }
+}
+
+@media (max-width: 283px) {
+    .bootstrap-switch-id-checkbox2 {
+        margin-top: 0.5rem;
+    }
+ }
+
+@media (max-width: 329px) {
+    .topnav-centered h3 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 259px) {
+    .topnav-centered h3 {
+        font-size: 20px;
+    }
+}
+
+
+
+

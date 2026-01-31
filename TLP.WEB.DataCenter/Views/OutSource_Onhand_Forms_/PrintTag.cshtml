@@ -1,0 +1,49 @@
+﻿@{
+    ViewBag.Title = "Print Tag";
+    ViewBag.IDView = "DATA-CENTER-OO-0006";
+    ViewBag.oo_mo = "menu-open";
+    ViewBag.oo_a = "active";
+    ViewBag.oo_0006 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="form-group">
+                            <div class="custom-control custom-radio">
+                                <input class="custom-control-input" type="radio" id="customRadio1" name="customRadio" checked>
+                                <label for="customRadio1" class="custom-control-label">Work Order AX</label>
+                            </div>
+                            <div class="custom-control custom-radio">
+                                <input class="custom-control-input" type="radio" id="customRadio2" name="customRadio">
+                                <label for="customRadio2" class="custom-control-label">ใบรับงานบ้าน</label>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">Doc Id</span>
+                            </div>
+                            <input type="text" id="inputText" ng-keypress="m.keyPressGetData($event)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Onhand_Forms_/PrintTag.js"></script>
+    <script src="~/js/xlsx/jszip.js"></script>
+	<script src="~/js/xlsx/xlsx.js"></script>
+    <script type="text/javascript">
+    </script>
+}

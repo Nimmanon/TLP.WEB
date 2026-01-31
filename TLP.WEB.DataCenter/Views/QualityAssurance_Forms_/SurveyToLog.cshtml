@@ -1,0 +1,402 @@
+﻿@{
+    ViewBag.Title = "Survey To Log";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Survey To Log";
+    ViewBag.IDView = "DATA-CENTER-QA-0105";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    input[type=radio] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(2),
+    #table2 tbody td:nth-of-type(5),
+    #table3 tbody td:nth-of-type(2),
+    #table3 tbody td:nth-of-type(3),
+    #table4 tbody td:nth-of-type(2),
+    #table4 tbody td:nth-of-type(3) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(3),
+    #table2 tbody td:nth-of-type(4) {
+        text-align: right;
+        padding-right: 4px
+    }
+
+    #table2 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(7),
+    #table2 tbody td:nth-of-type(8),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table3 tbody td:nth-of-type(4),
+    #table3 tbody td:nth-of-type(5),
+    #table3 tbody td:nth-of-type(6),
+    #table3 tbody td:nth-of-type(7),
+    #table3 tbody td:nth-of-type(8),
+    #table4 tbody td:nth-of-type(4),
+    #table4 tbody td:nth-of-type(5),
+    #table4 tbody td:nth-of-type(6),
+    #table4 tbody td:nth-of-type(7),
+    #table4 tbody td:nth-of-type(8) {
+        padding: 0px
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine" style="top:5px">
+                                <div class="input-group">
+                                    <input type="radio" name="r1" id="radio1" checked>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">วันที่</span>
+                                    </div>
+                                    <input class="form-control" name="radio1" id="inputFDate" onkeydown="return false">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ถึง วันที่</span>
+                                    </div>
+                                    <input class="form-control" name="radio1" id="inputTDate" onkeydown="return false">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" name="radio1" ng-click="m.clickSearch1()"><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="r1" id="radio2">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Stock ID</span>
+                                    </div>
+                                    <input class="form-control" name="radio2" id="stockID" onclick="this.select();" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" name="radio2" ng-click="m.clickSearch2()" disabled><i class="fa-solid fa-magnifying-glass"></i> ค้นหา</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th class="p18">Inspection ID</th>
+                                        <th class="p18">Supplier ID</th>
+                                        <th class="p18">Supplier Name</th>
+                                        <th class="p18">Product ID</th>
+                                        <th class="p18">Product Name</th>
+                                        <th class="p18">Stock ID</th>
+                                        <th class="p18">Lot Size</th>
+                                        <th class="p18">Inspec Qty</th>
+                                        <th class="p18">Inspec Date</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalTemplateView">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-primary">
+                <div class="overlay justify-content-center align-items-center" style="display: none" id="divModalLoading">
+                    <i class="fas fa-2x fa-sync fa-spin"></i>
+                </div>
+                <div class="modal-header">
+                    <h4 class="modal-title">Template</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-3">
+                            <div class="oneLine w-100">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Item Type</span>
+                                    </div>
+                                    <input class="form-control" ng-model="m.dataShow.itemType" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-3">
+                            <div class="oneLine w-100">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Item ID</span>
+                                    </div>
+                                    <input class="form-control" ng-model="m.dataShow.itemID" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-9 col-xl-4">
+                            <div class="oneLine w-100">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">Item Name</span>
+                                    </div>
+                                    <input class="form-control" ng-model="m.dataShow.itemName" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-3 col-xl-2">
+                            <div class="oneLine w-100">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">RoHS Version</span>
+                                    </div>
+                                    <input class="form-control" ng-model="m.dataShow.roHSVersion" disabled>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <img ng-src="{{m.dataShow.imageBase64}}" class="border border-dark" style="width:100%;max-height:274px" />
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+                            <table id="table2" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>อันดับ</th>
+                                        <th>วัดระยะ</th>
+                                        <th>Min</th>
+                                        <th>Max</th>
+                                        <th>เครื่องมือวัด</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                        <th>5</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+                            <table id="table3" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>อันดับ</th>
+                                        <th>สภาพภายนอก</th>
+                                        <th>เครื่องมือวัด</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                        <th>5</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 py-1">
+                            <table id="table4" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>อันดับ</th>
+                                        <th>ตัดสินใจ</th>
+                                        <th>1</th>
+                                        <th>2</th>
+                                        <th>3</th>
+                                        <th>4</th>
+                                        <th>5</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between" style="background-color:white">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickCheckDataSave()"><i class="fa-solid fa-file-arrow-down"></i> Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessSvae">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">บันทึกข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p class="mb-0">ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPostDataApi1()"><i class="fa-solid fa-file-arrow-down"></i> Save</button>
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalMessWarning">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p class="mb-0">กรุณาใส่ข้อมูลให้ถูกต้อง</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/SurveyToLog.js"></script>
+    <script type="text/javascript"></script>
+}

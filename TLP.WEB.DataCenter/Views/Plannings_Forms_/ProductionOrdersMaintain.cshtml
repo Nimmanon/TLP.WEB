@@ -1,0 +1,474 @@
+﻿@{
+    ViewBag.Title = "Production Orders Maintain";
+    ViewBag.IDView = "DATA-CENTER-PN-0004";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_0004 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(3) {
+        text-align: left;
+        padding-right: 4px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="row" ng-show="m.dataShow">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine px-1">
+                                <div class="input-group">
+                                    <button type="button" class="btn btn-primary" ng-click="m.clickNew()">New</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>#</th>
+                                        <th>Document Name</th>
+                                        <th>Create Date</th>
+                                        <th>Complete Date</th>
+                                        <th>Status Name</th>
+                                        <th></th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row" ng-hide="m.dataShow">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card card-outline card-tabs">
+                <div class="card-header p-0 pt-1 border-bottom-0">
+                    <ul class="nav nav-tabs" role="tablist">
+                        <li class="nav-item">
+                            <a class="nav-link active" id="headTab1" name="li1" role="tab" aria-selected="false">ข้อมูล</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="card-body px-1 py-2" style="background-color: #f4f6f9">
+                    <div class="tab-content">
+                        @*tab1*@
+                        <div class="tab-pane fade show active" id="head1" name="div1" role="tabpanel" aria-labelledby="homeTab1">
+                            <div class="card mb-0">
+                                <div class="card-header bg-primary">
+                                    <div class="input-group" style="display: block; text-align: center;">
+                                        <div style="float:left"><button type="button" class="btn btn-success" style="padding: 0.25rem 0.75rem;" ng-click="m.clickBack()"><i class="fa-solid fa-circle-left"></i> ออกจากดูข้อมูล</button></div>
+                                        <h1>ข้อมูล</h1>
+                                    </div>
+                                </div>
+                                <div class="card-body px-1">
+                                    <div class="row">
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <a type="button" class="btn btn-secondary" href="~/Excel/UpdateProductionOrder_Template.xlsx" download>Template</a>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">File :</span>
+                                                    </div>
+                                                    <div class="custom-file">
+                                                        <input type="file" class="custom-file-input" id="input2" name="nameInput3">
+                                                        <label class="custom-file-label" for="input2">กรุณาเลือกไฟล์</label>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary" name="nameInput3" ng-click="m.clickImport()" disabled>Import</button>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-danger" name="nameInput3" ng-click="m.clickRemove()">Delete Data</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Document Name :</span>
+                                                    </div>
+                                                    <input class="form-control" name="nameInput2" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Status Name :</span>
+                                                    </div>
+                                                    <input class="form-control" name="nameInput2" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Create Date :</span>
+                                                    </div>
+                                                    <input class="form-control" name="nameInput2" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text">Complete Date :</span>
+                                                    </div>
+                                                    <input class="form-control" name="nameInput2" disabled>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary" name="nameInput2" ng-click="m.clickWaitForUpdate()" disabled>Wait For Update</button>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-warning" name="nameInput2" ng-click="m.clickStop()" disabled>Stop</button>
+                                                </div>
+                                            </div>
+                                            <div class="oneLine">
+                                                <div class="input-group">
+                                                    <button type="button" class="btn btn-primary" name="nameInput2" ng-click="m.getFileExcel1();" disabled>Excel</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-d12 col-xl-12">
+                                            <div class="oneLine w-100">
+                                                <div class="input-group">
+                                                    <div class="input-group-prepend">
+                                                        <span class="input-group-text" style="width:100px">Percent :</span>
+                                                    </div>
+                                                    <div class="progress" style="height: 38px; width: calc(100% - 200px);">
+                                                        <div class="progress-bar bg-success" role="progressbar" aria-valuenow="40" aria-valuemin="0" aria-valuemax="100" name="nameInput4">
+                                                            <span class="sr-only text-dark" style="width: calc(100% - 200px); height: 38px; clip: auto; padding: 19px; font-size: 20px; font-weight: bold;" name="nameInput4"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-group-append">
+                                                        <span class="input-group-text bg-white" style="width:100px;justify-content: center;" name="nameInput4"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                            <table id="table2" class="table table-bordered table-hover">
+                                                <thead>
+                                                    <tr>
+                                                        <th>Production Order ID</th>
+                                                        <th>WO</th>
+                                                        <th>Remark</th>
+                                                        <th>Latest End</th>
+                                                        <th>Bef Object ID</th>
+                                                        <th>Bef WO</th>
+                                                        <th>Bef Remark</th>
+                                                        <th>Bef Latest End</th>
+                                                        <th>Change Date</th>
+                                                        <th>Complete</th>
+                                                        <th>Error Step</th>
+                                                        <th>Error Message</th>
+                                                        <th></th>
+                                                    </tr>
+                                                    <tr>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                        <th></th>
+                                                    </tr>
+                                                </thead>
+                                            </table>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalNewData1">
+        <div class="modal-dialog modal-md">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">New</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="oneLine w-100 px-1">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">ชื่อ</span>
+                                </div>
+                                <input class="form-control" name="nameInput1">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="oneLine px-1">
+                            <div class="input-group">
+                                <a type="button" class="btn btn-secondary" href="/Excel/UpdateProductionOrder_Template.xlsx" download>Template</a>
+                            </div>
+                        </div>
+                        <div class="oneLine px-1" style="width: 384px;">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">File :</span>
+                                </div>
+                                <div class="custom-file">
+                                    <input type="file" class="custom-file-input" id="input1">
+                                    <label class="custom-file-label" for="input1">กรุณาเลือกไฟล์</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickModalSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalErrorSave">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="m.errorSave"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalSave1">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Save</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการบันทึกข้อมูลหรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSave()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalCancel">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Cancel</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการ Cancel หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickCancel()">Cancel</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalDelete2">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">ลบข้อมูล</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการลบข้อมูลนี้หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickModalDelete2()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalInputExcelError">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>กรุณาเลือก Excel ให้ถูกต้อง</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/ProductionOrdersMaintain.js"></script>
+
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+
+    <script type="text/javascript">
+
+    </script>
+}

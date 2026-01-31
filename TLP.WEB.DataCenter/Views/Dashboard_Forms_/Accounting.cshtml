@@ -1,0 +1,289 @@
+﻿
+@{
+    ViewBag.Title = "Accounting";
+    ViewBag.IDView = "DATA-CENTER-BC-0003";
+    ViewBag.bc_mo = "menu-open";
+    ViewBag.bc_a = "active";
+    ViewBag.bc_0003 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+    ViewBag.input = "";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 18px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    #table1 tbody td:nth-of-type(1) {
+        text-align: left;
+    }
+
+
+    #table1 tbody td:nth-of-type(2) {
+        text-align: right;
+    }
+
+    #table1 tbody td:nth-of-type(3) {
+        text-align: right;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-4">
+            <div class="card">
+                <div class="card-body p-1">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered">
+                            <thead>
+                                <tr>
+                                    <th colspan="3"></th>
+                                </tr>
+                                <tr style="background-color: #f2f2f2;">
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-8">
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                    <div class="card">
+                        <div class="card-header" style="background-color: #70ad46">
+                            <h3 class="text-center text-white mb-0">Gross Profit</h3>
+                            <h4 class="text-center text-white mb-0" ng-bind="m.dataShow.div2_2 +' ('+ m.dataShow.div2_1 + ' %)'"></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div id="container1"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                    <div class="card">
+                        <div class="card-header" style="background-color: #4473c5">
+                            <h3 class="text-center text-white mb-0">รายได้จากการขาย</h3>
+                            <h4 class="text-center text-white mb-0" ng-bind="m.dataShow.div3"></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div id="container2"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                    <div class="card">
+                        <div class="card-header" style="background-color: #ed7d31">
+                            <h3 class="text-center text-white mb-0">Overdue Receivables</h3>
+                            <h4 class="text-center text-white mb-0" ng-bind="m.dataShow.div4"></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div id="container3"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-6">
+                    <div class="card">
+                        <div class="card-header" style="background-color: #ff9899">
+                            <h3 class="text-center text-white mb-0">Direct Labour</h3>
+                            <h4 class="text-center text-white mb-0" ng-bind="m.dataShow.div5"></h4>
+                        </div>
+                        <div class="card-body">
+                            <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                <div id="container4"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4">
+            <div class="card">
+                <div class="card-header" style="background-color: #ffc000">
+                    <h3 class="text-center text-white mb-0">Supplier Invoice (RM)</h3>
+                    <h4 class="text-center text-white mb-0" ng-bind="m.dataShow.div6"></h4>
+                </div>
+                <div class="card-body">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div id="container5"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-8">
+            <div class="card">
+                <div class="card-header bg-info">
+                    <h3 class="text-center text-white mb-0">Estimate Cash Flow</h3>
+                </div>
+                <div class="overlay dark" ng-hide="m.estimateCashLoad">
+                    <i class="fas fa-3x fa-sync-alt fa-spin"></i>
+                </div>
+                <div class="card-body">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div ng-show="m.formEstimateCash">
+                            <button class="btn btn-primary" ng-click="m.clickGetDataApi2()">Load Data</button>
+                        </div>
+                        <div ng-hide="m.formEstimateCash">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Period</span>
+                                </div>
+                                <select class="form-control mr-1" ng-options="i.text for i in m.peviod.data track by i.val" ng-model="m.peviod.indexS" ng-change="m.changeSelectS()" style="max-width:150px"></select>
+
+                                <select class="form-control mr-1" ng-options="i.text disable when i.disabled for i in m.peviod.data track by i.val" ng-model="m.peviod.indexE" ng-change="m.changeSelectE()" style="max-width:150px"></select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div id="container6"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="modal fade" id="modalLogin">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Login</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close" ng-click="m.nextOut()">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body" style="background-color:white;color:black;">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <input type="password" class="form-control" id="password" value='@ViewBag.input'>
+                                <div class="input-group-append">
+                                    <div class="input-group-text">
+                                        <span class="fas fa-lock"></span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+
+                    <button type="button" class="btn btn-primary" ng-click="m.clickSaveLogin()">Save</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarningLogin">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ระบุ รหัสผ่านให้ถูกต้อง</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+
+    <script src="~/viewsScripts/Dashboard_Forms_/Accounting.js"></script>
+    <script type="text/javascript">
+    </script>
+}

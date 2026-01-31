@@ -1,0 +1,394 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+</head>
+
+<body style=" padding: 0mm 0mm 0mm 0cm; margin-top:0.0mm;" ng-controller="ReportController as m">
+    <page size="A4L" ng-repeat="i in m.data">
+        <div class="page">
+            <div class="row" style=" padding: 5mm 5mm 0mm 5mm; margin-top:1mm; margin-bottom:0mm; font-family:'Segoe UI';">
+                <div style=" height:52px;">
+                    <div class="col-xs-1 col-sm-1 col-md-1 col-lg-1" style="margin-top:0cm;text-align:center;padding-right:0px;display:flex;justify-content:center;align-items:center;height:50px;">
+                        <h1 style="margin:0px;border:1px solid #000000;width:100%;height:50px;" ng-bind="i.shortName"></h1>
+                    </div>
+                    <div class="col-xs-11 col-sm-11 col-md-11 col-lg-11" style="margin-top:0cm;padding:0px">
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="padding-left:5px;">
+                            <label style="font-size:large; font-weight:normal; ">เอกสารรับงานบ้าน</label>
+                        </div>
+                        <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="padding-left:0px">
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align: left; vertical-align: middle; padding-left: 5px">
+                                <label style="font-size:larger; font-weight:bold; float:left;">วันที่ทำรายการ : </label>
+                                <label style="font-size:larger; font-weight:bold; margin-left:1mm;" ng-bind="i.createDate" class="ng-binding"></label>
+                                <label style="font-size:larger; font-weight:bold; margin-left:5mm;">ประเภท : </label>
+                                <label style="font-size:larger; font-weight:bold; margin-left:1mm;" class="ng-binding" ng-bind="i.docType == 1 ? 'Notification' : i.docType == 2 ? 'ปรับยอด Open PO' : i.docType == 3 ? 'Notification NG' : ''"></label>
+                            </div>
+                            <div class="col-xs-6 col-sm-6 col-md-6 col-lg-6" style="text-align: right; vertical-align: middle;">
+                                <label style="font-size:larger; font-weight:bold;">หน้า : </label>
+                                <label style="font-size:larger; font-weight:bold; margin-left:1mm;">{{i.numberPage}} / {{i.maxPage}}</label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div style="height:620px;">
+                    <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                        <table style="width:100%; border-top:1px solid #000000" ng-repeat="l in i.doc" ng-show="i.docType == 2 ? true :false">
+                            <thead>
+                                <tr style="height:20px">
+                                    <th colspan="3">เลขที่เอกสาร : {{l.docId}}</th>
+                                    <th colspan="9">Account Id : {{l.accountId}} <span ng-bind="l.mes == 1 ? ' *เคยแจ้งแล้ว': ''"></span></th>
+                                </tr>
+                                <tr style="height:20px">
+                                    <th style="text-align:center; vertical-align:middle;width:4%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Index</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:7%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">ID</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:6%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Customer</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">WO</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">PO</label></th>
+                                    <!--<th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">PO Create Date</label></th>-->
+                                    <th style="text-align:center; vertical-align:middle;width:13%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Item ID</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:17%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Part No.</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:8%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Net Price</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:8%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Delivered Qty</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:7%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Net Amount</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:7%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Type</label></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height:20px" ng-repeat="n in l.docLine">
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.index"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.docId"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemForCustomer"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.ext_ProductionOrder"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.purchaseOrderId"></td>
+                                    <!--<td style="text-align:center; vertical-align:middle;" ng-bind="n.createPurchaseDate"></td>-->
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemId"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemDescription"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.netPrice | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.deliveredQty | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.netAmount | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.docLineTypeName"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <table style="width:100%; border-top:1px solid #000000" ng-repeat="l in i.doc" ng-show="i.docType == 1 ? true :i.docType == 3 ? true : false">
+                            <thead>
+                                <tr style="height:20px">
+                                    <th colspan="4">เลขที่เอกสาร : {{l.docId}}</th>
+                                    <th colspan="8">Account Id : {{l.accountId}} <span ng-bind="l.mes == 1 ? ' *เคยแจ้งแล้ว': ''"></span></th>
+                                </tr>
+                                <tr style="height:20px">
+                                    <th style="text-align:center; vertical-align:middle;width:4%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom:0px;margin-bottom: 0px;">Index</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:7%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Id</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:6%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Customer</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">WO</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">PO</label></th>
+                                    <!--<th style="text-align:center; vertical-align:middle;width:10%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">PO Create Date</label></th>-->
+                                    <th style="text-align:center; vertical-align:middle;width:13%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Item Id</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:17%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Item Description</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:8%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Net Price</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:8%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Confirm Qty</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:8%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Net Amount</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:5%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Type</label></th>
+                                    <th style="text-align:center; vertical-align:middle;width:4%"><label style="font-size:larger; font-weight:normal; border-bottom:0.5mm solid #000000;margin-bottom: 0px;">Line</label></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr style="height:20px" ng-repeat="n in l.docLine">
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.index"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.docId"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemForCustomer"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.ext_ProductionOrder"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.purchaseOrderId"></td>
+                                    <!--<td style="text-align:center; vertical-align:middle;" ng-bind="n.createPurchaseDate"></td>-->
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemId"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.itemDescription"></td>
+                                    <td style="text-align:center; vertical-align:middle; " ng-bind="n.netPrice | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.confirmQty | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.netAmount | number : fractionSize"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.docLineTypeName"></td>
+                                    <td style="text-align:center; vertical-align:middle;" ng-bind="n.sendToLine"></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12">
+                    <hr style="margin-top:1mm; margin-bottom:2mm; border-width: 0.5mm; border-color:#000000;" />
+                    <div class="row">
+                        <div class="col-xs-4  col-sm-4  col-md-4  col-lg-4 ">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">PD (ผู้จัดทำ/ผู้ตรวจสอบเอกสาร)</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:0.5cm; ">
+                                    <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">PD (ผู้อนุมัติ)</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:0.5cm; ">
+                                    <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-xs-4 col-sm-4 col-md-4 col-lg-4">
+                            <div class="row">
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">PC (ผู้ปรับยอดรายการ)</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; margin-top:0.5cm; ">
+                                    <label style="font-size:larger; font-weight:normal;">.................................................</label>
+                                </div>
+                                <div class="col-xs-12 col-sm-12 col-md-12 col-lg-12" style="text-align:center; vertical-align:middle; ">
+                                    <label style="font-size:larger; font-weight:normal;">............../.................../..............</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </page>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../js/angular/ui-bootstrap.js"></script>
+    <script src="../js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="../js/angular/underscore.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['io-barcode']);
+        app.controller("ReportController", ["$http",
+
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+
+                this.decodedString = [];
+                this.data = [];
+
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                var dAll = Base64.decode(string);
+
+                var dataSplit = dAll.split(',');
+                var dataMes = [];
+                var dataAll = [];
+                var z = 0;
+                var maxPage = 30;/*31*/
+
+                for (var i = 0; i < dataSplit.length; i++) {
+                    if ((i % 2) == 0) {
+                        var dataMesList = [];
+                        self.decodedString[z] = parseInt(dataSplit[i]);
+                        dataMesList[0] = parseInt(dataSplit[i]);
+                    } else {
+                        dataMesList[1] = parseInt(dataSplit[i]);
+                        dataMes[z] = dataMesList;
+                        z++;
+                    }
+                }
+
+                this.getData = function () {
+                    var json = JSON.stringify(self.decodedString);
+                    $http({
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        data: json,
+                        url: linkAPI() + '/apiTLP/OS_PrintToPC/ProcessControl_Report/'
+                    }).then(function (response) {
+                        var index = 0;
+                        var names = response.data.map(function (item) {
+                            return item['shortName'];
+                        });
+                        var dataShortName = names.filter((e, i, a) => a.indexOf(e) === i)
+                        for (var i = 0; i < dataShortName.length; i++) {
+                            var t1 = false;
+                            var t2 = false;
+                            var t3 = false;
+                            for (var l = 0; l < response.data.length; l++) {
+                                var d = {
+                                    'shortName': dataShortName[i],
+                                    'docType': '',
+                                    'createDate': new Date().toLocaleString('pt-BR'),
+                                    'numberPage': 0,
+                                    'maxPage': 0,
+                                    'doc': [],
+                                }
+                                if (d.shortName == response.data[l].shortName && response.data[l].docType == 1 && t1 == false) {
+                                    d.docType = 1;
+                                    dataAll[index] = d
+                                    index++;
+                                    t1 = true
+                                }
+                                if (d.shortName == response.data[l].shortName && response.data[l].docType == 2 && t2 == false) {
+                                    d.docType = 2;
+                                    dataAll[index] = d
+                                    index++;
+                                    t2 = true
+                                }
+                                if (d.shortName == response.data[l].shortName && response.data[l].docType == 3 && t3 == false) {
+                                    d.docType = 3;
+                                    dataAll[index] = d
+                                    index++;
+                                    t3 = true
+                                }
+                            }
+                        }
+                        var pageIndex = 0;
+                        for (var i = 0; i < dataAll.length; i++) {
+                            var docLoop = 0;
+                            var max = 0;
+                            var getdataAll = dataAll[i]
+                            for (var l = 0; l < response.data.length; l++) {
+                                if (getdataAll.shortName == response.data[l].shortName && getdataAll.docType == response.data[l].docType) {
+                                    var d = {
+                                        'id': response.data[l].id,
+                                        'mes': self.mes(response.data[l].id),
+                                        'docId': response.data[l].docId,
+                                        'accountId': response.data[l].accountId,
+                                        'docLine': [],
+                                    }
+
+                                    max = max + 2;
+                                    if (max > maxPage) {
+                                        docLineLoop = 0;
+                                        max = 0;
+                                        max = max + 2;
+                                        self.data[pageIndex] = getdataAll;
+                                        pageIndex++;
+                                        docLoop = 0;
+                                        getdataAll = {
+                                            'shortName': dataAll[i].shortName,
+                                            'docType': dataAll[i].docType,
+                                            'createDate': dataAll[i].createDate,
+                                            'numberPage': 0,
+                                            'maxPage': 0,
+                                            'doc': [],
+                                        }
+                                        d = {
+                                            'id': response.data[l].id,
+                                            'mes': self.mes(response.data[l].id),
+                                            'docId': response.data[l].docId,
+                                            'accountId': response.data[l].accountId,
+                                            'docLine': [],
+                                        }
+                                    }
+                                    var docLineLoop = 0;
+                                    response.data[l].docLine = _.sortBy(response.data[l].docLine, 'purchaseOrderId');
+                                    for (var j = 0; j < response.data[l].docLine.length; j++) {
+                                        //d.docLine[docLineLoop] = response.data[l].docLine[j]
+                                        d.docLine[docLineLoop] = {
+                                            'index': j + 1,
+                                            'docId': response.data[l].docLine[j].docId,
+                                            'itemForCustomer': response.data[l].docLine[j].itemForCustomer,
+                                            'ext_ProductionOrder': response.data[l].docLine[j].ext_ProductionOrder,
+                                            'purchaseOrderId': response.data[l].docLine[j].purchaseOrderId,
+                                            'createPurchaseDate': response.data[l].docLine[j].createPurchaseDate,
+                                            'itemId': response.data[l].docLine[j].itemId,
+                                            'itemDescription': response.data[l].docLine[j].itemDescription,
+                                            'netPrice': response.data[l].docLine[j].netPrice,
+                                            'confirmQty': response.data[l].docLine[j].confirmQty,
+                                            'netAmount': response.data[l].docLine[j].netAmount,
+                                            'docLineTypeName': response.data[l].docLine[j].docLineTypeName,
+                                            'sendToLine': response.data[l].docLine[j].sendToLine,
+                                        }
+                                        docLineLoop++
+                                        max++;
+                                        if (max > maxPage && j != (response.data[l].docLine.length - 1)) {
+                                            getdataAll.doc[docLoop] = d;
+                                            docLineLoop = 0;
+                                            max = 0;
+                                            max = max + 2;
+                                            self.data[pageIndex] = getdataAll;
+                                            pageIndex++;
+                                            docLoop = 0;
+                                            getdataAll = {
+                                                'shortName': dataAll[i].shortName,
+                                                'docType': dataAll[i].docType,
+                                                'createDate': dataAll[i].createDate,
+                                                'numberPage': 0,
+                                                'maxPage': 0,
+                                                'doc': [],
+                                            }
+                                            d = {
+                                                'id': response.data[l].id,
+                                                'mes': self.mes(response.data[l].id),
+                                                'docId': response.data[l].docId,
+                                                'accountId': response.data[l].accountId,
+                                                'docLine': [],
+                                            }
+                                        }
+                                    }
+
+                                    getdataAll.doc[docLoop] = d
+                                    docLoop++;
+                                }
+                            }
+                            self.data[pageIndex] = getdataAll
+                            pageIndex++;
+                        }
+                        for (var i = 0; i < dataAll.length; i++) {
+                            var n = 1;
+                            var m = 0;
+                            for (var l = 0; l < self.data.length; l++) {
+                                if (dataAll[i].shortName == self.data[l].shortName && dataAll[i].docType == self.data[l].docType) {
+                                    m++;
+                                }
+                            }
+                            for (var l = 0; l < self.data.length; l++) {
+                                if (dataAll[i].shortName == self.data[l].shortName && dataAll[i].docType == self.data[l].docType) {
+                                    self.data[l].numberPage = n;
+                                    self.data[l].maxPage = m;
+                                    n++;
+                                }
+                            }
+                        }
+                    }, function (response) {
+                        console.log(response);
+                    });
+                }
+
+                this.mes = function (n) {
+                    var r = 0
+                    for (var i = 0; i < dataMes.length; i++) {
+                        if (dataMes[i][0] == n) {
+                            r = dataMes[i][1]
+                        }
+                    }
+                    return r;
+                }
+
+                self.getData();
+
+            }
+        ]);
+    </script>
+</body>
+
+</html>

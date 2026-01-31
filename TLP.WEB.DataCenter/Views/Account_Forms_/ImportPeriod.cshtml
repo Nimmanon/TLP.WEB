@@ -1,0 +1,214 @@
+﻿@{
+    ViewBag.Title = "Import Period";
+    ViewBag.IDView = "DATA-CENTER-AC-0201";
+    ViewBag.ac_mo = "menu-open";
+    ViewBag.ac_a = "active";
+    ViewBag.ac_mo_2 = "menu-open";
+    ViewBag.ac_a_2 = "active";
+    ViewBag.ac_0201 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+	<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+		<div class="card">
+			<div class="card-body">
+				<div class="row mt-2">
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-4">
+						<div class="row">
+							<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+								<div class="input-group">
+									<div class="custom-file mr-2" style="max-width:450px">
+										<input type="file" class="custom-file-input" id="inputFile">
+										<label class="custom-file-label" for="inputFile" id="labelFile">เลือกไฟล์</label>
+									</div>
+									<button type="button" ng-disabled="m.btnDisables" ng-class="m.classDisables()" ng-click="m.clickModalInputExcel()">Import Excel</button>
+								</div>
+							</div>
+							<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+								<div class="input-group">
+									<div class="input-group-prepend">
+										<span class="input-group-text">ปี</span>
+									</div>
+									<select class="mr-2" ng-options="o.name for o in m.selectYear.data track by o.val" ng-model="m.selectYear.index"></select>
+
+									<div class="input-group-prepend">
+										<span class="input-group-text">เดือน</span>
+									</div>
+									<select ng-options="o.name for o in m.selectMonth.data track by o.val" ng-model="m.selectMonth.index"></select>
+								</div>
+							</div>
+							<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+								<div class="input-group">
+									<div class="input-group-prepend">
+										<span class="input-group-text">กลุ่ม</span>
+									</div>
+									<input type="text" class="form-control" ng-model="m.data[0].auditGroupName">
+								</div>
+							</div>
+						</div>
+					</div>
+					<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-8">
+						<table id="table1" class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th class="p18">Year</th>
+									<th class="p18">Month</th>
+									<th class="p18">Group</th>
+									<th class="p18">Status</th>
+									<th class="p18">Import Date</th>
+									<th>#</th>
+									<th>#</th>
+									<th></th>
+								</tr>
+							</thead>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalExcel">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">Up Load</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>ต้องการ Up Load ข้อมูลหรือไม่</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickViewExcel()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalStart">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึก</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>ต้องการบันทึกข้อมูลหรือไม่</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickPostSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalDelete">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">ลบข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p>ต้องการลบข้อมูลหรือไม่</p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.clickDeleteSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+@section scripts {
+    <script src="~/viewsScripts/Account_Forms_/ImportPeriod.js"></script>
+    <script src="~/js/xlsx/jszip.js"></script>
+	<script src="~/js/xlsx/xlsx.js"></script>
+    <script type="text/javascript">
+    </script>
+}

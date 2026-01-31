@@ -1,0 +1,373 @@
+﻿@{
+    ViewBag.Title = "Re Print Tag MCP";
+    ViewBag.IDView = "DATA-CENTER-PN-0503";
+    ViewBag.pn_mo = "menu-open";
+    ViewBag.pn_a = "active";
+    ViewBag.pn_mo_5 = "menu-open";
+    ViewBag.pn_a_5 = "active";
+    ViewBag.pn_0503 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    input[type=radio] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0.25rem;
+    }
+
+    thead input {
+        width: 100%;
+        max-width: 100px;
+        background: #bdeaff
+    }
+
+    table thead td, table thead th,
+    table tbody td, table tbody th,
+    table tfoot td, table tfoot th {
+        padding: 2px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: left;
+        padding-left: 4px
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card.card-outline-tabs .card-header .paginate_button a:hover {
+        border-top: 0px solid #dee2e6;
+    }
+
+    #table1 thead tr:nth-of-type(2) th input.search {
+        width: 100%;
+        max-width: 80px;
+        box-sizing: border-box;
+    }
+
+
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(11) {
+        text-align: right;
+        padding-right: 4px
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="radio" ng-click="m.clickRadio(1)">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">วันที่ Delivery</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="inputFDate" name="InputSearch1" onkeydown="return false" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ถึง วันที่ Delivery</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="inputTDate" name="InputSearch1" onkeydown="return false" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <button type="button" class="btn btn-primary" name="InputSearch1" ng-click="m.clickPostDataApi1()" disabled>ค้นหา</button>
+                            </div>
+
+                            <div class="oneLine" style="float:right">
+                                <div class="input-group" ng-keypress="m.keyPressUser($event)">
+                                    <input type="text" class="form-control" placeholder="User" name="login" onclick="this.select();" autocomplete="off" autofocus>
+                                    <span class="input-group-append">
+                                        <button type="button" class="btn btn-primary" ng-click="m.clickGetDataApi1()" name="login">Login</button>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="radio" ng-click="m.clickRadio(2)">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">QrCode</span>
+                                    </div>
+                                    <input type="text" class="form-control" name="InputSearch2" onclick="this.select()" ng-keypress="m.keyPressTag($event)" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <button type="button" class="btn btn-primary" name="InputSearch2" ng-click="m.clickPostDataApi2()" disabled>ค้นหา</button>
+                            </div>
+                        </div>
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="oneLine">
+                                <div class="input-group" style="top:5px">
+                                    <input type="radio" name="radio" ng-click="m.clickRadio(3)">
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">วันที่สร้างทะเบียนรถ</span>
+                                    </div>
+                                    <input type="text" class="form-control" id="inputFDate2" name="InputSearch3" onkeydown="return false" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text">ทะเบียนรถ</span>
+                                    </div>
+                                    <input type="text" class="form-control" name="InputSearch3" disabled>
+                                </div>
+                            </div>
+                            <div class="oneLine">
+                                <button type="button" class="btn btn-primary" name="InputSearch3" ng-click="m.clickPostDataApi3()" disabled>ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table1" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Po ID MCP</th>
+                                        <th>Line</th>
+                                        <th>Fac</th>
+                                        <th>Shop</th>
+                                        <th>Seq</th>
+                                        <th>Product Name</th>
+                                        <th>Product Detail</th>
+                                        <th>Qty</th>
+                                        <th>Index</th>
+                                        <th>Std Pack</th>
+                                        <th>Po ID TLP</th>
+                                        <th>Po</th>
+                                        <th>Po Item</th>
+                                        <th>Do Item</th>
+                                        <th>Delivery Date</th>
+                                        <th>Delivery Time</th>
+                                        <th>Status</th>
+                                        <th>Print User</th>
+                                        <th>Print Date</th>
+                                        <th>Re Print</th>
+                                        <th>Check User</th>
+                                        <th>Check Date</th>
+                                        <th>Area Name</th>
+                                        <th>Plate No</th>
+                                        <th>Start Date</th>
+                                        <th>Create User</th>
+                                        <th>Create Date</th>
+                                    </tr>
+                                    <tr>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPrint">
+        <div class="modal-dialog modal-sm">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">Print</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p>ต้องการสั่ง Print หรือไม่</p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPostDataApi1()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalPlateNo">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content bg-primary">
+                <div class="modal-header">
+                    <h4 class="modal-title">ทะเบียนรถ</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <div class="row">
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <table id="table2" class="table table-bordered table-hover">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>ทะเบียนรถ</th>
+                                        <th>จำนวนรายการ</th>
+                                        <th>สถานะ</th>
+                                        <th>วันที่สร้าง</th>
+                                        <th>วันที่จบ</th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" ng-click="m.clickPostDataApi1()">OK</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@inject Microsoft.Extensions.Configuration.IConfiguration Configuration
+@* ?v=@Configuration["StaticVersion"] *@
+@* ?v=@DateTime.Now.Ticks *@
+
+@section scripts {
+    <script src="~/viewsScripts/Plannings_Forms_/RePrintTagMCP.js?v=@Configuration["StaticVersion"]"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

@@ -1,0 +1,183 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+    <style>
+        table {
+            width: 100%
+        }
+
+            table.table1 tbody td {
+                padding: 2px 2px;
+                font-size: 14px;
+                text-align: center;
+                vertical-align: middle;
+                border: 0px solid #dddddd;
+            }
+
+            table.table1 tbody td {
+                display: block;
+                float: left;
+            }
+
+        .bg-dark {
+            background-color: #343a40 !important;
+            color: #fff !important;
+        }
+
+        .text-left {
+            text-align: left !important;
+        }
+
+        .text-right {
+            text-align: right !important;
+        }
+    </style>
+</head>
+<body ng-controller="ReportController as m" style="text-align:center; vertical-align:middle;">
+    <page size="OS" ng-repeat="i in m.data" style="padding: 0mm 0mm 0mm 0mm;">
+        <div class="page" style="width:70mm; margin:0mm 4mm;">
+            <table class="table table1" style="margin-bottom: 0px;">
+                <tr>
+                    <td class="bg-dark" style="width:100%;font-size:24px;background-color:#343a40 !important;color:#fff !important;" ng-bind="i.productText + i.page"></td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="width:22%;">Order ID</td>
+                    <td style="width:5%;"> : </td>
+                    <td class="text-left" style="width:34%;" ng-bind="i.productionOrderID"></td>
+                    <td class="text-right" style="width:39%;border:1px solid #000000;border-top:0px solid #000000;" ng-bind="i.planedQty + ' Qty'"></td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="width:22%;">WO</td>
+                    <td style="width:5%;"> : </td>
+                    <td class="text-left" style="width:40%;" ng-bind="i.wo"></td>
+                    <td class="text-left" style="width:33%;">
+                        <div style="width: 100%;">
+                            <qr text="i.productionOrderID" type-number="0" size="45" image="true"></qr>
+                        </div>
+                    </td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="width:22%;padding-left:4px;">Spec ID</td>
+                    <td style="width:5%;"> : </td>
+                    <td class="text-left" style="width:40%;padding-left:4px;" ng-bind="i.specId"></td>
+                </tr>
+                <tr>
+                    <td class="text-left" style="width:22%;padding-left:4px;">Doc Id</td>
+                    <td style="width:5%;"> : </td>
+                    <td class="text-left" style="width:73%;padding-left:4px;" ng-bind="i.docId"></td>
+                </tr>
+            </table>
+            <div ng-repeat="l in i.taskList">
+                <table class="table table1" style="padding-bottom: 4mm;margin-bottom: 0px;">
+                    <tr>
+                        <td style="width:25%;">Resource</td>
+                        <td style="width:5%;">:</td>
+                        <td style="width:40%;" ng-bind="l.resourceID"></td>
+                        <td style="width:5%;">:</td>
+                        <td style="width:25%;" ng-bind="l.resourceText"></td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style="width:100%;">
+                            <io-barcode code="{{ l.taskID }}" type="CODE128B" style="margin-top:1mm;margin-bottom:1mm;width:100%;height:40px"></io-barcode>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td colspan="5" style="width: 100%; height: 40px; align-content: end;">
+                            <div>
+                                <b>ผู้ตรวจ:</b> ..................................... <b>จำนวน:</b> ..............
+                            </div>
+                        </td>
+                    </tr>
+                </table>
+            </div>
+        </div>
+    </page>
+
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var Base64 = { _keyStr: "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=", encode: function (e) { var t = ""; var n, r, i, s, o, u, a; var f = 0; e = Base64._utf8_encode(e); while (f < e.length) { n = e.charCodeAt(f++); r = e.charCodeAt(f++); i = e.charCodeAt(f++); s = n >> 2; o = (n & 3) << 4 | r >> 4; u = (r & 15) << 2 | i >> 6; a = i & 63; if (isNaN(r)) { u = a = 64 } else if (isNaN(i)) { a = 64 } t = t + this._keyStr.charAt(s) + this._keyStr.charAt(o) + this._keyStr.charAt(u) + this._keyStr.charAt(a) } return t }, decode: function (e) { var t = ""; var n, r, i; var s, o, u, a; var f = 0; e = e.replace(/[^A-Za-z0-9\+\/\=]/g, ""); while (f < e.length) { s = this._keyStr.indexOf(e.charAt(f++)); o = this._keyStr.indexOf(e.charAt(f++)); u = this._keyStr.indexOf(e.charAt(f++)); a = this._keyStr.indexOf(e.charAt(f++)); n = s << 2 | o >> 4; r = (o & 15) << 4 | u >> 2; i = (u & 3) << 6 | a; t = t + String.fromCharCode(n); if (u != 64) { t = t + String.fromCharCode(r) } if (a != 64) { t = t + String.fromCharCode(i) } } t = Base64._utf8_decode(t); return t }, _utf8_encode: function (e) { e = e.replace(/\r\n/g, "\n"); var t = ""; for (var n = 0; n < e.length; n++) { var r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r) } else if (r > 127 && r < 2048) { t += String.fromCharCode(r >> 6 | 192); t += String.fromCharCode(r & 63 | 128) } else { t += String.fromCharCode(r >> 12 | 224); t += String.fromCharCode(r >> 6 & 63 | 128); t += String.fromCharCode(r & 63 | 128) } } return t }, _utf8_decode: function (e) { var t = ""; var n = 0; var r = c1 = c2 = 0; while (n < e.length) { r = e.charCodeAt(n); if (r < 128) { t += String.fromCharCode(r); n++ } else if (r > 191 && r < 224) { c2 = e.charCodeAt(n + 1); t += String.fromCharCode((r & 31) << 6 | c2 & 63); n += 2 } else { c2 = e.charCodeAt(n + 1); c3 = e.charCodeAt(n + 2); t += String.fromCharCode((r & 15) << 12 | (c2 & 63) << 6 | c3 & 63); n += 3 } } return t } }
+                var string = window.location.search.replace('?', '');
+                this.data = [];
+                this.templateId = Base64.decode(string);
+                var d = JSON.parse(self.templateId);
+                var textData = JSON.stringify(d.data);
+                var url = '';
+                if (d.type == 0) {
+                    url = linkAPI() + '/apiTLP/OS_StockOnhand/Issue_TagTask_WorkOrder?WorkOrder=' + d.data[0];//
+                } else if (d.type == 1) {
+                    url = linkAPI() + '/apiTLP/OS_StockOnhand/Issue_TagTask_OrderID?OrderID=' + d.data[0];
+                } else if (d.type == 2) {
+                    url = linkAPI() + '/apiTLP/OS_StockOnhand/Issue_TagTaskId';
+                } else if (d.type == 3) {
+                    url = linkAPI() + '/apiTLP/ProductionOrderWithSAP/TagTask_ProductionOrder/' + d.data[0];
+                }
+
+
+                this.getData = function () {
+                    if (d.type == 2) {
+                        $http({
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'x-csrf-token': 'fetch'
+                            },
+                            data: textData,
+                            url: url,
+                        }).then(function (response) {
+                            self.data = response.data;
+                            for (var i = 0; i < self.data.length; i++) {
+                                self.data[i].productionOrderID = self.data[i].productionOrderID.toString();
+                                self.data[i].planedQty = returnNumber(self.data[i].planedQty, 0)
+                            }
+                            //setTimeout(function () { window.print(); }, 500);
+                        }, function (response) {
+                            console.log(response);
+                        });
+                    } else {
+                        $http({
+                            method: 'POST',
+                            headers: {
+                                'Content-Type': 'application/json',
+                                'Accept': 'application/json',
+                                'x-csrf-token': 'fetch'
+                            },
+                            url: url,
+                        }).then(function (response) {
+                            self.data = response.data;
+                            for (var i = 0; i < self.data.length; i++) {
+                                self.data[i].productionOrderID = self.data[i].productionOrderID.toString();
+                                self.data[i].planedQty = returnNumber(self.data[i].planedQty, 0)
+                            }
+                            //setTimeout(function () { window.print(); }, 500);
+                        }, function (response) {
+                            console.log(response);
+                        });
+                    }
+                }
+
+                self.getData();
+            }]);
+    </script>
+</body>
+</html>

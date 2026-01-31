@@ -1,0 +1,282 @@
+﻿<!DOCTYPE html>
+<html ng-app="myApp" xmlns="http://www.w3.org/1999/xhtml">
+<head>
+    <title></title>
+    <link href="../css/Report/Report.css" rel="stylesheet" />
+    <link href="../css/Report/Report_bootstrap.css" rel="stylesheet" />
+    <style type="text/css" media="print">
+        div.page {
+            page-break-after: always;
+            page-break-inside: avoid;
+        }
+    </style>
+
+</head>
+<body ng-controller="ReportController as r" style="text-align:center; vertical-align:middle;">
+
+    <page ng-repeat="item in r.items" size="CUSTAG" style=" padding: 0mm 0mm 0mm 0mm;" ng-show="item.location == 'MCP'? true:false;">
+        <div class="page" style="width:98mm; height:58mm;  margin-left:4.0mm; margin-top:0.1mm; border:0.5mm solid #000000;">
+            <table style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;">
+                <tbody style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; font-size:15px; ">
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; ">
+                        <td style="width:98mm;" colspan="4">
+                            <table>
+                                <tr style="padding: 0mm 0mm 0mm 0mm">
+                                    <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">RoHS 2</td>
+                                    <td style="width:58mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;  font-size:12px;" colspan="2" ng-bind="item.duedate"></td>
+                                    <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:right;" ng-bind="item.type == 'B' ? 'BOI':'NON'"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:98mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" colspan="4">THAI LUSTER PRODUCTS CO.,LTD.</td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Customer</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.location"></td>
+                        <td style="width:53mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="2" ng-bind="item.workid"></td>
+                        <!--<td style="width:30mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.workid"></td>
+                        <td style="width: 28mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; font-size: 9px;">04/09/2023 09:20 PM.</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part No</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="3" ng-bind="item.itemid"></td>
+                        <!--<td style="width:50mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="2" ng-bind="item.itemid"></td>
+                        <td style="width:28mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;">3.470 Kg.</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part Name</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-size:9px; font-weight:bold; " colspan="3" ng-bind="item.name"></td>
+                        <!--<td style="width:50mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-size:9px; font-weight:bold;" colspan="2" ng-bind="item.name"></td>
+                        <td style="width: 28mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; font-size: 12px; font-weight: bold;">ณัฐชัย</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; vertical-align:middle; text-align:left;">Qty / Pack</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.qtypack"></td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000;border-right:0.5mm solid #000000;" rowspan="3">
+                            <p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-weight:bold; font-size:20px;" ng-bind="item.line == '' ? '&nbsp;' : item.line"></p>
+                            <p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-weight:bold; font-size:20px;" ng-bind="item.seq == '' ? '&nbsp;' : item.seq"></p>
+                            <p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-size:10px;" ng-bind="'Tag: '+ item.tag"></p>
+                        </td>
+                        <td style="width:28mm; padding: 1mm 1mm 1mm 1mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" rowspan="4">
+                            <qr text="item.qr" correction-level="L" type-number="0" size="90" image="true"></qr>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Qty / Lot</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.qtylot"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">P/O No</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.pono"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:70mm; padding: 0.75mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;border-right:0.5mm solid #000000; vertical-align:middle; text-align:center;" colspan="3">
+                            <div style="float:left;width: 10mm;">V3</div>
+                            <div style="float:left;width: 58mm;">
+                                <io-barcode code="{{ item.barcode }}" type="{{ r.type }}" options="r.options" style="width: 100%; height: 30px;"></io-barcode>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </page>
+
+    <page ng-repeat="item in r.items" size="CUSTAG" style=" padding: 0mm 0mm 0mm 0mm;" ng-show="item.location != 'MCP' && item.location != 'MT-T' ? true:false;">
+        <div class="page" style="width:98mm; height:58mm;  margin-left:4.0mm; margin-top:0.1mm; border:0.5mm solid #000000;">
+            <table style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;">
+                <tbody style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; font-size:15px; ">
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; ">
+                        <td style="width:98mm;" colspan="4">
+                            <table>
+                                <tr style="padding: 0mm 0mm 0mm 0mm">
+                                    <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">RoHS 2</td>
+                                    <td style="width:58mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;  font-size:12px;" colspan="2" ng-bind="item.location == 'NAMIKI' ? 'MFG. '+ r.nowDate : item.duedate"></td>
+                                    <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:right;" ng-bind="item.type == 'B' ? 'BOI':'NON'"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:98mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" colspan="4">THAI LUSTER PRODUCTS CO.,LTD.</td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Customer</td>
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.location"></td>
+                        <td style="width:53mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="2" ng-bind="item.workid"></td>
+                        <!--<td style="width:30mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.workid"></td>
+                        <td style="width: 28mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; font-size: 9px;">04/09/2023 09:20 PM.</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part No</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="3" ng-bind="item.itemid"></td>
+                        <!--<td style="width:50mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="2" ng-bind="item.itemid"></td>
+                        <td style="width:28mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;">3.470 Kg.</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part Name</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-size:9px; font-weight:bold;" colspan="3" ng-bind="item.name"></td>
+                        <!--<td style="width:50mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-size:9px; font-weight:bold;" colspan="2" ng-bind="item.name"></td>
+                        <td style="width: 28mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; font-size: 12px; font-weight: bold;">ณัฐชัย</td>-->
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; vertical-align:middle; text-align:left;">Qty / Pack</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.qtypack"></td>
+                        <td style="width: 25mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; border-right: 0.5mm solid #000000" rowspan="3">
+                            <p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-weight:bold; font-size:20px;" ng-bind="item.line"></p>
+                            <!--<p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-weight:bold; font-size:22px;">{{item.seq}}</p>-->
+                            <p style="padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; font-size:10px;" ng-bind="'Tag: ' + item.tag"></p>
+                        </td>
+                        
+                        <td style="width:28mm; padding: 2mm 2mm 2mm 2mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" rowspan="4">
+                            <qr text="item.qr" correction-level="L" type-number="0" size="90" image="true"></qr>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Qty / Lot</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.qtylot"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">SO</td>
+                        <td style="width:25mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold; font-size:small;" ng-bind="item.saleorder"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:70mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm;border-right:0.5mm solid #000000; vertical-align:middle; text-align:center;height: 41px;" colspan="3">
+                            <div style="float:left;width: 10mm;">V3</div>
+                            <div style="float:left;width: 58mm;">
+                                <io-barcode code="{{ item.barcode }}" type="{{ r.type }}" options="r.options" style="width: 100%; height: 30px;"></io-barcode>
+                            </div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </page>
+
+    <page ng-repeat="item in r.items" size="CUSTAG" style=" padding: 0mm 0mm 0mm 0mm;" ng-show="item.location == 'MT-T'? true:false;">
+        <div class="page" style="width:98mm; height:58mm;  margin-left:4.0mm; margin-top:0.1mm;">
+            <table style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; ">
+                <tbody style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; font-size:15px; ">
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-top:0.5mm solid #000000; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000;">
+                        <td style="width:98mm;" colspan="3">
+                            <table>
+                                <tr style=" padding: 0mm 0mm 0mm 0mm">
+                                    <td style="width:32.66mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">RoHS 2</td>
+                                    <td style="width:32.66mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" ng-bind="item.prod"></td>
+                                    <td style="width:32.66mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:right;" ng-bind="item.tag + ' | '+ item.plant"></td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000; ">
+                        <td style="width:98mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center;" colspan="3">THAI LUSTER PRODUCTS CO.,LTD.</td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Customer</td>
+                        <td style="width:39mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.location"></td>
+                        <td style="width:39mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" ng-bind="item.tagid"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part No</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-weight:bold;" colspan="2" ng-bind="item.itemid"></td>
+                    </tr>
+                    <tr style="padding: 0mm 0mm 0mm 0mm; border-bottom: 0.5mm solid #000000; border-left: 0.5mm solid #000000; border-right: 0.5mm solid #000000; ">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">Part Name</td>
+                        <td style="width:78mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; font-size:9px; font-weight:bold; " colspan="2" ng-bind="item.name"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left; border-left:0.5mm solid #000000; border-top:0.5mm solid #000000; ">Qty / Pack</td>
+                        <td style="width: 39mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; border-top: 0.5mm solid #000000; border-right: 0.5mm solid #000000; font-weight: bold; " ng-bind="item.qtypack"></td>
+                        <td style="width: 39mm; padding: 2mm 2mm 2mm 2mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-right: 0.5mm solid #000000; border-bottom: 0.5mm solid #000000; " rowspan="4">
+                            <qr text="item.qr" type-number="0" size="90" image="true"></qr>
+                        </td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left; border-top:0.5mm solid #000000;">Qty / Lot</td>
+                        <td style="width: 39mm; padding: 0mm 0mm 0mm 0mm; margin: 0mm 0mm 0mm 0mm; vertical-align: middle; text-align: center; border-left: 0.5mm solid #000000; border-top: 0.5mm solid #000000; border-right: 0.5mm solid #000000; font-weight: bold;" ng-bind="item.qtylot"></td>
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">P/O No</td>
+                        <td style="width:39mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000;font-weight:bold;" ng-bind="item.pono"></td>
+
+                    </tr>
+                    <tr style=" padding: 0mm 0mm 0mm 0mm; border-bottom:0.5mm solid #000000; border-left:0.5mm solid #000000;">
+                        <td style="width:20mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:left;">SO</td>
+                        <td style="width:39mm; padding: 0mm 0mm 0mm 0mm; margin:0mm 0mm 0mm 0mm; vertical-align:middle; text-align:center; border-left:0.5mm solid #000000; border-right:0.5mm solid #000000;" ng-bind="item.saleorder"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </page>
+    <script src="../js/angular/jquery-2.2.3.js"></script>
+    <script src="../js/angular/angular.js"></script>
+    <script src="../js/angular/bootstrap.js"></script>
+    <script src="../js/angular/qrcode/qrcode.js"></script>
+    <script src="../js/angular/qrcode/angular-qr.js"></script>
+    <script src="../js/angular/barcode/angular-io-barcode.js"></script>
+    <script src="../viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+
+    <script>
+        var app = angular.module("myApp", ['ja.qr', 'io-barcode']);
+        app.controller("ReportController", ["$http",
+            function ($http, IO_BARCODE_TYPES) {
+                var self = this;
+                var string = window.location.search.replace('?', '');
+                this.items = []
+                this.type = 'CODE128B'
+                this.options = {
+                    width: 1,
+                    height: 30,
+                    displayValue: false,
+                    font: 'monospace',
+                    textAlign: 'center',
+                    fontSize: 15,
+                    backgroundColor: '#ffffff',
+                    lineColor: '#000000'
+                }
+
+                this.getData = function () {
+                    $http({
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Accept': 'application/json',
+                            'x-csrf-token': 'fetch'
+                        },
+                        url: linkAPI() + '/apiTLP/CustomerPackingTag_NormalPrint/GetPackingTagPreview/' + string
+                    }).then(function (response) {
+                        for (var i = 0; i < response.data.length; i++) {
+                            var item = { "location": "", "duedate": "", "type": "", "workid": "", "tagid": "", "itemid": "", "name": "", "qtypack": "", "qtylot": "", "pono": "", "saleorder": "", "barcode": "", "qr": "", "line": "", "seq": "", "tag": "", "plant": "" }
+                            item.location = response.data[i].pN_CustomerPackingTag_Header.customer;
+                            //item.duedate = "";
+                            item.type = response.data[i].pN_CustomerPackingTag_Header.sapProductDescription.slice(response.data[i].pN_CustomerPackingTag_Header.sapProductDescription.length - 1);
+                            item.workid = response.data[i].pN_CustomerPackingTag_Header.customer == "MCT" ? response.data[i].uniqueForCustomer : response.data[i].pN_CustomerPackingTag_Header.prodOrderId;
+                            item.tagid = response.data[i].pN_CustomerPackingTag_Header.customer == "MT-T" ? response.data[i].uniqueForCustomer : response.data[i].pN_CustomerPackingTag_Header.prodOrderId;
+                            item.itemid = response.data[i].pN_CustomerPackingTag_Header.sapProductDescription.slice(0, response.data[i].pN_CustomerPackingTag_Header.sapProductDescription.length - 2);
+                            item.name = response.data[i].pN_CustomerPackingTag_Header.sapProductDetail;
+                            item.qtypack = returnNumber(response.data[i].pageQty, 7);
+                            item.qtylot = returnNumber(response.data[i].pN_CustomerPackingTag_Header.requestQty, 7);
+                            item.pono = response.data[i].pN_CustomerPackingTag_Header.custOrder;
+                            item.saleorder = response.data[i].pN_CustomerPackingTag_Header.saleOrderId;
+                            item.barcode = response.data[i].tagId;
+                            item.qr = response.data[i].qrId;
+                            item.line = response.data[i].pN_CustomerPackingTag_Header.line;
+                            item.seq = response.data[i].pN_CustomerPackingTag_Header.customerSeq + '/' + response.data[i].pN_CustomerPackingTag_Header.shop;
+                            item.tag = response.data[i].pageSplit + '/' + response.data[i].pageMax;
+                            item.plant = response.data[i].pN_CustomerPackingTag_Header.customer == "MT-T" ? response.data[i].pN_CustomerPackingTag_Header.productType : ""
+                            self.items[i] = item
+                        }
+                        setTimeout(function () { window.print(); }, 1000);
+                    }, function (response) {
+                        //-----
+                    });
+                }
+
+                self.getData();
+            }
+        ]);
+    </script>
+</body>
+</html>

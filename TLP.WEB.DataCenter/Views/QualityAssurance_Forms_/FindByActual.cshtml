@@ -1,0 +1,251 @@
+﻿@{
+    ViewBag.Title = "Find By Actual";
+    ViewBag.MenuHead = "Inspection Menu";
+    ViewBag.MenuBody = " >>> Find By Actual";
+    ViewBag.IDView = "DATA-CENTER-QA-0106";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0100 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+
+<style>
+    .btnLeft {
+        padding: 0.375rem 0.50rem 0.375rem 0.50rem;
+    }
+
+    input[type=radio] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    tfoot {
+        display: table-row-group;
+    }
+
+        tfoot input {
+            width: 100%;
+            background: #bdeaff
+        }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(6) {
+        text-align: left;
+        padding-left: 8px;
+    }
+
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9) {
+        text-align: right;
+        padding-right: 8px;
+    }
+
+    .w-350 {
+        max-width: 350px
+    }
+
+    .select2 {
+        margin-right: 0.50rem;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="input-group">
+                            <input type="radio" name="r1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio1" checked>
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:76.83px">วันที่</span>
+                            </div>
+                            <input type="text" class="form-control w-350 mr-2" id="inputFDate" onkeydown="return false">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:75.44px">ถึง วันที่</span>
+                            </div>
+                            <input type="text" class="form-control w-350 mr-2" id="inputTDate" onkeydown="return false">
+                            <button type="button" class="btn btn-primary" id="buttonSearch1" ng-click="m.clickGetDataTable1()">ค้นหา</button>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <div class="input-group">
+                            <input type="radio" name="r1" style="margin-top:8px;margin-right:7px;" id="inputDateRadio2">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:76.83px">ประเภท</span>
+                            </div>
+                            <select id="selectType" class="form-control w-350 select2 mr-2" disabled></select>
+                            <div class="input-group-prepend">
+                                <span class="input-group-text" style="width:75.44px">Item ID</span>
+                            </div>
+                            <select id="selectItemId" class="form-control w-350 select2 mr-2" disabled></select>
+                            <button type="button" class="btn btn-primary" id="buttonSearch2" ng-click="m.clickGetDataTable1()" disabled>ค้นหา</button>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th class="p18">Inspection ID</th>
+                                    <th class="p18">Supplier Id</th>
+                                    <th class="p18">Supplier Name</th>
+                                    <th class="p18">Product Id</th>
+                                    <th class="p18">Product Name</th>
+                                    <th class="p18">Identified Stock Id</th>
+                                    <th class="p18">Lot Size</th>
+                                    <th class="p18">Inspec Qty</th>
+                                    <th class="p18">Part Type</th>
+                                    <th class="p18">Inspec Date</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <td></td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+
+
+
+                    @*<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><input type="radio" id="radio1" name="r1" ng-click="m.clickCheckRadio()" checked /></span>
+                                </div>
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">วันที่</span>
+                                </div>
+                                <input type="text" class="mr-2" id="dateTime" ng-disabled="m.radio1">
+                                <button type="button" class="btn btn-primary" ng-hide="m.radio1" ng-click="m.clickSearch()">Search</button>
+                            </div>
+
+                            <div class="input-group mt-1">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><input type="radio" id="radio2" name="r1" ng-click="m.clickCheckRadio()" /></span>
+                                </div>
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">ประเภท</span>
+                                </div>
+                                <select class="mr-2" ng-options="i.text for i in m.optionDataItemType.data track by i.value" ng-model="m.optionDataItemType.getData" ng-change="m.getDataIdName()" ng-disabled="m.radio2"></select>
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Item Id</span>
+                                </div>
+                                <select id="optionDataItemId" class="select2 mr-2" style="width:calc(30% - 120.83px)" ng-disabled="m.radio2"></select>
+                                <button type="button" class="btn btn-primary" ng-hide="m.radio2Button" ng-click="m.clickSearch()">Search</button>
+                            </div>
+                        </div>
+
+                        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+                            <table id="table1" class="table table-bordered">
+                                <thead>
+                                    <tr>
+                                        <th>#</th>
+                                        <th>Inspection ID</th>
+                                        <th>Supplier Id</th>
+                                        <th>Supplier Name</th>
+                                        <th>Product Id</th>
+                                        <th>Product Name</th>
+                                        <th>Identified Stock Id</th>
+                                        <th>Lot Size</th>
+                                        <th>Inspec Qty</th>
+                                        <th>Part Type</th>
+                                        <th>Inspec Date</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                            </table>
+                        </div>*@
+
+
+
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/FindByActual.js"></script>
+    <script type="text/javascript"></script>
+}

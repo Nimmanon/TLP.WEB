@@ -1,0 +1,138 @@
+﻿@{
+    ViewBag.Title = "Stock Over View";
+    ViewBag.IDView = "DATA-CENTER-OO-0002";
+    ViewBag.oo_mo = "menu-open";
+    ViewBag.oo_a = "active";
+    ViewBag.oo_0002 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    table.dataTable tbody td, table.dataTable tfoot th {
+        padding: 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    table.dataTable thead th {
+        padding: 2px 18px 2px 2px;
+        font-size: 14px;
+        text-align: center;
+        vertical-align: middle;
+    }
+
+    td.highlight {
+    background-color: whitesmoke !important;
+    }
+
+    .nav-tabs {
+        border-bottom: 1px solid #2196f3;
+    }
+    .nav-tabs .nav-link.active {
+        color: #ffffff;
+        background-color: #2196f3;
+        border-color: #2196f3 #2196f3 #fff;
+    }
+
+    .clickPointer{
+         cursor: pointer;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px)" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <ul class="nav nav-tabs" id="custom-content-below-tab" role="tablist">
+                            <li class="nav-item">
+                                <a class="nav-link active" id="customerToLineTab" data-toggle="pill" href="#customerToLine" role="tab" aria-controls="customerToLine" aria-selected="true">ลูกค้า / โซน</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="groupToLineTab" data-toggle="pill" href="#groupToLine" role="tab" aria-controls="groupToLine" aria-selected="false">กลุ่ม / โซน</a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link" id="groupToCustomerTab" data-toggle="pill" href="#groupToCustomer" role="tab" aria-controls="groupToCustomer" aria-selected="false">กลุ่ม / ลูกค้า</a>
+                            </li>
+                        </ul>
+                        <div class="tab-content" id="custom-content-below-tabContent">
+                            <div class="tab-pane fade show active" id="customerToLine" role="tabpanel" aria-labelledby="customerToLineTab">	
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 p-0" style="overflow-y: auto;">
+                                    <table id="table1" class="table table-bordered table-hover mt-2"></table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="groupToLine" role="tabpanel" aria-labelledby="groupToLineTab">
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 p-0" style="overflow-y: auto;">
+                                    <table id="table2" class="table table-bordered table-hover mt-2"></table>
+                                </div>
+                            </div>
+                            <div class="tab-pane fade" id="groupToCustomer" role="tabpanel" aria-labelledby="groupToCustomerTab">
+                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 p-0" style="overflow-y: auto;">
+                                    <table id="table3" class="table table-bordered table-hover mt-2"></table>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+@section scripts {
+    <script src="~/viewsScripts/OutSource_Onhand_Forms_/StockOverView.js"></script>
+    <script type="text/javascript">
+    </script>
+}

@@ -1,0 +1,226 @@
+﻿@{
+    ViewBag.Title = "Resource Working Time Daily";
+    ViewBag.IDView = "DATA-CENTER-PD-0502";
+    ViewBag.pd_mo = "menu-open";
+    ViewBag.pd_a = "active";
+    ViewBag.pd_mo_5 = "menu-open";
+    ViewBag.pd_a_5 = "active";
+    ViewBag.pd_0502 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+
+<style>
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table thead td, table thead th,
+    table tbody td, table tbody th,
+    table tfoot td, table tfoot th {
+        padding: 2px;
+        vertical-align: middle;
+        font-size: 14px;
+        text-align: left;
+        padding-left: 4px
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+
+    .card.card-outline-tabs .card-header .paginate_button a:hover {
+        border-top: 0px solid #dee2e6;
+    }
+
+    .bg-lightgrey {
+        background-color: #e2e2e2;
+    }
+
+    #table1 tbody td:nth-of-type(3),
+    #table1 tbody td:nth-of-type(4),
+    #table1 tbody td:nth-of-type(5) {
+        text-align: right;
+        padding-right: 4px;
+    }
+
+    #table1 tbody td:nth-of-type(3) {
+        color: #28a745;
+    }
+
+    #table1 tbody td:nth-of-type(4) {
+        color: #007bff;
+    }
+
+    #table2 tbody td:nth-of-type(4) {
+        text-align: left;
+        padding-left: 4px
+    }
+
+    #table2 tbody td:nth-of-type(1),
+    #table2 tbody td:nth-of-type(2),
+    #table2 tbody td:nth-of-type(3),
+    #table2 tbody td:nth-of-type(5),
+    #table2 tbody td:nth-of-type(6),
+    #table2 tbody td:nth-of-type(7) {
+        text-align: center;
+    }
+
+    #table2 tbody td:nth-of-type(8),
+    #table2 tbody td:nth-of-type(9),
+    #table2 tbody td:nth-of-type(10),
+    #table2 tbody td:nth-of-type(11),
+    #table2 tbody td:nth-of-type(12) {
+        text-align: right;
+        padding-right: 4px
+    }
+
+    table.dataTable tbody tr.info {
+        background-color: #b9eef7;
+        color: #000000;
+    }
+</style>
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="row">
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <div class="input-group-prepend">
+                                <span class="input-group-text">วันที่</span>
+                            </div>
+                            <input class="form-control" id="inputFDate" onkeydown="return false">
+                        </div>
+                    </div>
+                    <div class="oneLine">
+                        <div class="input-group">
+                            <button type="button" class="btn btn-primary" ng-click="m.clickGetDataApi1()">ค้นหา</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+            <div class="card">
+                <div class="card-body">
+                    <table id="table1" class="table table-bordered table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Resource ID</th>
+                                <th>Total Work Time (นาที)</th>
+                                <th>Total Confirm Qty (นาที)</th>
+                                <th>Count Trans</th>
+                                <th></th>
+                            </tr>
+                            <tr>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="ml-2">
+            ชั่วโมงทำงาน ปกติ 460 นาที ( เลิกงาน 17:00 )<br />
+            ชั่วโมงทำงาน ปกติ + OT 1 ชั่วโมง 520 นาที ( เลิกงาน 18:20 )<br />
+            ชั่วโมงทำงาน ปกติ + OT 2 ชั่วโมง 580 นาที ( เลิกงาน 19:20 )<br />
+            ชั่วโมงทำงาน ปกติ + OT 3 ชั่วโมง 640 นาที ( เลิกงาน 20:20 )
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal"><i class="fa-solid fa-arrow-right-from-bracket"></i> Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+
+@section scripts {
+    <script src="~/viewsScripts/Production_Forms_/ResourceWorkingTimeDaily.js"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+    <script type="text/javascript">
+
+    </script>
+}

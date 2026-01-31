@@ -1,0 +1,684 @@
+﻿@{
+    ViewBag.Title = "เอกสารใบวางบิล";
+    ViewBag.IDView = "DATA-CENTER-AC-0102";
+    ViewBag.ac_mo = "menu-open";
+    ViewBag.ac_a = "active";
+    ViewBag.ac_mo_1 = "menu-open";
+    ViewBag.ac_a_1 = "active";
+    ViewBag.ac_0102 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+	input[type=radio] {
+	    border: 0px;
+	    width: 20px;
+	    height: 20px;
+	}
+
+	tfoot {
+        display: table-row-group;
+    }
+
+    tfoot input {
+        width: 100%;
+        background:#bdeaff
+    }
+
+    table.dataTable thead td,table.dataTable thead th,
+    table.dataTable tbody td,table.dataTable tbody th,
+    table.dataTable tfoot td,table.dataTable tfoot th {
+        padding: 2px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+    table.dataTable thead th.p18 {
+        padding-right: 18px;
+    }
+
+	#table1 tbody td:nth-of-type(4) {
+        text-align: left;
+    }
+
+	#table1 tbody td:nth-of-type(9), 
+	#table1 tbody td:nth-of-type(10), 
+	#table1 tbody td:nth-of-type(11) {
+        text-align: right;
+    }
+
+	table#table2 tbody td,table#table2 thead th {
+		padding: 2px;
+		font-size: 14px;
+		text-align: center;
+		vertical-align: middle;
+	}
+
+	#table2 tbody td:nth-of-type(4),
+	#table2 tbody td:nth-of-type(5),
+	#table2 tbody td:nth-of-type(6) {
+        text-align: right;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+					<div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4">
+						<div class="input-group">
+							<div class="input-group-prepend">
+								<span class="input-group-text">บิลวันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputFDate" onkeydown="return false">
+							<div class="input-group-prepend">
+								<span class="input-group-text">ถึง วันที่</span>
+							</div>
+							<input type="text" class="form-control mr-2" id="inputTDate" onkeydown="return false">
+						</div>
+                    </div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+						<button type="button" class="btn btn-secondary" ng-click="m.buttonClickGetDataTable1()">ค้นหาใบวางบิล</button>
+                    </div>
+					<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+						<table id="table1" class="table table-bordered table-hover">
+							<thead>
+								<tr>
+									<th>#</th>
+									<th>#</th>
+									<th class="p18">Account ID</th>
+									<th class="p18">Customer</th>
+									<th class="p18">Bill No.</th>
+									<th class="p18">Bill Date</th>
+									<th class="p18">Payment Terms</th>
+									<th class="p18">Due Date</th>
+									<th class="p18">Total</th>
+									<th class="p18">VAT</th>
+									<th class="p18">Net Total</th>
+									<th>#</th>
+									<th>View Receipt</th>
+									<th></th>
+									<th></th>
+									<th></th>
+								</tr>
+							</thead>
+							<tfoot>
+							    <tr>
+							    	<td></td>
+									<td></td>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<th></th>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+									<td></td>
+							    </tr>
+							</tfoot>
+						</table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+	<div class="modal fade" id="modalPopUpTable2">
+		<div class="modal-dialog modal-xl" style="margin-top: 0px;">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">ข้อมูลวางบิล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:92.97px">เลขที่</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.accountId">
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:92.97px">บริษัท</span>
+								</div>
+								<textarea class="form-control" style="min-height:38px;height:38px" ng-model="m.showData.accountName"></textarea>
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:92.97px">ที่อยู่</span>
+								</div>
+								<textarea class="form-control" style="min-height:38px;height:80px" ng-model="m.showData.address"></textarea>
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:92.97px">คำอธิบาย</span>
+								</div>
+								<textarea class="form-control" style="min-height:38px;height:38px" ng-model="m.showData.remark"></textarea>
+							</div> 
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:159.67px">เลขที่ใบวางบิล</span>
+								</div>
+								<input type="text" class="form-control" disabled ng-model="m.showData.docId">
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:159.67px">วันที่วางบิล</span>
+								</div>
+								<input type="text" class="form-control" id="inputPopUPTable2BillDate" onkeydown="return false">
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:159.67px">เงื่อนไขของการชำระ</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.paymentTerms" ng-blur="m.blurPaymentTerms(m.showData.paymentTerms)" ng-change="m.changePaymentTerms(m.showData.paymentTerms)" onkeypress="return event.charCode >= 48 && event.charCode <= 57">
+								<div class="input-group-append">
+									<span class="input-group-text">วัน</span>
+								</div>
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:159.67px">วันครบกำหนด</span>
+								</div>
+								<input type="text" class="form-control" id="inputPopUPTable2DueDate" onkeydown="return false">
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:159.67px">อ้างอิง</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.reffNo">
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-1">
+							<button type="button" class="btn btn-primary mb-1" ng-click="m.exceller()">EXCEL</button>
+							<div class="card-body table-responsive p-0" style="border:1px solid #dee2e6" id="divTable2">
+								<table id="table2" class="table table-bordered table-head-fixed text-nowrap table-hover">
+									<thead>
+										<tr>
+											<th>ID</th>
+											<th>Invoice ID</th>
+											<th>Invoice Date</th>
+											<th>Total</th>
+											<th>VAT</th>
+											<th>Net Total</th>
+											<th>#</th>
+										</tr>	
+									</thead>
+									<tbody>
+										<tr ng-repeat="i in m.showData.aC_BillingNote_DocLines">
+											<td ng-bind="$index +1"></td>
+											<td ng-bind="i.invoiceId"></td>
+											<td ng-bind="i.invoiceDate"></td>
+											<td ng-bind="i.netPrice"></td>
+											<td ng-bind="i.vatPrice"></td>
+											<td ng-bind="i.grossPrice"></td>
+											<td><button type="button" class="btn btn-danger" style="padding: 0px 5px" ng-click="m.buttonClickTable2MessageDelete(i.id)">Delete</button></td>
+										</tr>
+									</tbody>
+								</table>
+							</div>	
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 mt-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:128.19px">รวมเป็นเงิน</span>
+								</div>
+								<input type="text" class="form-control" disabled ng-model="m.showData.totalNetPrice">
+							</div>
+							<div class="input-group mt-1">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:128.19px">ภาษี</span>
+								</div>
+								<input type="text" class="form-control" disabled ng-model="m.showData.totalVatPrice">
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 mt-1">
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 mt-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:128.19px">รวมเป็นเงินสุทธิ</span>
+								</div>
+								<input type="text" class="form-control" disabled ng-model="m.showData.totalGrossPrice">
+							</div>
+						</div>
+						<div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 mt-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:92.97px">จำนวนเงิน</span>
+								</div>
+								<input type="text" class="form-control" disabled ng-model="m.showData.thaiBahtText">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickTable2MessageSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpTable2MessageDelete">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">ลบข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการลบข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickTable2Delete()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpTable2MessageSave">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpTable2Save()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpCreateReceipt">
+		<div class="modal-dialog modal-xl" style="margin-top: 0px;">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">สร้าง Receipt</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 offset-9 offset-sm-9 offset-md-9 offset-lg-9 offset-xl-9 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:62.44px">เลขที่</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.docId">
+							</div>
+						</div>
+						<div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">ได้รับเงินจาก	</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.accountName" disabled>
+							</div>
+						</div>
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:62.44px">วันที่</span>
+								</div>
+								<input type="text" class="form-control" id="inputDateCreateReceipt" onkeydown="return false">
+							</div>
+						</div>
+						<div class="col-8 col-sm-8 col-md-8 col-lg-8 col-xl-8 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">เพื่อชำระค่า</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.forPaymentOf">
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">เลขที่ชำระค่า</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.payment" disabled>
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">จำนวนเงิน(บาท)</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.totalGrossPrice" disabled>
+							</div>
+						</div>
+						<div class="col-8 col-sm-8 col-md-8 col-lg-8 col-xl-8 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">ตัวอักษร</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.thaiBahtText" disabled>
+							</div>
+						</div>
+						<div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">
+										<input type="radio" name="r1" value="1" ng-model="r" id="inputPopUpCreateReceiptRadio1">
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">เช็ค/ธนาคาร</span>
+								</div>
+								<input type="text" class="form-control" ng-disabled="r != 1" ng-model="m.showData.bankCheque">
+							</div>
+						</div>
+						<div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 mt-2 pr-1 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#fffacf">
+										<input type="radio" name="r1" value="2" ng-model="r" id="inputPopUpCreateReceiptRadio2">
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#fffacf">โอน/ธนาคาร</span>
+								</div>
+								<input type="text" class="form-control" ng-disabled="r != 2" ng-model="m.showData.bankTransfer">
+							</div>
+						</div>
+						<div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d2ffd3">
+										<input type="radio" name="r1" value="3" ng-model="r" id="inputPopUpCreateReceiptRadio3">
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d2ffd3">เงินสด</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">เลขที่</span>
+								</div>
+								<input type="text" class="form-control" ng-disabled="r != 1" ng-model="m.showData.chequeNo">
+							</div>
+						</div>
+						<div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 mt-2 pl-1 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">ลงวันที่	</span>
+								</div>
+								<input type="text" class="form-control" ng-disabled="r != 1" id="inputDateCreateReceiptCheque" onkeydown="return false">
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpCreateReceiptMessageSave()">Save</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpCreateReceiptMessageSave">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					ต้องการบันทึกข้อมูลหรือไม่
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+					<button type="button" class="btn btn-primary" ng-click="m.buttonClickPopUpCreateReceiptSave()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpCreateReceiptMessagReTable1">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-success">
+				<div class="modal-header">
+					<h4 class="modal-title">บันทึกข้อมูล</h4>
+					@*<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>*@
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Receipt ID : ' + m.dataViewReceiptId"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					@*<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>*@
+					<button type="button" class="btn btn-primary"  data-dismiss="modal" ng-click="m.buttonClickPopUpCreateReceiptReTable1()">OK</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalPopUpViewReceipt">
+		<div class="modal-dialog modal-xl" style="margin-top: 0px;">
+			<div class="modal-content bg-primary">
+				<div class="modal-header">
+					<h4 class="modal-title">View Receipt</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<div class="row">
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 offset-9 offset-sm-9 offset-md-9 offset-lg-9 offset-xl-9 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:62.44px">เลขที่</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.docId" disabled>
+							</div>
+						</div>
+						<div class="col-9 col-sm-9 col-md-9 col-lg-9 col-xl-9 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">ได้รับเงินจาก	</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.h_AccountName" disabled>
+							</div>
+						</div>
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:62.44px">วันที่</span>
+								</div>
+								<input type="text" class="form-control" id="inputDateViewReceipt" onkeydown="return false" disabled>
+							</div>
+						</div>
+						<div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 mt-2">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">เพื่อชำระค่า</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.h_PayOf" disabled>
+							</div>
+						</div>
+						<div class="col-4 col-sm-4 col-md-4 col-lg-4 col-xl-4 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="width:131.97px">จำนวนเงิน(บาท)</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.h_Amount" disabled>
+							</div>
+						</div>
+						<div class="col-8 col-sm-8 col-md-8 col-lg-8 col-xl-8 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text">ตัวอักษร</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.h_Amount_Text" disabled>
+							</div>
+						</div>
+						<div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">
+										<input type="radio" id="inputPopUpViewReceiptRadio1" disabled>
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">เช็ค/ธนาคาร</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.bankCheque" disabled>
+							</div>
+						</div>
+						<div class="col-5 col-sm-5 col-md-5 col-lg-5 col-xl-5 mt-2 pr-1 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#fffacf">
+										<input type="radio" id="inputPopUpViewReceiptRadio2" disabled>
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#fffacf">โอน/ธนาคาร</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.bankTransfer" disabled>
+							</div>
+						</div>
+						<div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 mt-2 pl-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d2ffd3">
+										<input type="radio" id="inputPopUpViewReceiptRadio3" disabled>
+									</span>
+								</div>
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d2ffd3">เงินสด</span>
+								</div>
+							</div>
+						</div>
+						<div class="col-3 col-sm-3 col-md-3 col-lg-3 col-xl-3 mt-2 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">เลขที่</span>
+								</div>
+								<input type="text" class="form-control" ng-model="m.showData.chequeNo" disabled>
+							</div>
+						</div>
+						<div class="col-2 col-sm-2 col-md-2 col-lg-2 col-xl-2 mt-2 pl-1 pr-1">
+							<div class="input-group">
+								<div class="input-group-prepend">
+									<span class="input-group-text" style="background-color:#d5e7fb">ลงวันที่</span>
+								</div>
+								<input type="text" class="form-control" id="inputDateViewReceiptCheque" onkeydown="return false" disabled>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalMessageWarning">
+		<div class="modal-dialog modal-sm">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="m.messageWarning"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalWarning">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-warning">
+				<div class="modal-header">
+					<h4 class="modal-title">แจ้งเตือน</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<div class="modal fade" id="modalError">
+		<div class="modal-dialog modal-xl">
+			<div class="modal-content bg-danger">
+				<div class="modal-header">
+					<h4 class="modal-title">Error</h4>
+					<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+						<span aria-hidden="true">&times;</span>
+					</button>
+				</div>
+				<div class="modal-body bg-white text-dark">
+					<p ng-bind="'Method : ' + m.modalMessage.method"></p>
+					<p ng-bind="'Url : ' + m.modalMessage.url"></p>
+					<p ng-bind="'Status : ' + m.modalMessage.status"></p>
+					<p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+					<p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+					<p ng-bind="'Data : ' + m.modalMessage.data"></p>
+				</div>
+				<div class="modal-footer justify-content-between bg-white text-dark">
+					<button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+				</div>
+			</div>
+		</div>
+	</div>
+
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/Account_Forms_/DocBilling.js"></script>
+    <script type="text/javascript"></script>
+}

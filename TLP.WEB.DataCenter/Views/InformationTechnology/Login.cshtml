@@ -1,0 +1,177 @@
+﻿@{
+    Layout = null;
+}
+
+<html style="height: auto;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link href="~/plugins/fontawesome-free/css/all.min.css" rel="stylesheet" />
+    <link href="~/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet" />
+
+    <link href="~/dist/css/adminlte.min.css" rel="stylesheet" />
+
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <style>
+        .oneLine {
+            position: relative;
+            display: inline-block;
+            padding: 0.25rem 0px;
+        }
+
+        .wrapper {
+            background-color: #f4f6f9;
+        }
+
+        p {
+            margin-bottom: 0rem;
+        }
+
+        a {
+            color: #000000;
+        }
+    </style>
+
+</head>
+<body style="height: auto;">
+
+    <div class="wrapper">
+        <div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+            <div class="overlay-wrapper" id="divLoading">
+                <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+            </div>
+            <div class="row">
+                <div class="col-12 col-sm-12 col-md-10 col-lg-8 col-xl-6 offset-md-1 offset-lg-2 offset-xl-3">
+                    <div class="card card-widget widget-user">
+                        <div class="widget-user-header bg-primary">
+                            <h3 class="widget-user-username">Thai Luster Products Co.,LTD</h3>
+                            <h5 class="widget-user-desc">Data Center</h5>
+                        </div>
+                        <div class="widget-user-image">
+                            <img class="img-circle elevation-2" src="/Images/300-200.jpg">
+                        </div>
+                        <div class="card-footer">
+                            <div class="row">
+                                <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6 border-right">
+                                    <div class="description-block">
+                                        <div class="card card-outline card-primary">
+                                            <div class="card-header">
+                                                <h1 class="card-title float-none">Log In</h1>
+                                            </div>
+                                            <div class="card-body">
+                                                <form ng-submit="m.checkUserPass()" method="post">
+                                                    <div class="input-group mb-3">
+                                                        <input type="text" class="form-control" placeholder="รหัสพนักงาน" ng-model="m.userPass.username" autofocus>
+                                                        <div class="input-group-append">
+                                                            <div class="input-group-text">
+                                                                <span class="fas fa-user"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="input-group mb-3">
+                                                        <input type="password" class="form-control" placeholder="รหัสพนักงาน" id="password" ng-model="m.userPass.password">
+                                                        <div class="input-group-append">
+                                                            <div class="input-group-text">
+                                                                <span class="fas fa-lock"></span>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row">
+                                                        <button type="submit" class="btn btn-primary btn-block" id="login">Sign In</button>
+                                                    </div>
+                                                </form>
+                                                <div class="row">
+                                                    <button type="submit" class="btn btn-warning btn-block" ng-click="m.clickNextReset()">Reset Password</button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-6 col-sm-6 col-md-6 col-lg-6 col-xl-6">
+                                    <div class="description-block">
+                                        <div class="card card-outline card-primary">
+                                            <div class="card-header">
+                                                <h1 class="card-title float-none">Common Page</h1>
+                                            </div>
+                                            <div class="card-body text-left">
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Purchase_Forms_" asp-action="DetachedPreparePacking">
+                                                        Purchase >>> Prepare Packing
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Production_Forms_" asp-action="ProductionOrder">
+                                                        Production >>> Production Order
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Production_Forms_" asp-action="DetachedPrepareStatus">
+                                                        Production >>> Prepare Status
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionCrimping">
+                                                        Dashboard Production >>> Production Crimping
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionWorkingTransByLine">
+                                                        Dashboard Production >>> Production Working Trans By Line
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="ProductionConfirmByLine">
+                                                        Dashboard Production >>> Production Confirm By Line
+                                                    </a>
+                                                </div>
+                                                <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12 oneLine">
+                                                    <a asp-area="" asp-controller="Dashboard_Forms_" asp-action="MachineData">
+                                                        Dashboard >>> Machine Data
+                                                    </a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="modal fade" id="modalWarning">
+                <div class="modal-dialog modal-sm">
+                    <div class="modal-content bg-warning">
+                        <div class="modal-header">
+                            <h4 class="modal-title">แจ้งเตือน</h4>
+                            <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                <span aria-hidden="true">&times;</span>
+                            </button>
+                        </div>
+                        <div class="modal-body bg-white text-dark">
+                            <p>ใส่ User และ Password ให้ถูกต้อง</p>
+                        </div>
+                        <div class="modal-footer justify-content-between bg-white text-dark">
+                            <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="~/plugins/jquery/jquery.min.js"></script>
+    <script src="~/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="~/plugins/angular-1.8.0/angular.min.js"></script>
+    <script src="~/plugins/angular-1.8.0/angular-cookies.min.js"></script>
+
+    <script src="~/dist/js/adminlte.min.js"></script>
+
+    <script src="~/viewsScripts/App.js"></script>
+    <script src="~/viewsScripts/InformationTechnology/Login.js"></script>
+    <script src="~/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+</body>
+</html>

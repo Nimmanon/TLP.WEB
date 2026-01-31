@@ -1,0 +1,246 @@
+﻿@{
+    ViewBag.Title = "Packing Weight FG";
+    ViewBag.IDView = "DATA-CENTER-QA-0004";
+    ViewBag.qa_mo = "menu-open";
+    ViewBag.qa_a = "active";
+    ViewBag.qa_0004 = "active";
+    ViewBag.offMenu = "sidebar-collapse";
+}
+<style>
+    /*----- style ที่ต้องใช้ -----*/
+    .overlay-wrapper .overlay {
+        border-radius: 0rem;
+    }
+
+    .oneLine {
+        position: relative;
+        display: inline-block;
+        padding: 0.25rem 0px;
+    }
+
+    thead input {
+        width: 100%;
+        background: #bdeaff
+    }
+
+    table.dataTable thead td, table.dataTable thead th,
+    table.dataTable tbody td, table.dataTable tbody th,
+    table.dataTable tfoot td, table.dataTable tfoot th {
+        padding: 2px 4px;
+        text-align: center;
+        vertical-align: middle;
+        font-size: 14px;
+    }
+
+        table.dataTable thead th.p18 {
+            padding-right: 18px;
+        }
+
+    .dataTables_wrapper .dataTables_info {
+        padding-top: 0.25em;
+        padding-left: 0.25em;
+    }
+
+    .dataTables_wrapper .dataTables_paginate .paginate_button {
+        padding: 0.25em 0.50em;
+    }
+    /*----- style ที่ต้องใช้ End -----*/
+
+    input[type=checkbox] {
+        border: 0px;
+        width: 20px;
+        height: 20px;
+    }
+
+    #table1 tbody td:nth-of-type(5) {
+        text-align: left;
+    }
+
+    #table1 tbody td:nth-of-type(6),
+    #table1 tbody td:nth-of-type(7),
+    #table1 tbody td:nth-of-type(8),
+    #table1 tbody td:nth-of-type(9),
+    #table1 tbody td:nth-of-type(10),
+    #table1 tbody td:nth-of-type(11),
+    #table1 tbody td:nth-of-type(12) {
+        text-align: right;
+    }
+</style>
+
+<div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+    <div class="overlay-wrapper" style="height: calc(100% - 100px);" id="divLoading">
+        <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+    </div>
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Production Order ID</span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.sendData1.productionOrderID">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Task ID</span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.sendData1.taskID">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">Product Name</span>
+                                </div>
+                                <input type="text" class="form-control" ng-model="m.sendData1.productName">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="oneLine">
+                            <div class="input-group" style="top:4px">
+                                <input type="checkbox" id="inputDateRadio1">
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">วันที่</span>
+                                </div>
+                                <input type="text" class="form-control" id="inputFDate" disabled>
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text">ถึง วันที่</span>
+                                </div>
+                                <input type="text" class="form-control" id="inputTDate" disabled>
+                            </div>
+                        </div>
+                        <div class="oneLine">
+                            <div class="input-group">
+                                <button type="button" class="btn btn-primary" ng-click="m.clickSearch()">ค้นหา</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+        <div class="card">
+            <div class="card-header">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <table id="table1" class="table table-bordered table-hover">
+                            <thead>
+                                <tr>
+                                    <th>Production Order ID</th>
+                                    <th>Ref Key</th>
+                                    <th>Task ID</th>
+                                    <th>Product ID</th>
+                                    <th>Product Name</th>
+                                    <th>Qty Convert</th>
+                                    <th>Qty Adj</th>
+                                    <th>Weight PerUnit</th>
+                                    <th>Weight Net</th>
+                                    <th>Weight Tare</th>
+                                    <th>Weight Package</th>
+                                    <th>Weight Gross</th>
+                                    <th>Create By</th>
+                                    <th>Create Name</th>
+                                    <th>Create Date</th>
+                                    <th>Image</th>
+                                    <th></th>
+                                </tr>
+                                <tr>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalWarning">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-warning">
+                <div class="modal-header">
+                    <h4 class="modal-title">แจ้งเตือน</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="modalError">
+        <div class="modal-dialog modal-xl">
+            <div class="modal-content bg-danger">
+                <div class="modal-header">
+                    <h4 class="modal-title">Error</h4>
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body bg-white text-dark">
+                    <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                    <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                    <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                    <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                    <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                    <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                </div>
+                <div class="modal-footer justify-content-between bg-white text-dark">
+                    <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section scripts {
+    <script src="~/viewsScripts/QualityAssurance_Forms_/PackingWeightFG.js"></script>
+    <script src="~/js/xlsx/FileSaver.js"></script>
+    <script src="~/js/xlsx/xlsx.full.min.js"></script>
+    <script src="~/js/xlsx/xlsx.bundle.js"></script>
+
+    <script type="text/javascript"></script>
+}

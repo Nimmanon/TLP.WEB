@@ -1,0 +1,350 @@
+﻿@{
+    Layout = null;
+}
+<html style="height: auto;">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <title>Data Center</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/plugins/fontawesome-free/css/all.min.css">
+    <link rel="stylesheet" href="/plugins/daterangepicker/daterangepicker.css">
+    <link rel="stylesheet" href="/css/adminLTE/ionicons.min.css">
+    <link href="/plugins/icheck-bootstrap/icheck-bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="/plugins/select2/css/select2.min.css">
+    <link rel="stylesheet" href="/plugins/select2-bootstrap4-theme/select2-bootstrap4.min.css">
+    <link rel="stylesheet" href="/plugins/tempusdominus-bootstrap-4/css/tempusdominus-bootstrap-4.min.css">
+    <link rel="stylesheet" href="/dist/css/adminlte.min.css">
+    <link rel="stylesheet" href="/css/dataTable/jquery.dataTables.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-daygrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-timegrid/main.min.css">
+    <link rel="stylesheet" href="/plugins/fullcalendar-bootstrap/main.min.css">
+    <link href="/plugins/toastr/toastr.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css?family=Source+Sans+Pro:300,400,400i,700" rel="stylesheet">
+    <style>
+        input[type=checkbox] {
+            border: 0px;
+            width: 30px;
+            height: 30px;
+        }
+
+        tfoot {
+            display: table-row-group;
+        }
+
+            tfoot input {
+                width: 100%;
+                background: #bdeaff
+            }
+
+        table.dataTable thead td, table.dataTable thead th,
+        table.dataTable tbody td, table.dataTable tbody th,
+        table.dataTable tfoot td, table.dataTable tfoot th {
+            padding: 0.75rem 2px;
+            text-align: center;
+            vertical-align: middle;
+            font-size: 2rem;
+        }
+
+            table.dataTable thead th.p18 {
+                padding-right: 18px;
+            }
+
+        .dataTables_wrapper .dataTables_info {
+            padding-top: 0.25em;
+            padding-left: 0.25em;
+        }
+
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            padding: 0.25em 0.50em;
+        }
+
+        #table1 tbody td:nth-of-type(1) {
+            text-align: left;
+            padding-left: 4px
+        }
+
+        #table1 tbody td:nth-of-type(3),
+        #table1 tbody td:nth-of-type(4),
+        #table1 tbody td:nth-of-type(5),
+        #table1 tbody td:nth-of-type(6),
+        #table1 tbody td:nth-of-type(7) {
+            text-align: right;
+            padding-right: 4px
+        }
+
+        .table.table-head-fixed thead tr:nth-child(2) th, .table.table-head-fixed thead tr:nth-child(2) td {
+            background-color: #fff;
+            border-bottom: 0;
+            box-shadow: inset 0 1px 0 #dee2e6, inset 0 -1px 0 #dee2e6;
+            position: -webkit-sticky;
+            position: sticky;
+            top: 66px;
+            z-index: 10;
+        }
+
+        .progress1 {
+            height: 3rem;
+            font-size: 2.75rem;
+        }
+    </style>
+</head>
+<body class="layout-footer-fixed sidebar-collapse" cz-shortcut-listen="true">
+    <div class="wrapper">
+        <div class="content-wrapper">
+            <div class="content-header" ng-app="myApp" ng-controller="MainController as m">
+                <div class="overlay-wrapper" id="divLoading">
+                    <div class="overlay dark"><i class="fas fa-3x fa-sync-alt fa-spin"></i></div>
+                </div>
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <button type="button" class="btn btn-primary float-left mr-1" id="sun" ng-click="m.clickSunMoon('sun')"><i class="fa-solid fa-sun"></i></button>
+                                        <button type="button" class="btn btn-default float-left mr-1" id="moon" ng-click="m.clickSunMoon('moon')"><i class="fa-solid fa-moon"></i></button>
+                                        <select id="selectData" class="float-left mr-1">
+                                            <option value="0">Detail</option>
+                                            <option value="1">Grid</option>
+                                        </select>
+                                        <button type="button" class="btn btn-primary float-right" ng-click="m.clickDataMachine()">ข้อมูลเครื่องจักร</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-12 col-sm-6 col-md-6 col-lg-4 col-xl-3" ng-repeat="i in m.dataShow2" ng-hide="m.selectDataShow1">
+                        <div class="card">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="text-center" ng-style="m.colorCss1(i.outOfService)" ng-bind="i.machineId"></div>
+                                    <div class="text-center" ng-style="m.colorCss2(i.outOfService)" ng-bind="i.machineName"></div>
+                                    <div class="text-center" ng-style="m.colorCss3(i.outOfService)">
+                                        <img class="w-100" ng-src="{{'/Images/'+i.machineName+'.png'}}" />
+                                    </div>
+                                    <div class="text-center" ng-style="m.colorCss4(i.outOfService)">
+                                        <div><b>STD/HR : </b><b class="text-primary" ng-bind="i.stdPerHour"></b></div>
+                                        <div><b>หัวตัด : </b><b class="text-primary" ng-bind="i.appSlot_MC"></b></div>
+                                        <div><b>หัวที่1 : </b><b class="text-primary" ng-bind="i.appSlot_AF"></b></div>
+                                        <div><b>หัวที่2 : </b><b class="text-primary" ng-bind="i.appSlot_AF"></b></div>
+                                        <div ng-show="m.sunMoon">
+                                            <div style="position: relative; display: inline-block"><i class="fa-solid fa-sun"></i> : </div>
+                                            <div style="position: relative; display: inline-block; width: calc(100% - 29.19px);">
+                                                <div class="progress position-relative rounded-0">
+                                                    <div class="progress-bar" role="progressbar" aria-valuenow="{{i.Oee}}" aria-valuemin="0" aria-valuemax="100" ng-style="m.colorCss6(i.Oee)">
+                                                        <span class="justify-content-center d-flex position-absolute w-100 text-dark font-weight-bold" ng-bind="i.Oee + '%'"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div ng-hide="m.sunMoon">
+                                            <div style="position: relative; display: inline-block"><i class="fa-solid fa-moon"></i> : </div>
+                                            <div style="position: relative; display: inline-block; width: calc(100% - 29.19px);">
+                                                <div class="progress position-relative rounded-0">
+                                                    <div class="progress-bar" role="progressbar" aria-valuenow="{{i.Oee}}" aria-valuemin="0" aria-valuemax="100" ng-style="m.colorCss6(i.Oee)">
+                                                        <span class="justify-content-center d-flex position-absolute w-100 text-dark font-weight-bold" ng-bind="i.Oee + '%'"></span>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center" ng-style="m.colorCss5(i.outOfService)">
+                                        <table class="w-100 table-bordered text-center align-middle">
+                                            <thead>
+                                                <tr>
+                                                    <th colspan="2">ปกติ</th>
+                                                    <th colspan="2">OT</th>
+                                                </tr>
+                                                <tr>
+                                                    <th>Target</th>
+                                                    <th>Actual</th>
+                                                    <th>Target</th>
+                                                    <th>Actual</th>
+                                                </tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <td class="text-right pr-2" ng-bind="i.N_Target">65</td>
+                                                    <td class="text-right pr-2" ng-bind="i.N_Actual">65</td>
+                                                    <td class="text-right pr-2" ng-bind="i.O_Target">65</td>
+                                                    <td class="text-right pr-2" ng-bind="i.O_Actual">65</td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12" ng-show="m.selectDataShow1">
+                        <div class="card" ng-show="m.divDataShow1">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <table id="table1" class="table table-bordered table-head-fixed">
+                                            <thead>
+                                                <tr>
+                                                    <th rowspan="2">เครื่องจักร</th>
+                                                    <th style="font-size: 1.5rem;">% การทำงาน / ณ ปัจจุบัน</th>
+                                                    <th rowspan="2">STD/HR</th>
+                                                    <th colspan="2">ช่วงเวลา ปกติ / วัน</th>
+                                                    <th colspan="2">ช่วงเวลา OT / วัน</th>
+                                                    <th rowspan="2">#</th>
+                                                </tr>
+                                                <tr>
+                                                    <td></td>
+                                                    <th>Target</th>
+                                                    <th>Actual</th>
+                                                    <th>Target</th>
+                                                    <th>Actual</th>
+                                                </tr>
+                                            </thead>
+                                        </table>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card" ng-hide="m.divDataShow1">
+                            <div class="card-header">
+                                <div class="row">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+                                        <div id="container1"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalMachineList">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-primary">
+                            <div class="modal-header">
+                                <h4 class="modal-title">เครื่องจักร</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-light text-dark">
+                                <div class="row justify-content-center">
+                                    <div class="col-12 col-sm-12 col-md-12 col-lg-6 col-xl-4" ng-repeat="i in m.dataShow1">
+                                        <div class="card">
+                                            <div class="card-header table-responsive p-1" style="height:320px">
+                                                <table class="w-100 table-bordered text-center align-middle h2">
+                                                    <thead>
+                                                        <tr>
+                                                            <th><input type="checkbox" id="{{i.id}}" ng-click="m.clickCheckedMachine1(i.id)" checked /></th>
+                                                            <th ng-bind="i.macGroup"></th>
+                                                        </tr>
+                                                    </thead>
+                                                    <tbody>
+                                                        <tr ng-repeat="l in i.mac">
+                                                            <td><input type="checkbox" name="{{i.id}}" value="{{l.machineId}}" ng-click="m.clickCheckedMachine2(i.id)" checked /></td>
+                                                            <td ng-bind="l.machineId"></td>
+                                                        </tr>
+                                                    </tbody>
+                                                </table>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                                <button type="button" class="btn btn-primary" ng-click="m.clickGetDataApi2()">แสดงกราฟ OEE</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalWarning">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-warning">
+                            <div class="modal-header">
+                                <h4 class="modal-title">แจ้งเตือน</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                                <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                                <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                                <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                                <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                                <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="modal fade" id="modalError">
+                    <div class="modal-dialog modal-xl">
+                        <div class="modal-content bg-danger">
+                            <div class="modal-header">
+                                <h4 class="modal-title">Error</h4>
+                                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                                    <span aria-hidden="true">&times;</span>
+                                </button>
+                            </div>
+                            <div class="modal-body bg-white text-dark">
+                                <p ng-bind="'Method : ' + m.modalMessage.method"></p>
+                                <p ng-bind="'Url : ' + m.modalMessage.url"></p>
+                                <p ng-bind="'Status : ' + m.modalMessage.status"></p>
+                                <p ng-bind="'Status Text : ' + m.modalMessage.statusText"></p>
+                                <p ng-bind="'Xhr Status : ' + m.modalMessage.xhrStatus"></p>
+                                <p ng-bind="'Data : ' + m.modalMessage.data"></p>
+                            </div>
+                            <div class="modal-footer justify-content-between bg-white text-dark">
+                                <button type="button" class="btn btn-default" data-dismiss="modal">Close</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="/plugins/angular-1.8.0/angular.min.js"></script>
+    <script src="/viewsScripts/App.js"></script>
+    <script src="/plugins/jquery/jquery.min.js"></script>
+    <script src="/plugins/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+    <script src="/plugins/daterangepicker/daterangepicker.js"></script>
+    <script src="/plugins/select2/js/select2.full.min.js"></script>
+    <script src="/dist/js/adminlte.min.js"></script>
+    <script src="/plugins/tempusdominus-bootstrap-4/js/tempusdominus-bootstrap-4.min.js"></script>
+    <script src="/js/dataTable/jquery.dataTables.min.js"></script>
+    <script src="/plugins/toastr/toastr.min.js"></script>
+    <script src="/js/angular/ui-bootstrap.js"></script>
+    <script src="/js/angular/ui-bootstrap-tpls.js"></script>
+    <script src="/js/angular/underscore.js"></script>
+    <script src="/viewsScripts/ScriptCall/ReturnDataCall.js"></script>
+    <script src="/plugins/datatables-buttons/js/dataTables.buttons.min.js"></script>
+    <script src="/plugins/jszip/jszip.min.js"></script>
+    <script src="/plugins/datatables-buttons/js/buttons.html5.min.js"></script>
+    <script src="/plugins/moment/moment.min.js"></script>
+
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+    <script src="https://code.highcharts.com/highcharts-more.js"></script>
+    <script src="https://code.highcharts.com/modules/solid-gauge.js"></script>
+    <script src="https://code.highcharts.com/modules/exporting.js"></script>
+    <script src="https://code.highcharts.com/modules/export-data.js"></script>
+    <script src="https://code.highcharts.com/modules/accessibility.js"></script>
+    <script src="https://code.highcharts.com/modules/data.js"></script>
+    <script src="https://code.highcharts.com/modules/drilldown.js"></script>
+
+    <script src="~/viewsScripts/Dashboard_Forms_/MachineData.js"></script>
+    <script type="text/javascript">
+    </script>
+</body>
+</html>
